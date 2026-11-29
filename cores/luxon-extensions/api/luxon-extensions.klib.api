@@ -1,0 +1,92 @@
+// Klib ABI Dump
+// Targets: [js]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.kelvsyc.kotlin:luxon-extensions>
+final class com.kelvsyc.kotlin.luxon/LuxonDateTime { // com.kelvsyc.kotlin.luxon/LuxonDateTime|null[0]
+    constructor <init>() // com.kelvsyc.kotlin.luxon/LuxonDateTime.<init>|<init>(){}[0]
+
+    final val day // com.kelvsyc.kotlin.luxon/LuxonDateTime.day|{}day[0]
+        final fun <get-day>(): kotlin/Int // com.kelvsyc.kotlin.luxon/LuxonDateTime.day.<get-day>|<get-day>(){}[0]
+    final val hour // com.kelvsyc.kotlin.luxon/LuxonDateTime.hour|{}hour[0]
+        final fun <get-hour>(): kotlin/Int // com.kelvsyc.kotlin.luxon/LuxonDateTime.hour.<get-hour>|<get-hour>(){}[0]
+    final val isValid // com.kelvsyc.kotlin.luxon/LuxonDateTime.isValid|{}isValid[0]
+        final fun <get-isValid>(): kotlin/Boolean // com.kelvsyc.kotlin.luxon/LuxonDateTime.isValid.<get-isValid>|<get-isValid>(){}[0]
+    final val millisecond // com.kelvsyc.kotlin.luxon/LuxonDateTime.millisecond|{}millisecond[0]
+        final fun <get-millisecond>(): kotlin/Int // com.kelvsyc.kotlin.luxon/LuxonDateTime.millisecond.<get-millisecond>|<get-millisecond>(){}[0]
+    final val minute // com.kelvsyc.kotlin.luxon/LuxonDateTime.minute|{}minute[0]
+        final fun <get-minute>(): kotlin/Int // com.kelvsyc.kotlin.luxon/LuxonDateTime.minute.<get-minute>|<get-minute>(){}[0]
+    final val month // com.kelvsyc.kotlin.luxon/LuxonDateTime.month|{}month[0]
+        final fun <get-month>(): kotlin/Int // com.kelvsyc.kotlin.luxon/LuxonDateTime.month.<get-month>|<get-month>(){}[0]
+    final val second // com.kelvsyc.kotlin.luxon/LuxonDateTime.second|{}second[0]
+        final fun <get-second>(): kotlin/Int // com.kelvsyc.kotlin.luxon/LuxonDateTime.second.<get-second>|<get-second>(){}[0]
+    final val year // com.kelvsyc.kotlin.luxon/LuxonDateTime.year|{}year[0]
+        final fun <get-year>(): kotlin/Int // com.kelvsyc.kotlin.luxon/LuxonDateTime.year.<get-year>|<get-year>(){}[0]
+    final val zoneName // com.kelvsyc.kotlin.luxon/LuxonDateTime.zoneName|{}zoneName[0]
+        final fun <get-zoneName>(): kotlin/String // com.kelvsyc.kotlin.luxon/LuxonDateTime.zoneName.<get-zoneName>|<get-zoneName>(){}[0]
+
+    final fun minus(com.kelvsyc.kotlin.luxon/LuxonDuration): com.kelvsyc.kotlin.luxon/LuxonDateTime // com.kelvsyc.kotlin.luxon/LuxonDateTime.minus|minus(com.kelvsyc.kotlin.luxon.LuxonDuration){}[0]
+    final fun plus(com.kelvsyc.kotlin.luxon/LuxonDuration): com.kelvsyc.kotlin.luxon/LuxonDateTime // com.kelvsyc.kotlin.luxon/LuxonDateTime.plus|plus(com.kelvsyc.kotlin.luxon.LuxonDuration){}[0]
+    final fun setZone(kotlin/String): com.kelvsyc.kotlin.luxon/LuxonDateTime // com.kelvsyc.kotlin.luxon/LuxonDateTime.setZone|setZone(kotlin.String){}[0]
+    final fun toMillis(): kotlin/Double // com.kelvsyc.kotlin.luxon/LuxonDateTime.toMillis|toMillis(){}[0]
+    final fun until(com.kelvsyc.kotlin.luxon/LuxonDateTime): com.kelvsyc.kotlin.luxon/LuxonInterval // com.kelvsyc.kotlin.luxon/LuxonDateTime.until|until(com.kelvsyc.kotlin.luxon.LuxonDateTime){}[0]
+}
+
+final class com.kelvsyc.kotlin.luxon/LuxonDuration { // com.kelvsyc.kotlin.luxon/LuxonDuration|null[0]
+    constructor <init>() // com.kelvsyc.kotlin.luxon/LuxonDuration.<init>|<init>(){}[0]
+
+    final val days // com.kelvsyc.kotlin.luxon/LuxonDuration.days|{}days[0]
+        final fun <get-days>(): kotlin/Double // com.kelvsyc.kotlin.luxon/LuxonDuration.days.<get-days>|<get-days>(){}[0]
+    final val hours // com.kelvsyc.kotlin.luxon/LuxonDuration.hours|{}hours[0]
+        final fun <get-hours>(): kotlin/Double // com.kelvsyc.kotlin.luxon/LuxonDuration.hours.<get-hours>|<get-hours>(){}[0]
+    final val isValid // com.kelvsyc.kotlin.luxon/LuxonDuration.isValid|{}isValid[0]
+        final fun <get-isValid>(): kotlin/Boolean // com.kelvsyc.kotlin.luxon/LuxonDuration.isValid.<get-isValid>|<get-isValid>(){}[0]
+    final val milliseconds // com.kelvsyc.kotlin.luxon/LuxonDuration.milliseconds|{}milliseconds[0]
+        final fun <get-milliseconds>(): kotlin/Double // com.kelvsyc.kotlin.luxon/LuxonDuration.milliseconds.<get-milliseconds>|<get-milliseconds>(){}[0]
+    final val minutes // com.kelvsyc.kotlin.luxon/LuxonDuration.minutes|{}minutes[0]
+        final fun <get-minutes>(): kotlin/Double // com.kelvsyc.kotlin.luxon/LuxonDuration.minutes.<get-minutes>|<get-minutes>(){}[0]
+    final val months // com.kelvsyc.kotlin.luxon/LuxonDuration.months|{}months[0]
+        final fun <get-months>(): kotlin/Double // com.kelvsyc.kotlin.luxon/LuxonDuration.months.<get-months>|<get-months>(){}[0]
+    final val seconds // com.kelvsyc.kotlin.luxon/LuxonDuration.seconds|{}seconds[0]
+        final fun <get-seconds>(): kotlin/Double // com.kelvsyc.kotlin.luxon/LuxonDuration.seconds.<get-seconds>|<get-seconds>(){}[0]
+    final val weeks // com.kelvsyc.kotlin.luxon/LuxonDuration.weeks|{}weeks[0]
+        final fun <get-weeks>(): kotlin/Double // com.kelvsyc.kotlin.luxon/LuxonDuration.weeks.<get-weeks>|<get-weeks>(){}[0]
+    final val years // com.kelvsyc.kotlin.luxon/LuxonDuration.years|{}years[0]
+        final fun <get-years>(): kotlin/Double // com.kelvsyc.kotlin.luxon/LuxonDuration.years.<get-years>|<get-years>(){}[0]
+
+    final fun toMillis(): kotlin/Double // com.kelvsyc.kotlin.luxon/LuxonDuration.toMillis|toMillis(){}[0]
+}
+
+final class com.kelvsyc.kotlin.luxon/LuxonInterval { // com.kelvsyc.kotlin.luxon/LuxonInterval|null[0]
+    constructor <init>() // com.kelvsyc.kotlin.luxon/LuxonInterval.<init>|<init>(){}[0]
+
+    final val end // com.kelvsyc.kotlin.luxon/LuxonInterval.end|{}end[0]
+        final fun <get-end>(): com.kelvsyc.kotlin.luxon/LuxonDateTime // com.kelvsyc.kotlin.luxon/LuxonInterval.end.<get-end>|<get-end>(){}[0]
+    final val isValid // com.kelvsyc.kotlin.luxon/LuxonInterval.isValid|{}isValid[0]
+        final fun <get-isValid>(): kotlin/Boolean // com.kelvsyc.kotlin.luxon/LuxonInterval.isValid.<get-isValid>|<get-isValid>(){}[0]
+    final val start // com.kelvsyc.kotlin.luxon/LuxonInterval.start|{}start[0]
+        final fun <get-start>(): com.kelvsyc.kotlin.luxon/LuxonDateTime // com.kelvsyc.kotlin.luxon/LuxonInterval.start.<get-start>|<get-start>(){}[0]
+}
+
+final val com.kelvsyc.kotlin.luxon/luxonDurationToDateTimePeriod // com.kelvsyc.kotlin.luxon/luxonDurationToDateTimePeriod|{}luxonDurationToDateTimePeriod[0]
+    final fun <get-luxonDurationToDateTimePeriod>(): com.kelvsyc.kotlin.core/Converter<com.kelvsyc.kotlin.luxon/LuxonDuration, kotlinx.datetime/DateTimePeriod> // com.kelvsyc.kotlin.luxon/luxonDurationToDateTimePeriod.<get-luxonDurationToDateTimePeriod>|<get-luxonDurationToDateTimePeriod>(){}[0]
+final val com.kelvsyc.kotlin.luxon/luxonDurationToKotlinDuration // com.kelvsyc.kotlin.luxon/luxonDurationToKotlinDuration|{}luxonDurationToKotlinDuration[0]
+    final fun <get-luxonDurationToKotlinDuration>(): com.kelvsyc.kotlin.core/Converter<com.kelvsyc.kotlin.luxon/LuxonDuration, kotlin.time/Duration> // com.kelvsyc.kotlin.luxon/luxonDurationToKotlinDuration.<get-luxonDurationToKotlinDuration>|<get-luxonDurationToKotlinDuration>(){}[0]
+final val com.kelvsyc.kotlin.luxon/luxonIntervalToInstantRange // com.kelvsyc.kotlin.luxon/luxonIntervalToInstantRange|{}luxonIntervalToInstantRange[0]
+    final fun <get-luxonIntervalToInstantRange>(): com.kelvsyc.kotlin.core/Converter<com.kelvsyc.kotlin.luxon/LuxonInterval, kotlin.ranges/ClosedRange<kotlin.time/Instant>> // com.kelvsyc.kotlin.luxon/luxonIntervalToInstantRange.<get-luxonIntervalToInstantRange>|<get-luxonIntervalToInstantRange>(){}[0]
+
+final fun (com.kelvsyc.kotlin.luxon/LuxonDateTime).com.kelvsyc.kotlin.luxon/minus(kotlin.time/Duration): com.kelvsyc.kotlin.luxon/LuxonDateTime // com.kelvsyc.kotlin.luxon/minus|minus@com.kelvsyc.kotlin.luxon.LuxonDateTime(kotlin.time.Duration){}[0]
+final fun (com.kelvsyc.kotlin.luxon/LuxonDateTime).com.kelvsyc.kotlin.luxon/plus(kotlin.time/Duration): com.kelvsyc.kotlin.luxon/LuxonDateTime // com.kelvsyc.kotlin.luxon/plus|plus@com.kelvsyc.kotlin.luxon.LuxonDateTime(kotlin.time.Duration){}[0]
+final fun (com.kelvsyc.kotlin.luxon/LuxonDateTime).com.kelvsyc.kotlin.luxon/rangeTo(com.kelvsyc.kotlin.luxon/LuxonDateTime): com.kelvsyc.kotlin.luxon/LuxonInterval // com.kelvsyc.kotlin.luxon/rangeTo|rangeTo@com.kelvsyc.kotlin.luxon.LuxonDateTime(com.kelvsyc.kotlin.luxon.LuxonDateTime){}[0]
+final fun (com.kelvsyc.kotlin.luxon/LuxonDateTime).com.kelvsyc.kotlin.luxon/toKotlinInstant(): kotlin.time/Instant // com.kelvsyc.kotlin.luxon/toKotlinInstant|toKotlinInstant@com.kelvsyc.kotlin.luxon.LuxonDateTime(){}[0]
+final fun (com.kelvsyc.kotlin.luxon/LuxonDuration).com.kelvsyc.kotlin.luxon/toKotlinDateTimePeriod(): kotlinx.datetime/DateTimePeriod // com.kelvsyc.kotlin.luxon/toKotlinDateTimePeriod|toKotlinDateTimePeriod@com.kelvsyc.kotlin.luxon.LuxonDuration(){}[0]
+final fun (com.kelvsyc.kotlin.luxon/LuxonDuration).com.kelvsyc.kotlin.luxon/toKotlinDuration(): kotlin.time/Duration // com.kelvsyc.kotlin.luxon/toKotlinDuration|toKotlinDuration@com.kelvsyc.kotlin.luxon.LuxonDuration(){}[0]
+final fun (com.kelvsyc.kotlin.luxon/LuxonInterval).com.kelvsyc.kotlin.luxon/toInstantRange(): kotlin.ranges/ClosedRange<kotlin.time/Instant> // com.kelvsyc.kotlin.luxon/toInstantRange|toInstantRange@com.kelvsyc.kotlin.luxon.LuxonInterval(){}[0]
+final fun (kotlin.ranges/ClosedRange<kotlin.time/Instant>).com.kelvsyc.kotlin.luxon/toLuxonInterval(): com.kelvsyc.kotlin.luxon/LuxonInterval // com.kelvsyc.kotlin.luxon/toLuxonInterval|toLuxonInterval@kotlin.ranges.ClosedRange<kotlin.time.Instant>(){}[0]
+final fun (kotlin.time/Duration).com.kelvsyc.kotlin.luxon/toLuxonDuration(): com.kelvsyc.kotlin.luxon/LuxonDuration // com.kelvsyc.kotlin.luxon/toLuxonDuration|toLuxonDuration@kotlin.time.Duration(){}[0]
+final fun (kotlin.time/Instant).com.kelvsyc.kotlin.luxon/toLuxonDateTime(kotlin/String = ...): com.kelvsyc.kotlin.luxon/LuxonDateTime // com.kelvsyc.kotlin.luxon/toLuxonDateTime|toLuxonDateTime@kotlin.time.Instant(kotlin.String){}[0]
+final fun (kotlinx.datetime/DateTimePeriod).com.kelvsyc.kotlin.luxon/toLuxonDuration(): com.kelvsyc.kotlin.luxon/LuxonDuration // com.kelvsyc.kotlin.luxon/toLuxonDuration|toLuxonDuration@kotlinx.datetime.DateTimePeriod(){}[0]
+final fun com.kelvsyc.kotlin.luxon/instantToLuxonDateTime(kotlin/String = ...): com.kelvsyc.kotlin.core/Converter<kotlin.time/Instant, com.kelvsyc.kotlin.luxon/LuxonDateTime> // com.kelvsyc.kotlin.luxon/instantToLuxonDateTime|instantToLuxonDateTime(kotlin.String){}[0]

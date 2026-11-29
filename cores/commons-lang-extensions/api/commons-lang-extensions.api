@@ -1,0 +1,49 @@
+public final class com/kelvsyc/kotlin/commons/lang/RangeExtensionsKt {
+	public static final fun toClosedRange (Lorg/apache/commons/lang3/Range;)Lkotlin/ranges/ClosedRange;
+	public static final fun toCommonsRange (Lkotlin/ranges/ClosedRange;)Lorg/apache/commons/lang3/Range;
+}
+
+public final class com/kelvsyc/kotlin/commons/lang/math/FractionBridgeKt {
+	public static final fun getFractionConverter (Lcom/kelvsyc/kotlin/core/Rational$Companion;)Lcom/kelvsyc/kotlin/core/Converter;
+	public static final fun toFraction (Lcom/kelvsyc/kotlin/core/Rational;)Lorg/apache/commons/lang3/math/Fraction;
+	public static final fun toRational (Lorg/apache/commons/lang3/math/Fraction;)Lcom/kelvsyc/kotlin/core/Rational;
+}
+
+public final class com/kelvsyc/kotlin/commons/lang/math/FractionExtensionsKt {
+	public static final fun component1 (Lorg/apache/commons/lang3/math/Fraction;)I
+	public static final fun component2 (Lorg/apache/commons/lang3/math/Fraction;)I
+	public static final fun div (Lorg/apache/commons/lang3/math/Fraction;I)Lorg/apache/commons/lang3/math/Fraction;
+	public static final fun div (Lorg/apache/commons/lang3/math/Fraction;Lorg/apache/commons/lang3/math/Fraction;)Lorg/apache/commons/lang3/math/Fraction;
+	public static final fun minus (Lorg/apache/commons/lang3/math/Fraction;I)Lorg/apache/commons/lang3/math/Fraction;
+	public static final fun minus (Lorg/apache/commons/lang3/math/Fraction;Lorg/apache/commons/lang3/math/Fraction;)Lorg/apache/commons/lang3/math/Fraction;
+	public static final fun plus (Lorg/apache/commons/lang3/math/Fraction;I)Lorg/apache/commons/lang3/math/Fraction;
+	public static final fun plus (Lorg/apache/commons/lang3/math/Fraction;Lorg/apache/commons/lang3/math/Fraction;)Lorg/apache/commons/lang3/math/Fraction;
+	public static final fun times (Lorg/apache/commons/lang3/math/Fraction;I)Lorg/apache/commons/lang3/math/Fraction;
+	public static final fun times (Lorg/apache/commons/lang3/math/Fraction;Lorg/apache/commons/lang3/math/Fraction;)Lorg/apache/commons/lang3/math/Fraction;
+	public static final fun unaryMinus (Lorg/apache/commons/lang3/math/Fraction;)Lorg/apache/commons/lang3/math/Fraction;
+	public static final fun unaryPlus (Lorg/apache/commons/lang3/math/Fraction;)Lorg/apache/commons/lang3/math/Fraction;
+}
+
+public final class com/kelvsyc/kotlin/commons/lang/math/FractionRationalArithmeticKt {
+	public static final fun getFraction (Lcom/kelvsyc/kotlin/core/traits/rational/RationalArithmetic$Companion;)Lcom/kelvsyc/kotlin/core/traits/rational/RationalArithmetic;
+}
+
+public final class com/kelvsyc/kotlin/commons/lang/reflect/TypeUtilsExtensionsKt {
+	public static final fun buildWildcardType (Lkotlin/jvm/functions/Function1;)Ljava/lang/reflect/WildcardType;
+	public static final fun parameterizedTypeOf (Lkotlin/reflect/KClass;[Ljava/lang/reflect/Type;)Ljava/lang/reflect/ParameterizedType;
+}
+
+public final class com/kelvsyc/kotlin/commons/lang/tuple/PairExtensionsKt {
+	public static final fun component1 (Lorg/apache/commons/lang3/tuple/Pair;)Ljava/lang/Object;
+	public static final fun component1 (Lorg/apache/commons/lang3/tuple/Triple;)Ljava/lang/Object;
+	public static final fun component2 (Lorg/apache/commons/lang3/tuple/Pair;)Ljava/lang/Object;
+	public static final fun component2 (Lorg/apache/commons/lang3/tuple/Triple;)Ljava/lang/Object;
+	public static final fun component3 (Lorg/apache/commons/lang3/tuple/Triple;)Ljava/lang/Object;
+	public static final fun toImmutablePair (Lkotlin/Pair;)Lorg/apache/commons/lang3/tuple/ImmutablePair;
+	public static final fun toImmutableTriple (Lkotlin/Triple;)Lorg/apache/commons/lang3/tuple/ImmutableTriple;
+	public static final fun toKotlinPair (Lorg/apache/commons/lang3/tuple/Pair;)Lkotlin/Pair;
+	public static final fun toKotlinTriple (Lorg/apache/commons/lang3/tuple/Triple;)Lkotlin/Triple;
+	public static final fun toMutablePair (Lkotlin/Pair;)Lorg/apache/commons/lang3/tuple/MutablePair;
+	public static final fun toMutableTriple (Lkotlin/Triple;)Lorg/apache/commons/lang3/tuple/MutableTriple;
+}
+

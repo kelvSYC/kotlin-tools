@@ -1,0 +1,356 @@
+public final class com/kelvsyc/kotlin/guava/BigDecimalsKt {
+	public static final fun roundToDouble (Ljava/math/BigDecimal;Ljava/math/RoundingMode;)D
+}
+
+public final class com/kelvsyc/kotlin/guava/BigIntegersKt {
+	public static final fun getCeilingPowerOfTwo (Ljava/math/BigInteger;)Ljava/math/BigInteger;
+	public static final fun getFloorPowerOfTwo (Ljava/math/BigInteger;)Ljava/math/BigInteger;
+	public static final fun isPowerOfTwo (Ljava/math/BigInteger;)Z
+	public static final fun log10 (Ljava/math/BigInteger;Ljava/math/RoundingMode;)I
+	public static final fun log2 (Ljava/math/BigInteger;Ljava/math/RoundingMode;)I
+	public static final fun roundToDouble (Ljava/math/BigInteger;Ljava/math/RoundingMode;)D
+	public static final fun sqrt (Ljava/math/BigInteger;Ljava/math/RoundingMode;)Ljava/math/BigInteger;
+}
+
+public final class com/kelvsyc/kotlin/guava/CharRangesKt {
+	public static final fun getCharRangeToGuavaRange ()Lcom/kelvsyc/kotlin/core/Converter;
+	public static final fun toCharRange (Lcom/google/common/collect/Range;)Lkotlin/ranges/CharRange;
+	public static final fun toGuavaRange (Lkotlin/ranges/CharRange;)Lcom/google/common/collect/Range;
+}
+
+public final class com/kelvsyc/kotlin/guava/Comparators {
+	public static final field INSTANCE Lcom/kelvsyc/kotlin/guava/Comparators;
+	public final fun getUnsignedByteComparator ()Ljava/util/Comparator;
+	public final fun getUnsignedIntComparator ()Ljava/util/Comparator;
+	public final fun getUnsignedLongComparator ()Ljava/util/Comparator;
+}
+
+public final class com/kelvsyc/kotlin/guava/DoubleMathKt {
+	public static final fun log2 (DLjava/math/RoundingMode;)I
+	public static final fun roundToBigInteger (DLjava/math/RoundingMode;)Ljava/math/BigInteger;
+	public static final fun roundToInt (DLjava/math/RoundingMode;)I
+	public static final fun roundToLong (DLjava/math/RoundingMode;)J
+}
+
+public final class com/kelvsyc/kotlin/guava/EnumDiscreteDomain : com/google/common/collect/DiscreteDomain, java/io/Serializable {
+	public fun <init> (Ljava/lang/Class;)V
+	public fun <init> ([Ljava/lang/Enum;)V
+	public synthetic fun distance (Ljava/lang/Comparable;Ljava/lang/Comparable;)J
+	public fun distance (Ljava/lang/Enum;Ljava/lang/Enum;)J
+	public synthetic fun maxValue ()Ljava/lang/Comparable;
+	public fun maxValue ()Ljava/lang/Enum;
+	public synthetic fun minValue ()Ljava/lang/Comparable;
+	public fun minValue ()Ljava/lang/Enum;
+	public synthetic fun next (Ljava/lang/Comparable;)Ljava/lang/Comparable;
+	public fun next (Ljava/lang/Enum;)Ljava/lang/Enum;
+	public synthetic fun previous (Ljava/lang/Comparable;)Ljava/lang/Comparable;
+	public fun previous (Ljava/lang/Enum;)Ljava/lang/Enum;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/kotlin/guava/EscapersKt {
+	public static final fun buildEscaper (Lkotlin/jvm/functions/Function1;)Lcom/google/common/escape/Escaper;
+}
+
+public final class com/kelvsyc/kotlin/guava/FilesKt {
+	public static final fun asByteSink (Ljava/io/File;[Lcom/google/common/io/FileWriteMode;)Lcom/google/common/io/ByteSink;
+	public static final fun asByteSource (Ljava/io/File;)Lcom/google/common/io/ByteSource;
+	public static final fun asCharSink (Ljava/io/File;Ljava/nio/charset/Charset;[Lcom/google/common/io/FileWriteMode;)Lcom/google/common/io/CharSink;
+	public static final fun asCharSource (Ljava/io/File;Ljava/nio/charset/Charset;)Lcom/google/common/io/CharSource;
+}
+
+public final class com/kelvsyc/kotlin/guava/HashFunctionsKt {
+	public static final fun hash (Lcom/google/common/hash/HashFunction;ILkotlin/jvm/functions/Function1;)Lcom/google/common/hash/HashCode;
+	public static final fun hash (Lcom/google/common/hash/HashFunction;Lkotlin/jvm/functions/Function1;)Lcom/google/common/hash/HashCode;
+}
+
+public final class com/kelvsyc/kotlin/guava/IntRangesKt {
+	public static final fun getIntRangeToGuavaRange ()Lcom/kelvsyc/kotlin/core/Converter;
+	public static final fun toGuavaRange (Lkotlin/ranges/IntRange;)Lcom/google/common/collect/Range;
+	public static final fun toIntRange (Lcom/google/common/collect/Range;)Lkotlin/ranges/IntRange;
+}
+
+public final class com/kelvsyc/kotlin/guava/IntegerMathKt {
+	public static final fun log10 (ILjava/math/RoundingMode;)I
+	public static final fun log10 (JLjava/math/RoundingMode;)I
+	public static final fun log2 (ILjava/math/RoundingMode;)I
+	public static final fun log2 (JLjava/math/RoundingMode;)I
+	public static final fun roundToDouble (JLjava/math/RoundingMode;)D
+	public static final fun sqrt (ILjava/math/RoundingMode;)I
+	public static final fun sqrt (JLjava/math/RoundingMode;)J
+}
+
+public final class com/kelvsyc/kotlin/guava/LongRangesKt {
+	public static final fun getLongRangeToGuavaRange ()Lcom/kelvsyc/kotlin/core/Converter;
+	public static final fun toGuavaRange (Lkotlin/ranges/LongRange;)Lcom/google/common/collect/Range;
+	public static final fun toLongRange (Lcom/google/common/collect/Range;)Lkotlin/ranges/LongRange;
+}
+
+public final class com/kelvsyc/kotlin/guava/PathsKt {
+	public static final fun asByteSink (Ljava/nio/file/Path;[Ljava/nio/file/OpenOption;)Lcom/google/common/io/ByteSink;
+	public static final fun asByteSource (Ljava/nio/file/Path;[Ljava/nio/file/OpenOption;)Lcom/google/common/io/ByteSource;
+	public static final fun asCharSink (Ljava/nio/file/Path;Ljava/nio/charset/Charset;[Ljava/nio/file/OpenOption;)Lcom/google/common/io/CharSink;
+	public static final fun asCharSource (Ljava/nio/file/Path;Ljava/nio/charset/Charset;[Ljava/nio/file/OpenOption;)Lcom/google/common/io/CharSource;
+}
+
+public final class com/kelvsyc/kotlin/guava/RangesKt {
+	public static final fun closedRangeToGuavaRange ()Lcom/kelvsyc/kotlin/core/Converter;
+	public static final fun lowerBoundTypeOrNull (Lcom/google/common/collect/Range;)Lcom/google/common/collect/BoundType;
+	public static final fun lowerEndpointOrNull (Lcom/google/common/collect/Range;)Ljava/lang/Comparable;
+	public static final fun openEndRangeToGuavaRange ()Lcom/kelvsyc/kotlin/core/Converter;
+	public static final fun toClosedRange (Lcom/google/common/collect/Range;)Lkotlin/ranges/ClosedRange;
+	public static final fun toGuavaRange (Lkotlin/ranges/ClosedRange;)Lcom/google/common/collect/Range;
+	public static final fun toGuavaRange (Lkotlin/ranges/OpenEndRange;)Lcom/google/common/collect/Range;
+	public static final fun toOpenEndRange (Lcom/google/common/collect/Range;)Lkotlin/ranges/OpenEndRange;
+	public static final fun upperBoundTypeOrNull (Lcom/google/common/collect/Range;)Lcom/google/common/collect/BoundType;
+	public static final fun upperEndpointOrNull (Lcom/google/common/collect/Range;)Ljava/lang/Comparable;
+}
+
+public final class com/kelvsyc/kotlin/guava/ShortDiscreteDomain : com/google/common/collect/DiscreteDomain, java/io/Serializable {
+	public static final field INSTANCE Lcom/kelvsyc/kotlin/guava/ShortDiscreteDomain;
+	public synthetic fun distance (Ljava/lang/Comparable;Ljava/lang/Comparable;)J
+	public fun distance (SS)J
+	public synthetic fun maxValue ()Ljava/lang/Comparable;
+	public fun maxValue ()Ljava/lang/Short;
+	public synthetic fun minValue ()Ljava/lang/Comparable;
+	public fun minValue ()Ljava/lang/Short;
+	public synthetic fun next (Ljava/lang/Comparable;)Ljava/lang/Comparable;
+	public fun next (S)Ljava/lang/Short;
+	public synthetic fun previous (Ljava/lang/Comparable;)Ljava/lang/Comparable;
+	public fun previous (S)Ljava/lang/Short;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/kotlin/guava/TypeTokensKt {
+	public static final fun toTypeToken (Lkotlin/reflect/KType;)Lcom/google/common/reflect/TypeToken;
+}
+
+public final class com/kelvsyc/kotlin/guava/UByteDiscreteDomain : com/google/common/collect/DiscreteDomain, java/io/Serializable {
+	public static final field INSTANCE Lcom/kelvsyc/kotlin/guava/UByteDiscreteDomain;
+	public synthetic fun distance (Ljava/lang/Comparable;Ljava/lang/Comparable;)J
+	public fun distance-YVftJsw (BB)J
+	public synthetic fun maxValue ()Ljava/lang/Comparable;
+	public fun maxValue-w2LRezQ ()B
+	public synthetic fun minValue ()Ljava/lang/Comparable;
+	public fun minValue-w2LRezQ ()B
+	public synthetic fun next (Ljava/lang/Comparable;)Ljava/lang/Comparable;
+	public fun next-5mZPOvo (B)Lkotlin/UByte;
+	public synthetic fun previous (Ljava/lang/Comparable;)Ljava/lang/Comparable;
+	public fun previous-5mZPOvo (B)Lkotlin/UByte;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/kotlin/guava/UIntDiscreteDomain : com/google/common/collect/DiscreteDomain, java/io/Serializable {
+	public static final field INSTANCE Lcom/kelvsyc/kotlin/guava/UIntDiscreteDomain;
+	public synthetic fun distance (Ljava/lang/Comparable;Ljava/lang/Comparable;)J
+	public fun distance-feOb9K0 (II)J
+	public synthetic fun maxValue ()Ljava/lang/Comparable;
+	public fun maxValue-pVg5ArA ()I
+	public synthetic fun minValue ()Ljava/lang/Comparable;
+	public fun minValue-pVg5ArA ()I
+	public synthetic fun next (Ljava/lang/Comparable;)Ljava/lang/Comparable;
+	public fun next-XTOvfJI (I)Lkotlin/UInt;
+	public synthetic fun previous (Ljava/lang/Comparable;)Ljava/lang/Comparable;
+	public fun previous-XTOvfJI (I)Lkotlin/UInt;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/kotlin/guava/ULongDiscreteDomain : com/google/common/collect/DiscreteDomain, java/io/Serializable {
+	public static final field INSTANCE Lcom/kelvsyc/kotlin/guava/ULongDiscreteDomain;
+	public synthetic fun distance (Ljava/lang/Comparable;Ljava/lang/Comparable;)J
+	public fun distance-PWzV0Is (JJ)J
+	public synthetic fun maxValue ()Ljava/lang/Comparable;
+	public fun maxValue-s-VKNKU ()J
+	public synthetic fun minValue ()Ljava/lang/Comparable;
+	public fun minValue-s-VKNKU ()J
+	public synthetic fun next (Ljava/lang/Comparable;)Ljava/lang/Comparable;
+	public fun next-aouQNdc (J)Lkotlin/ULong;
+	public synthetic fun previous (Ljava/lang/Comparable;)Ljava/lang/Comparable;
+	public fun previous-aouQNdc (J)Lkotlin/ULong;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/kotlin/guava/UShortDiscreteDomain : com/google/common/collect/DiscreteDomain, java/io/Serializable {
+	public static final field INSTANCE Lcom/kelvsyc/kotlin/guava/UShortDiscreteDomain;
+	public synthetic fun distance (Ljava/lang/Comparable;Ljava/lang/Comparable;)J
+	public fun distance-HQPci0I (SS)J
+	public synthetic fun maxValue ()Ljava/lang/Comparable;
+	public fun maxValue-Mh2AYeg ()S
+	public synthetic fun minValue ()Ljava/lang/Comparable;
+	public fun minValue-Mh2AYeg ()S
+	public synthetic fun next (Ljava/lang/Comparable;)Ljava/lang/Comparable;
+	public fun next-SwXs7Sw (S)Lkotlin/UShort;
+	public synthetic fun previous (Ljava/lang/Comparable;)Ljava/lang/Comparable;
+	public fun previous-SwXs7Sw (S)Lkotlin/UShort;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/kotlin/guava/UnsignedIntegerDiscreteDomain : com/google/common/collect/DiscreteDomain, java/io/Serializable {
+	public static final field INSTANCE Lcom/kelvsyc/kotlin/guava/UnsignedIntegerDiscreteDomain;
+	public fun distance (Lcom/google/common/primitives/UnsignedInteger;Lcom/google/common/primitives/UnsignedInteger;)J
+	public synthetic fun distance (Ljava/lang/Comparable;Ljava/lang/Comparable;)J
+	public fun maxValue ()Lcom/google/common/primitives/UnsignedInteger;
+	public synthetic fun maxValue ()Ljava/lang/Comparable;
+	public fun minValue ()Lcom/google/common/primitives/UnsignedInteger;
+	public synthetic fun minValue ()Ljava/lang/Comparable;
+	public fun next (Lcom/google/common/primitives/UnsignedInteger;)Lcom/google/common/primitives/UnsignedInteger;
+	public synthetic fun next (Ljava/lang/Comparable;)Ljava/lang/Comparable;
+	public fun previous (Lcom/google/common/primitives/UnsignedInteger;)Lcom/google/common/primitives/UnsignedInteger;
+	public synthetic fun previous (Ljava/lang/Comparable;)Ljava/lang/Comparable;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/kotlin/guava/UnsignedIntegersKt {
+	public static final fun div (Lcom/google/common/primitives/UnsignedInteger;Lcom/google/common/primitives/UnsignedInteger;)Lcom/google/common/primitives/UnsignedInteger;
+	public static final fun getUIntToUnsignedInteger ()Lcom/kelvsyc/kotlin/core/Converter;
+	public static final fun getUnsignedInteger (Lcom/kelvsyc/kotlin/core/traits/integral/CeilDiv$Companion;)Lcom/kelvsyc/kotlin/core/traits/integral/CeilDiv;
+	public static final fun getUnsignedInteger (Lcom/kelvsyc/kotlin/core/traits/integral/Gcd$Companion;)Lcom/kelvsyc/kotlin/core/traits/integral/Gcd;
+	public static final fun getUnsignedInteger (Lcom/kelvsyc/kotlin/core/traits/integral/IntegerArithmetic$Companion;)Lcom/kelvsyc/kotlin/core/traits/integral/IntegerArithmetic;
+	public static final fun getUnsignedInteger (Lcom/kelvsyc/kotlin/core/traits/integral/PowerOfTwo$Companion;)Lcom/kelvsyc/kotlin/core/traits/integral/PowerOfTwo;
+	public static final fun getUnsignedInteger (Lcom/kelvsyc/kotlin/core/traits/integral/RoundingRightShift$Companion;)Lcom/kelvsyc/kotlin/core/traits/integral/RoundingRightShift;
+	public static final fun getUnsignedInteger (Lcom/kelvsyc/kotlin/core/traits/integral/StickyRightShift$Companion;)Lcom/kelvsyc/kotlin/core/traits/integral/StickyRightShift;
+	public static final fun getUnsignedInteger (Lcom/kelvsyc/kotlin/core/traits/integral/UInt32$Companion;)Lcom/kelvsyc/kotlin/core/traits/integral/UInt32;
+	public static final fun rem (Lcom/google/common/primitives/UnsignedInteger;Lcom/google/common/primitives/UnsignedInteger;)Lcom/google/common/primitives/UnsignedInteger;
+	public static final fun toUInt (Lcom/google/common/primitives/UnsignedInteger;)I
+	public static final fun toUnsignedInteger-WZ4Q5Ns (I)Lcom/google/common/primitives/UnsignedInteger;
+}
+
+public final class com/kelvsyc/kotlin/guava/UnsignedLongDiscreteDomain : com/google/common/collect/DiscreteDomain, java/io/Serializable {
+	public static final field INSTANCE Lcom/kelvsyc/kotlin/guava/UnsignedLongDiscreteDomain;
+	public fun distance (Lcom/google/common/primitives/UnsignedLong;Lcom/google/common/primitives/UnsignedLong;)J
+	public synthetic fun distance (Ljava/lang/Comparable;Ljava/lang/Comparable;)J
+	public fun maxValue ()Lcom/google/common/primitives/UnsignedLong;
+	public synthetic fun maxValue ()Ljava/lang/Comparable;
+	public fun minValue ()Lcom/google/common/primitives/UnsignedLong;
+	public synthetic fun minValue ()Ljava/lang/Comparable;
+	public fun next (Lcom/google/common/primitives/UnsignedLong;)Lcom/google/common/primitives/UnsignedLong;
+	public synthetic fun next (Ljava/lang/Comparable;)Ljava/lang/Comparable;
+	public fun previous (Lcom/google/common/primitives/UnsignedLong;)Lcom/google/common/primitives/UnsignedLong;
+	public synthetic fun previous (Ljava/lang/Comparable;)Ljava/lang/Comparable;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/kotlin/guava/UnsignedLongsKt {
+	public static final fun div (Lcom/google/common/primitives/UnsignedLong;Lcom/google/common/primitives/UnsignedLong;)Lcom/google/common/primitives/UnsignedLong;
+	public static final fun getULongToUnsignedLong ()Lcom/kelvsyc/kotlin/core/Converter;
+	public static final fun getUnsignedLong (Lcom/kelvsyc/kotlin/core/traits/integral/CeilDiv$Companion;)Lcom/kelvsyc/kotlin/core/traits/integral/CeilDiv;
+	public static final fun getUnsignedLong (Lcom/kelvsyc/kotlin/core/traits/integral/Gcd$Companion;)Lcom/kelvsyc/kotlin/core/traits/integral/Gcd;
+	public static final fun getUnsignedLong (Lcom/kelvsyc/kotlin/core/traits/integral/IntegerArithmetic$Companion;)Lcom/kelvsyc/kotlin/core/traits/integral/IntegerArithmetic;
+	public static final fun getUnsignedLong (Lcom/kelvsyc/kotlin/core/traits/integral/PowerOfTwo$Companion;)Lcom/kelvsyc/kotlin/core/traits/integral/PowerOfTwo;
+	public static final fun getUnsignedLong (Lcom/kelvsyc/kotlin/core/traits/integral/RoundingRightShift$Companion;)Lcom/kelvsyc/kotlin/core/traits/integral/RoundingRightShift;
+	public static final fun getUnsignedLong (Lcom/kelvsyc/kotlin/core/traits/integral/StickyRightShift$Companion;)Lcom/kelvsyc/kotlin/core/traits/integral/StickyRightShift;
+	public static final fun getUnsignedLong (Lcom/kelvsyc/kotlin/core/traits/integral/UInt64$Companion;)Lcom/kelvsyc/kotlin/core/traits/integral/UInt64;
+	public static final fun rem (Lcom/google/common/primitives/UnsignedLong;Lcom/google/common/primitives/UnsignedLong;)Lcom/google/common/primitives/UnsignedLong;
+	public static final fun toULong (Lcom/google/common/primitives/UnsignedLong;)J
+	public static final fun toUnsignedLong-VKZWuLQ (J)Lcom/google/common/primitives/UnsignedLong;
+}
+
+public final class com/kelvsyc/kotlin/guava/collect/BiMapsKt {
+	public static final fun biMapOf ()Lcom/google/common/collect/BiMap;
+	public static final fun biMapOf (Lkotlin/Pair;)Lcom/google/common/collect/BiMap;
+	public static final fun biMapOf (Lkotlin/Pair;Lkotlin/Pair;)Lcom/google/common/collect/BiMap;
+	public static final fun biMapOf (Lkotlin/Pair;Lkotlin/Pair;Lkotlin/Pair;)Lcom/google/common/collect/BiMap;
+	public static final fun biMapOf (Lkotlin/Pair;Lkotlin/Pair;Lkotlin/Pair;Lkotlin/Pair;)Lcom/google/common/collect/BiMap;
+	public static final fun biMapOf (Lkotlin/Pair;Lkotlin/Pair;Lkotlin/Pair;Lkotlin/Pair;Lkotlin/Pair;)Lcom/google/common/collect/BiMap;
+	public static final fun biMapOf ([Lkotlin/Pair;)Lcom/google/common/collect/BiMap;
+	public static final fun buildBiMap (Lkotlin/jvm/functions/Function1;)Lcom/google/common/collect/BiMap;
+	public static final fun emptyBiMap ()Lcom/google/common/collect/BiMap;
+	public static final fun enumBiMapOf ([Lkotlin/Pair;)Lcom/google/common/collect/EnumBiMap;
+	public static final fun enumHashBiMapOf ([Lkotlin/Pair;)Lcom/google/common/collect/EnumHashBiMap;
+	public static final fun hashBiMapOf ()Lcom/google/common/collect/HashBiMap;
+	public static final fun hashBiMapOf ([Lkotlin/Pair;)Lcom/google/common/collect/HashBiMap;
+	public static final fun toImmutableBiMap (Ljava/util/Map;)Lcom/google/common/collect/BiMap;
+}
+
+public final class com/kelvsyc/kotlin/guava/collect/ClassToInstanceMapsKt {
+	public static final fun buildClassToInstanceMap (Lkotlin/jvm/functions/Function1;)Lcom/google/common/collect/ClassToInstanceMap;
+	public static final fun buildTypeToInstanceMap (Lkotlin/jvm/functions/Function1;)Lcom/google/common/reflect/TypeToInstanceMap;
+}
+
+public final class com/kelvsyc/kotlin/guava/collect/EnumSubsetDomain : com/google/common/collect/DiscreteDomain {
+	public static final field Companion Lcom/kelvsyc/kotlin/guava/collect/EnumSubsetDomain$Companion;
+	public fun <init> (Ljava/lang/Class;Lkotlin/enums/EnumEntries;)V
+	public synthetic fun distance (Ljava/lang/Comparable;Ljava/lang/Comparable;)J
+	public fun distance-sT7Qe6U (Ljava/util/EnumSet;Ljava/util/EnumSet;)J
+	public synthetic fun maxValue ()Ljava/lang/Comparable;
+	public fun maxValue-qvlYfQ4 ()Ljava/util/EnumSet;
+	public synthetic fun minValue ()Ljava/lang/Comparable;
+	public fun minValue-qvlYfQ4 ()Ljava/util/EnumSet;
+	public synthetic fun next (Ljava/lang/Comparable;)Ljava/lang/Comparable;
+	public fun next-Vvy5mLc (Ljava/util/EnumSet;)Ljava/util/EnumSet;
+	public synthetic fun previous (Ljava/lang/Comparable;)Ljava/lang/Comparable;
+	public fun previous-Vvy5mLc (Ljava/util/EnumSet;)Ljava/util/EnumSet;
+}
+
+public final class com/kelvsyc/kotlin/guava/collect/EnumSubsetDomain$Companion {
+}
+
+public final class com/kelvsyc/kotlin/guava/collect/MultimapsKt {
+	public static final fun buildListMultimap (Lkotlin/jvm/functions/Function1;)Lcom/google/common/collect/ListMultimap;
+	public static final fun buildMultimap (Lkotlin/jvm/functions/Function1;)Lcom/google/common/collect/Multimap;
+	public static final fun buildSetMultimap (Lkotlin/jvm/functions/Function1;)Lcom/google/common/collect/SetMultimap;
+	public static final fun emptyListMultimap ()Lcom/google/common/collect/ListMultimap;
+	public static final fun emptyMultimap ()Lcom/google/common/collect/Multimap;
+	public static final fun emptySetMultimap ()Lcom/google/common/collect/SetMultimap;
+	public static final fun listMultimapOf ()Lcom/google/common/collect/ListMultimap;
+	public static final fun listMultimapOf ([Lkotlin/Pair;)Lcom/google/common/collect/ListMultimap;
+	public static final fun multimapOf ()Lcom/google/common/collect/Multimap;
+	public static final fun multimapOf (Lkotlin/Pair;)Lcom/google/common/collect/Multimap;
+	public static final fun multimapOf ([Lkotlin/Pair;)Lcom/google/common/collect/Multimap;
+	public static final fun setMultimapOf ()Lcom/google/common/collect/SetMultimap;
+	public static final fun setMultimapOf ([Lkotlin/Pair;)Lcom/google/common/collect/SetMultimap;
+	public static final fun toImmutableMultimap (Lcom/google/common/collect/Multimap;)Lcom/google/common/collect/Multimap;
+}
+
+public final class com/kelvsyc/kotlin/guava/collect/MultisetsKt {
+	public static final fun buildMultiset (Lkotlin/jvm/functions/Function1;)Lcom/google/common/collect/Multiset;
+	public static final fun emptyMultiset ()Lcom/google/common/collect/Multiset;
+	public static final fun hashMultisetOf ()Lcom/google/common/collect/HashMultiset;
+	public static final fun hashMultisetOf ([Ljava/lang/Object;)Lcom/google/common/collect/HashMultiset;
+	public static final fun linkedMultisetOf ()Lcom/google/common/collect/LinkedHashMultiset;
+	public static final fun linkedMultisetOf ([Ljava/lang/Object;)Lcom/google/common/collect/LinkedHashMultiset;
+	public static final fun multisetOf ()Lcom/google/common/collect/Multiset;
+	public static final fun multisetOf (Ljava/lang/Object;)Lcom/google/common/collect/Multiset;
+	public static final fun multisetOf (Ljava/lang/Object;Ljava/lang/Object;)Lcom/google/common/collect/Multiset;
+	public static final fun multisetOf (Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Lcom/google/common/collect/Multiset;
+	public static final fun multisetOf (Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Lcom/google/common/collect/Multiset;
+	public static final fun multisetOf (Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Lcom/google/common/collect/Multiset;
+	public static final fun multisetOf ([Ljava/lang/Object;)Lcom/google/common/collect/Multiset;
+	public static final fun toImmutableMultiset (Ljava/lang/Iterable;)Lcom/google/common/collect/ImmutableMultiset;
+	public static final fun treeMultisetOf ()Lcom/google/common/collect/TreeMultiset;
+	public static final fun treeMultisetOf (Ljava/util/Comparator;)Lcom/google/common/collect/TreeMultiset;
+	public static final fun treeMultisetOf (Ljava/util/Comparator;[Ljava/lang/Object;)Lcom/google/common/collect/TreeMultiset;
+	public static final fun treeMultisetOf ([Ljava/lang/Comparable;)Lcom/google/common/collect/TreeMultiset;
+}
+
+public final class com/kelvsyc/kotlin/guava/collect/RangeMapsKt {
+	public static final fun buildRangeMap (Lkotlin/jvm/functions/Function1;)Lcom/google/common/collect/RangeMap;
+	public static final fun contains (Lcom/google/common/collect/RangeMap;Ljava/lang/Comparable;)Z
+	public static final fun emptyRangeMap ()Lcom/google/common/collect/RangeMap;
+	public static final fun rangeMapOf ()Lcom/google/common/collect/RangeMap;
+	public static final fun rangeMapOf (Lkotlin/Pair;)Lcom/google/common/collect/RangeMap;
+	public static final fun rangeMapOf ([Lkotlin/Pair;)Lcom/google/common/collect/RangeMap;
+	public static final fun treeRangeMapOf ()Lcom/google/common/collect/TreeRangeMap;
+	public static final fun treeRangeMapOf ([Lkotlin/Pair;)Lcom/google/common/collect/TreeRangeMap;
+}
+
+public final class com/kelvsyc/kotlin/guava/collect/RangeSetsKt {
+	public static final fun buildRangeSet (Lkotlin/jvm/functions/Function1;)Lcom/google/common/collect/RangeSet;
+	public static final fun emptyRangeSet ()Lcom/google/common/collect/RangeSet;
+	public static final fun rangeSetOf ()Lcom/google/common/collect/RangeSet;
+	public static final fun rangeSetOf (Lcom/google/common/collect/Range;)Lcom/google/common/collect/RangeSet;
+	public static final fun rangeSetOf ([Lcom/google/common/collect/Range;)Lcom/google/common/collect/RangeSet;
+	public static final fun toImmutableRangeSet (Ljava/lang/Iterable;)Lcom/google/common/collect/RangeSet;
+	public static final fun treeRangeSetOf ()Lcom/google/common/collect/TreeRangeSet;
+	public static final fun treeRangeSetOf ([Lcom/google/common/collect/Range;)Lcom/google/common/collect/TreeRangeSet;
+}
+
+public final class com/kelvsyc/kotlin/guava/collect/SortedMultisetsKt {
+	public static final fun buildSortedMultiset (Ljava/util/Comparator;Lkotlin/jvm/functions/Function1;)Lcom/google/common/collect/SortedMultiset;
+	public static final fun buildSortedMultiset (Lkotlin/jvm/functions/Function1;)Lcom/google/common/collect/SortedMultiset;
+	public static final fun emptySortedMultiset ()Lcom/google/common/collect/SortedMultiset;
+	public static final fun sortedMultisetOf ()Lcom/google/common/collect/SortedMultiset;
+	public static final fun sortedMultisetOf (Ljava/util/Comparator;[Ljava/lang/Object;)Lcom/google/common/collect/SortedMultiset;
+	public static final fun sortedMultisetOf ([Ljava/lang/Comparable;)Lcom/google/common/collect/SortedMultiset;
+}
+

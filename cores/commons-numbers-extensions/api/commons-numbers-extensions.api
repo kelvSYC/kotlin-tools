@@ -1,0 +1,218 @@
+public final class com/kelvsyc/kotlin/commons/numbers/AdditionExtensionsKt {
+	public static final fun minus (Lorg/apache/commons/numbers/core/Addition;Lorg/apache/commons/numbers/core/Addition;)Lorg/apache/commons/numbers/core/Addition;
+	public static final fun plus (Lorg/apache/commons/numbers/core/Addition;Lorg/apache/commons/numbers/core/Addition;)Lorg/apache/commons/numbers/core/Addition;
+	public static final fun unaryMinus (Lorg/apache/commons/numbers/core/Addition;)Lorg/apache/commons/numbers/core/Addition;
+	public static final fun unaryPlus (Lorg/apache/commons/numbers/core/Addition;)Lorg/apache/commons/numbers/core/Addition;
+}
+
+public final class com/kelvsyc/kotlin/commons/numbers/BigIntegerExtensionsKt {
+	public static final fun toBigFraction (Ljava/math/BigInteger;)Lorg/apache/commons/numbers/fraction/BigFraction;
+}
+
+public final class com/kelvsyc/kotlin/commons/numbers/DdBridgeKt {
+	public static final fun getDdConverter (Lcom/kelvsyc/kotlin/core/fp/DoubleDouble$Companion;)Lcom/kelvsyc/kotlin/core/Converter;
+	public static final fun toDD (Lcom/kelvsyc/kotlin/core/fp/DoubleDouble;)Lorg/apache/commons/numbers/core/DD;
+	public static final fun toDoubleDouble (Lorg/apache/commons/numbers/core/DD;)Lcom/kelvsyc/kotlin/core/fp/DoubleDouble;
+}
+
+public final class com/kelvsyc/kotlin/commons/numbers/DdExtensionsKt {
+	public static final fun div (Lorg/apache/commons/numbers/core/DD;D)Lorg/apache/commons/numbers/core/DD;
+	public static final fun div (Lorg/apache/commons/numbers/core/DD;Lorg/apache/commons/numbers/core/DD;)Lorg/apache/commons/numbers/core/DD;
+	public static final fun minus (Lorg/apache/commons/numbers/core/DD;D)Lorg/apache/commons/numbers/core/DD;
+	public static final fun minus (Lorg/apache/commons/numbers/core/DD;Lorg/apache/commons/numbers/core/DD;)Lorg/apache/commons/numbers/core/DD;
+	public static final fun plus (Lorg/apache/commons/numbers/core/DD;D)Lorg/apache/commons/numbers/core/DD;
+	public static final fun plus (Lorg/apache/commons/numbers/core/DD;Lorg/apache/commons/numbers/core/DD;)Lorg/apache/commons/numbers/core/DD;
+	public static final fun times (Lorg/apache/commons/numbers/core/DD;D)Lorg/apache/commons/numbers/core/DD;
+	public static final fun times (Lorg/apache/commons/numbers/core/DD;I)Lorg/apache/commons/numbers/core/DD;
+	public static final fun times (Lorg/apache/commons/numbers/core/DD;Lorg/apache/commons/numbers/core/DD;)Lorg/apache/commons/numbers/core/DD;
+	public static final fun unaryMinus (Lorg/apache/commons/numbers/core/DD;)Lorg/apache/commons/numbers/core/DD;
+	public static final fun unaryPlus (Lorg/apache/commons/numbers/core/DD;)Lorg/apache/commons/numbers/core/DD;
+}
+
+public final class com/kelvsyc/kotlin/commons/numbers/DdFloatingPointArithmeticKt {
+	public static final fun getDd (Lcom/kelvsyc/kotlin/core/traits/fp/FloatingPointArithmetic$Companion;)Lcom/kelvsyc/kotlin/core/traits/fp/FloatingPointArithmetic;
+	public static final fun getDd (Lcom/kelvsyc/kotlin/core/traits/fp/FloatingPointSquareRoot$Companion;)Lcom/kelvsyc/kotlin/core/traits/fp/FloatingPointSquareRoot;
+}
+
+public final class com/kelvsyc/kotlin/commons/numbers/DdFloatingPointCubeRootKt {
+	public static final fun getDd (Lcom/kelvsyc/kotlin/core/traits/fp/FloatingPointCubeRoot$Companion;)Lcom/kelvsyc/kotlin/core/traits/fp/FloatingPointCubeRoot;
+}
+
+public final class com/kelvsyc/kotlin/commons/numbers/DdFloatingPointHypotKt {
+	public static final fun getDd (Lcom/kelvsyc/kotlin/core/traits/fp/FloatingPointHypot$Companion;)Lcom/kelvsyc/kotlin/core/traits/fp/FloatingPointHypot;
+}
+
+public final class com/kelvsyc/kotlin/commons/numbers/DdFloatingPointLogbKt {
+	public static final fun getDd (Lcom/kelvsyc/kotlin/core/traits/fp/FloatingPointLogb$Companion;)Lcom/kelvsyc/kotlin/core/traits/fp/FloatingPointLogb;
+}
+
+public final class com/kelvsyc/kotlin/commons/numbers/DdFloatingPointNearestRoundingKt {
+	public static final fun getDd (Lcom/kelvsyc/kotlin/core/traits/fp/FloatingPointNearestRounding$Companion;)Lcom/kelvsyc/kotlin/core/traits/fp/FloatingPointNearestRounding;
+}
+
+public final class com/kelvsyc/kotlin/commons/numbers/DdFloatingPointRoundingKt {
+	public static final fun getDd (Lcom/kelvsyc/kotlin/core/traits/fp/FloatingPointRounding$Companion;)Lcom/kelvsyc/kotlin/core/traits/fp/FloatingPointRounding;
+}
+
+public final class com/kelvsyc/kotlin/commons/numbers/DdFloatingPointScalbKt {
+	public static final fun getDd (Lcom/kelvsyc/kotlin/core/traits/fp/FloatingPointScalb$Companion;)Lcom/kelvsyc/kotlin/core/traits/fp/FloatingPointScalb;
+}
+
+public final class com/kelvsyc/kotlin/commons/numbers/DdFloatingPointSquareKt {
+	public static final fun getDd (Lcom/kelvsyc/kotlin/core/traits/fp/FloatingPointSquare$Companion;)Lcom/kelvsyc/kotlin/core/traits/fp/FloatingPointSquare;
+}
+
+public final class com/kelvsyc/kotlin/commons/numbers/DdIntegerPowerKt {
+	public static final fun getDd (Lcom/kelvsyc/kotlin/core/traits/fp/IntegerPower$Companion;)Lcom/kelvsyc/kotlin/core/traits/fp/IntegerPower;
+}
+
+public final class com/kelvsyc/kotlin/commons/numbers/DoubleExtensionsKt {
+	public static final fun getI (D)Lorg/apache/commons/numbers/complex/Complex;
+	public static final fun minus (DLorg/apache/commons/numbers/complex/Complex;)Lorg/apache/commons/numbers/complex/Complex;
+	public static final fun toBigFraction (D)Lorg/apache/commons/numbers/fraction/BigFraction;
+	public static final fun toDD (D)Lorg/apache/commons/numbers/core/DD;
+	public static final fun toFraction (D)Lorg/apache/commons/numbers/fraction/Fraction;
+}
+
+public final class com/kelvsyc/kotlin/commons/numbers/IntExtensionsKt {
+	public static final fun toBigFraction (I)Lorg/apache/commons/numbers/fraction/BigFraction;
+	public static final fun toDD (I)Lorg/apache/commons/numbers/core/DD;
+	public static final fun toFraction (I)Lorg/apache/commons/numbers/fraction/Fraction;
+}
+
+public final class com/kelvsyc/kotlin/commons/numbers/LongExtensionsKt {
+	public static final fun toBigFraction (J)Lorg/apache/commons/numbers/fraction/BigFraction;
+	public static final fun toDD (J)Lorg/apache/commons/numbers/core/DD;
+}
+
+public final class com/kelvsyc/kotlin/commons/numbers/MultiplicationExtensionsKt {
+	public static final fun div (Lorg/apache/commons/numbers/core/Multiplication;Lorg/apache/commons/numbers/core/Multiplication;)Lorg/apache/commons/numbers/core/Multiplication;
+	public static final fun times (Lorg/apache/commons/numbers/core/Multiplication;Lorg/apache/commons/numbers/core/Multiplication;)Lorg/apache/commons/numbers/core/Multiplication;
+}
+
+public final class com/kelvsyc/kotlin/commons/numbers/NativeOperatorsExtensionsKt {
+	public static final fun div (Lorg/apache/commons/numbers/core/NativeOperators;Lorg/apache/commons/numbers/core/NativeOperators;)Lorg/apache/commons/numbers/core/NativeOperators;
+	public static final fun minus (Lorg/apache/commons/numbers/core/NativeOperators;Lorg/apache/commons/numbers/core/NativeOperators;)Lorg/apache/commons/numbers/core/NativeOperators;
+	public static final fun times (Lorg/apache/commons/numbers/core/NativeOperators;I)Lorg/apache/commons/numbers/core/NativeOperators;
+}
+
+public final class com/kelvsyc/kotlin/commons/numbers/StringExtensionsKt {
+	public static final fun toBigFraction (Ljava/lang/String;)Lorg/apache/commons/numbers/fraction/BigFraction;
+	public static final fun toBigFractionOrNull (Ljava/lang/String;)Lorg/apache/commons/numbers/fraction/BigFraction;
+	public static final fun toFraction (Ljava/lang/String;)Lorg/apache/commons/numbers/fraction/Fraction;
+	public static final fun toFractionOrNull (Ljava/lang/String;)Lorg/apache/commons/numbers/fraction/Fraction;
+}
+
+public final class com/kelvsyc/kotlin/commons/numbers/complex/CommonsComplexArgKt {
+	public static final fun getCommonsComplex (Lcom/kelvsyc/kotlin/core/traits/complex/ComplexArg$Companion;)Lcom/kelvsyc/kotlin/core/traits/complex/ComplexArg;
+}
+
+public final class com/kelvsyc/kotlin/commons/numbers/complex/CommonsComplexArithmeticKt {
+	public static final fun getCommonsComplex (Lcom/kelvsyc/kotlin/core/traits/complex/ComplexArithmetic$Companion;)Lcom/kelvsyc/kotlin/core/traits/complex/ComplexArithmetic;
+}
+
+public final class com/kelvsyc/kotlin/commons/numbers/complex/CommonsComplexCubeRootKt {
+	public static final fun getCommonsComplex (Lcom/kelvsyc/kotlin/core/traits/complex/ComplexCubeRoot$Companion;)Lcom/kelvsyc/kotlin/core/traits/complex/ComplexCubeRoot;
+}
+
+public final class com/kelvsyc/kotlin/commons/numbers/complex/CommonsComplexExpLogKt {
+	public static final fun getCommonsComplex (Lcom/kelvsyc/kotlin/core/traits/complex/ComplexExpLog$Companion;)Lcom/kelvsyc/kotlin/core/traits/complex/ComplexExpLog;
+}
+
+public final class com/kelvsyc/kotlin/commons/numbers/complex/CommonsComplexModulusKt {
+	public static final fun getCommonsComplex (Lcom/kelvsyc/kotlin/core/traits/complex/ComplexModulus$Companion;)Lcom/kelvsyc/kotlin/core/traits/complex/ComplexModulus;
+}
+
+public final class com/kelvsyc/kotlin/commons/numbers/complex/CommonsComplexSquareRootKt {
+	public static final fun getCommonsComplex (Lcom/kelvsyc/kotlin/core/traits/complex/ComplexSquareRoot$Companion;)Lcom/kelvsyc/kotlin/core/traits/complex/ComplexSquareRoot;
+}
+
+public final class com/kelvsyc/kotlin/commons/numbers/complex/CommonsComplexTrigonometryKt {
+	public static final fun getCommonsComplex (Lcom/kelvsyc/kotlin/core/traits/complex/ComplexTrigonometry$Companion;)Lcom/kelvsyc/kotlin/core/traits/complex/ComplexTrigonometry;
+}
+
+public final class com/kelvsyc/kotlin/commons/numbers/complex/ComplexBridgeKt {
+	public static final fun getCommonsComplexConverter ()Lcom/kelvsyc/kotlin/core/Converter;
+	public static final fun toCommonsComplex (Lcom/kelvsyc/kotlin/core/Complex;)Lorg/apache/commons/numbers/complex/Complex;
+	public static final fun toKotlinComplex (Lorg/apache/commons/numbers/complex/Complex;)Lcom/kelvsyc/kotlin/core/Complex;
+}
+
+public final class com/kelvsyc/kotlin/commons/numbers/complex/ComplexExtensionsKt {
+	public static final fun component1 (Lorg/apache/commons/numbers/complex/Complex;)D
+	public static final fun component2 (Lorg/apache/commons/numbers/complex/Complex;)D
+	public static final fun div (Lorg/apache/commons/numbers/complex/Complex;D)Lorg/apache/commons/numbers/complex/Complex;
+	public static final fun div (Lorg/apache/commons/numbers/complex/Complex;Lorg/apache/commons/numbers/complex/Complex;)Lorg/apache/commons/numbers/complex/Complex;
+	public static final fun minus (Lorg/apache/commons/numbers/complex/Complex;D)Lorg/apache/commons/numbers/complex/Complex;
+	public static final fun minus (Lorg/apache/commons/numbers/complex/Complex;Lorg/apache/commons/numbers/complex/Complex;)Lorg/apache/commons/numbers/complex/Complex;
+	public static final fun plus (Lorg/apache/commons/numbers/complex/Complex;D)Lorg/apache/commons/numbers/complex/Complex;
+	public static final fun plus (Lorg/apache/commons/numbers/complex/Complex;Lorg/apache/commons/numbers/complex/Complex;)Lorg/apache/commons/numbers/complex/Complex;
+	public static final fun times (Lorg/apache/commons/numbers/complex/Complex;D)Lorg/apache/commons/numbers/complex/Complex;
+	public static final fun times (Lorg/apache/commons/numbers/complex/Complex;Lorg/apache/commons/numbers/complex/Complex;)Lorg/apache/commons/numbers/complex/Complex;
+	public static final fun unaryMinus (Lorg/apache/commons/numbers/complex/Complex;)Lorg/apache/commons/numbers/complex/Complex;
+	public static final fun unaryPlus (Lorg/apache/commons/numbers/complex/Complex;)Lorg/apache/commons/numbers/complex/Complex;
+}
+
+public final class com/kelvsyc/kotlin/commons/numbers/complex/ComplexValueEqualityKt {
+	public static final fun getCommonsComplexEquivalenceEquality ()Lcom/kelvsyc/kotlin/core/traits/ValueEquality;
+	public static final fun getCommonsComplexNumericalEquality ()Lcom/kelvsyc/kotlin/core/traits/ValueEquality;
+}
+
+public final class com/kelvsyc/kotlin/commons/numbers/fraction/BigFractionBridgeKt {
+	public static final fun getBigFractionConverter (Lcom/kelvsyc/kotlin/core/Rational$Companion;)Lcom/kelvsyc/kotlin/core/Converter;
+	public static final fun toBigFraction (Lcom/kelvsyc/kotlin/core/Rational;)Lorg/apache/commons/numbers/fraction/BigFraction;
+	public static final fun toRational (Lorg/apache/commons/numbers/fraction/BigFraction;)Lcom/kelvsyc/kotlin/core/Rational;
+}
+
+public final class com/kelvsyc/kotlin/commons/numbers/fraction/BigFractionExtensionsKt {
+	public static final fun component1 (Lorg/apache/commons/numbers/fraction/BigFraction;)Ljava/math/BigInteger;
+	public static final fun component2 (Lorg/apache/commons/numbers/fraction/BigFraction;)Ljava/math/BigInteger;
+	public static final fun div (Lorg/apache/commons/numbers/fraction/BigFraction;I)Lorg/apache/commons/numbers/fraction/BigFraction;
+	public static final fun div (Lorg/apache/commons/numbers/fraction/BigFraction;J)Lorg/apache/commons/numbers/fraction/BigFraction;
+	public static final fun div (Lorg/apache/commons/numbers/fraction/BigFraction;Ljava/math/BigInteger;)Lorg/apache/commons/numbers/fraction/BigFraction;
+	public static final fun div (Lorg/apache/commons/numbers/fraction/BigFraction;Lorg/apache/commons/numbers/fraction/BigFraction;)Lorg/apache/commons/numbers/fraction/BigFraction;
+	public static final fun minus (Lorg/apache/commons/numbers/fraction/BigFraction;I)Lorg/apache/commons/numbers/fraction/BigFraction;
+	public static final fun minus (Lorg/apache/commons/numbers/fraction/BigFraction;J)Lorg/apache/commons/numbers/fraction/BigFraction;
+	public static final fun minus (Lorg/apache/commons/numbers/fraction/BigFraction;Ljava/math/BigInteger;)Lorg/apache/commons/numbers/fraction/BigFraction;
+	public static final fun minus (Lorg/apache/commons/numbers/fraction/BigFraction;Lorg/apache/commons/numbers/fraction/BigFraction;)Lorg/apache/commons/numbers/fraction/BigFraction;
+	public static final fun plus (Lorg/apache/commons/numbers/fraction/BigFraction;I)Lorg/apache/commons/numbers/fraction/BigFraction;
+	public static final fun plus (Lorg/apache/commons/numbers/fraction/BigFraction;J)Lorg/apache/commons/numbers/fraction/BigFraction;
+	public static final fun plus (Lorg/apache/commons/numbers/fraction/BigFraction;Ljava/math/BigInteger;)Lorg/apache/commons/numbers/fraction/BigFraction;
+	public static final fun plus (Lorg/apache/commons/numbers/fraction/BigFraction;Lorg/apache/commons/numbers/fraction/BigFraction;)Lorg/apache/commons/numbers/fraction/BigFraction;
+	public static final fun times (Lorg/apache/commons/numbers/fraction/BigFraction;I)Lorg/apache/commons/numbers/fraction/BigFraction;
+	public static final fun times (Lorg/apache/commons/numbers/fraction/BigFraction;J)Lorg/apache/commons/numbers/fraction/BigFraction;
+	public static final fun times (Lorg/apache/commons/numbers/fraction/BigFraction;Ljava/math/BigInteger;)Lorg/apache/commons/numbers/fraction/BigFraction;
+	public static final fun times (Lorg/apache/commons/numbers/fraction/BigFraction;Lorg/apache/commons/numbers/fraction/BigFraction;)Lorg/apache/commons/numbers/fraction/BigFraction;
+	public static final fun unaryMinus (Lorg/apache/commons/numbers/fraction/BigFraction;)Lorg/apache/commons/numbers/fraction/BigFraction;
+	public static final fun unaryPlus (Lorg/apache/commons/numbers/fraction/BigFraction;)Lorg/apache/commons/numbers/fraction/BigFraction;
+}
+
+public final class com/kelvsyc/kotlin/commons/numbers/fraction/BigFractionRationalArithmeticKt {
+	public static final fun getBigFraction (Lcom/kelvsyc/kotlin/core/traits/rational/RationalArithmetic$Companion;)Lcom/kelvsyc/kotlin/core/traits/rational/RationalArithmetic;
+}
+
+public final class com/kelvsyc/kotlin/commons/numbers/fraction/FractionBridgeKt {
+	public static final fun getFractionConverter (Lcom/kelvsyc/kotlin/core/Rational$Companion;)Lcom/kelvsyc/kotlin/core/Converter;
+	public static final fun toFraction (Lcom/kelvsyc/kotlin/core/Rational;)Lorg/apache/commons/numbers/fraction/Fraction;
+	public static final fun toRational (Lorg/apache/commons/numbers/fraction/Fraction;)Lcom/kelvsyc/kotlin/core/Rational;
+}
+
+public final class com/kelvsyc/kotlin/commons/numbers/fraction/FractionExtensionsKt {
+	public static final fun component1 (Lorg/apache/commons/numbers/fraction/Fraction;)I
+	public static final fun component2 (Lorg/apache/commons/numbers/fraction/Fraction;)I
+	public static final fun div (Lorg/apache/commons/numbers/fraction/Fraction;I)Lorg/apache/commons/numbers/fraction/Fraction;
+	public static final fun div (Lorg/apache/commons/numbers/fraction/Fraction;Lorg/apache/commons/numbers/fraction/Fraction;)Lorg/apache/commons/numbers/fraction/Fraction;
+	public static final fun minus (Lorg/apache/commons/numbers/fraction/Fraction;I)Lorg/apache/commons/numbers/fraction/Fraction;
+	public static final fun minus (Lorg/apache/commons/numbers/fraction/Fraction;Lorg/apache/commons/numbers/fraction/Fraction;)Lorg/apache/commons/numbers/fraction/Fraction;
+	public static final fun plus (Lorg/apache/commons/numbers/fraction/Fraction;I)Lorg/apache/commons/numbers/fraction/Fraction;
+	public static final fun plus (Lorg/apache/commons/numbers/fraction/Fraction;Lorg/apache/commons/numbers/fraction/Fraction;)Lorg/apache/commons/numbers/fraction/Fraction;
+	public static final fun times (Lorg/apache/commons/numbers/fraction/Fraction;I)Lorg/apache/commons/numbers/fraction/Fraction;
+	public static final fun times (Lorg/apache/commons/numbers/fraction/Fraction;Lorg/apache/commons/numbers/fraction/Fraction;)Lorg/apache/commons/numbers/fraction/Fraction;
+	public static final fun toBigFraction (Lorg/apache/commons/numbers/fraction/Fraction;)Lorg/apache/commons/numbers/fraction/BigFraction;
+	public static final fun unaryMinus (Lorg/apache/commons/numbers/fraction/Fraction;)Lorg/apache/commons/numbers/fraction/Fraction;
+	public static final fun unaryPlus (Lorg/apache/commons/numbers/fraction/Fraction;)Lorg/apache/commons/numbers/fraction/Fraction;
+}
+
+public final class com/kelvsyc/kotlin/commons/numbers/fraction/FractionRationalArithmeticKt {
+	public static final fun getFraction (Lcom/kelvsyc/kotlin/core/traits/rational/RationalArithmetic$Companion;)Lcom/kelvsyc/kotlin/core/traits/rational/RationalArithmetic;
+}
+

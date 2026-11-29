@@ -1,0 +1,80 @@
+public abstract interface class com/kelvsyc/kotlin/groovy/sql/OwnedSqlDatabase : com/kelvsyc/kotlin/groovy/sql/SqlDatabase, java/lang/AutoCloseable {
+}
+
+public final class com/kelvsyc/kotlin/groovy/sql/OwnedSqlDatabase$DefaultImpls {
+	public static fun execute (Lcom/kelvsyc/kotlin/groovy/sql/OwnedSqlDatabase;Lkotlin/jvm/functions/Function1;)Z
+	public static fun executeInsert (Lcom/kelvsyc/kotlin/groovy/sql/OwnedSqlDatabase;Lkotlin/jvm/functions/Function1;)Ljava/util/List;
+	public static fun executeUpdate (Lcom/kelvsyc/kotlin/groovy/sql/OwnedSqlDatabase;Lkotlin/jvm/functions/Function1;)I
+	public static fun firstRow (Lcom/kelvsyc/kotlin/groovy/sql/OwnedSqlDatabase;Lkotlin/jvm/functions/Function1;)Lgroovy/sql/GroovyRowResult;
+	public static fun rows (Lcom/kelvsyc/kotlin/groovy/sql/OwnedSqlDatabase;Lcom/kelvsyc/kotlin/groovy/sql/SqlQuery;Lkotlin/jvm/functions/Function1;)Ljava/util/List;
+	public static fun rows (Lcom/kelvsyc/kotlin/groovy/sql/OwnedSqlDatabase;Lkotlin/jvm/functions/Function1;)Ljava/util/List;
+	public static fun rows (Lcom/kelvsyc/kotlin/groovy/sql/OwnedSqlDatabase;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)Ljava/util/List;
+	public static fun useRows (Lcom/kelvsyc/kotlin/groovy/sql/OwnedSqlDatabase;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;
+}
+
+public final class com/kelvsyc/kotlin/groovy/sql/SqlBatch {
+	public final fun add (Lcom/kelvsyc/kotlin/groovy/sql/SqlQuery;)V
+	public final fun add (Lkotlin/jvm/functions/Function1;)V
+}
+
+public abstract interface class com/kelvsyc/kotlin/groovy/sql/SqlDatabase {
+	public static final field Companion Lcom/kelvsyc/kotlin/groovy/sql/SqlDatabase$Companion;
+	public abstract fun batch (ILkotlin/jvm/functions/Function1;)Ljava/util/List;
+	public static synthetic fun batch$default (Lcom/kelvsyc/kotlin/groovy/sql/SqlDatabase;ILkotlin/jvm/functions/Function1;ILjava/lang/Object;)Ljava/util/List;
+	public abstract fun execute (Lcom/kelvsyc/kotlin/groovy/sql/SqlQuery;)Z
+	public fun execute (Lkotlin/jvm/functions/Function1;)Z
+	public abstract fun executeInsert (Lcom/kelvsyc/kotlin/groovy/sql/SqlQuery;)Ljava/util/List;
+	public fun executeInsert (Lkotlin/jvm/functions/Function1;)Ljava/util/List;
+	public abstract fun executeUpdate (Lcom/kelvsyc/kotlin/groovy/sql/SqlQuery;)I
+	public fun executeUpdate (Lkotlin/jvm/functions/Function1;)I
+	public abstract fun firstRow (Lcom/kelvsyc/kotlin/groovy/sql/SqlQuery;)Lgroovy/sql/GroovyRowResult;
+	public fun firstRow (Lkotlin/jvm/functions/Function1;)Lgroovy/sql/GroovyRowResult;
+	public abstract fun forEachRow (Lcom/kelvsyc/kotlin/groovy/sql/SqlQuery;Lkotlin/jvm/functions/Function1;)V
+	public abstract fun getGroovy ()Lgroovy/sql/Sql;
+	public abstract fun rows (Lcom/kelvsyc/kotlin/groovy/sql/SqlQuery;)Ljava/util/List;
+	public fun rows (Lcom/kelvsyc/kotlin/groovy/sql/SqlQuery;Lkotlin/jvm/functions/Function1;)Ljava/util/List;
+	public fun rows (Lkotlin/jvm/functions/Function1;)Ljava/util/List;
+	public fun rows (Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)Ljava/util/List;
+	public abstract fun transaction (Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;
+	public abstract fun useRows (Lcom/kelvsyc/kotlin/groovy/sql/SqlQuery;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;
+	public fun useRows (Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;
+}
+
+public final class com/kelvsyc/kotlin/groovy/sql/SqlDatabase$Companion {
+	public final fun borrowing (Ljava/sql/Connection;)Lcom/kelvsyc/kotlin/groovy/sql/SqlDatabase;
+	public final fun connect (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;
+	public static synthetic fun connect$default (Lcom/kelvsyc/kotlin/groovy/sql/SqlDatabase$Companion;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun of (Ljavax/sql/DataSource;)Lcom/kelvsyc/kotlin/groovy/sql/SqlDatabase;
+	public final fun open (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/kelvsyc/kotlin/groovy/sql/OwnedSqlDatabase;
+	public static synthetic fun open$default (Lcom/kelvsyc/kotlin/groovy/sql/SqlDatabase$Companion;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/kelvsyc/kotlin/groovy/sql/OwnedSqlDatabase;
+	public final fun wrapping (Lgroovy/sql/Sql;)Lcom/kelvsyc/kotlin/groovy/sql/SqlDatabase;
+}
+
+public final class com/kelvsyc/kotlin/groovy/sql/SqlDatabase$DefaultImpls {
+	public static synthetic fun batch$default (Lcom/kelvsyc/kotlin/groovy/sql/SqlDatabase;ILkotlin/jvm/functions/Function1;ILjava/lang/Object;)Ljava/util/List;
+	public static fun execute (Lcom/kelvsyc/kotlin/groovy/sql/SqlDatabase;Lkotlin/jvm/functions/Function1;)Z
+	public static fun executeInsert (Lcom/kelvsyc/kotlin/groovy/sql/SqlDatabase;Lkotlin/jvm/functions/Function1;)Ljava/util/List;
+	public static fun executeUpdate (Lcom/kelvsyc/kotlin/groovy/sql/SqlDatabase;Lkotlin/jvm/functions/Function1;)I
+	public static fun firstRow (Lcom/kelvsyc/kotlin/groovy/sql/SqlDatabase;Lkotlin/jvm/functions/Function1;)Lgroovy/sql/GroovyRowResult;
+	public static fun rows (Lcom/kelvsyc/kotlin/groovy/sql/SqlDatabase;Lcom/kelvsyc/kotlin/groovy/sql/SqlQuery;Lkotlin/jvm/functions/Function1;)Ljava/util/List;
+	public static fun rows (Lcom/kelvsyc/kotlin/groovy/sql/SqlDatabase;Lkotlin/jvm/functions/Function1;)Ljava/util/List;
+	public static fun rows (Lcom/kelvsyc/kotlin/groovy/sql/SqlDatabase;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)Ljava/util/List;
+	public static fun useRows (Lcom/kelvsyc/kotlin/groovy/sql/SqlDatabase;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;
+}
+
+public final class com/kelvsyc/kotlin/groovy/sql/SqlQuery {
+	public final fun getParameters ()Ljava/util/List;
+	public final fun getText ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/kotlin/groovy/sql/SqlQueryKt {
+	public static final fun query (Lkotlin/jvm/functions/Function1;)Lcom/kelvsyc/kotlin/groovy/sql/SqlQuery;
+	public static final fun sql (Ljava/lang/String;[Ljava/lang/Object;)Lcom/kelvsyc/kotlin/groovy/sql/SqlQuery;
+	public static final fun trustedSql (Ljava/lang/String;)Lcom/kelvsyc/kotlin/groovy/sql/SqlQuery;
+}
+
+public final class com/kelvsyc/kotlin/groovy/sql/SqlQueryScope {
+	public final fun param (Ljava/lang/Object;)Ljava/lang/String;
+}
+

@@ -1,0 +1,18 @@
+// Klib ABI Dump
+// Targets: [js]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.kelvsyc.kotlin:lodash-extensions>
+final fun (kotlin/String).com.kelvsyc.kotlin.lodash/htmlEscaped(): kotlin/String // com.kelvsyc.kotlin.lodash/htmlEscaped|htmlEscaped@kotlin.String(){}[0]
+final fun (kotlin/String).com.kelvsyc.kotlin.lodash/htmlUnescaped(): kotlin/String // com.kelvsyc.kotlin.lodash/htmlUnescaped|htmlUnescaped@kotlin.String(){}[0]
+final fun (kotlin/String).com.kelvsyc.kotlin.lodash/toCamelCase(): kotlin/String // com.kelvsyc.kotlin.lodash/toCamelCase|toCamelCase@kotlin.String(){}[0]
+final fun (kotlin/String).com.kelvsyc.kotlin.lodash/toKebabCase(): kotlin/String // com.kelvsyc.kotlin.lodash/toKebabCase|toKebabCase@kotlin.String(){}[0]
+final fun (kotlin/String).com.kelvsyc.kotlin.lodash/toSnakeCase(): kotlin/String // com.kelvsyc.kotlin.lodash/toSnakeCase|toSnakeCase@kotlin.String(){}[0]
+final fun (kotlin/String).com.kelvsyc.kotlin.lodash/truncated(kotlin/Int, kotlin/String = ...): kotlin/String // com.kelvsyc.kotlin.lodash/truncated|truncated@kotlin.String(kotlin.Int;kotlin.String){}[0]
+final fun <#A: kotlin/Function<*>> com.kelvsyc.kotlin.lodash/debounce(#A, kotlin/Int, kotlin/Boolean = ..., kotlin/Boolean = ..., kotlin/Int? = ...): #A // com.kelvsyc.kotlin.lodash/debounce|debounce(0:0;kotlin.Int;kotlin.Boolean;kotlin.Boolean;kotlin.Int?){0§<kotlin.Function<*>>}[0]
+final fun <#A: kotlin/Function<*>> com.kelvsyc.kotlin.lodash/memoize(#A): #A // com.kelvsyc.kotlin.lodash/memoize|memoize(0:0){0§<kotlin.Function<*>>}[0]
+final fun <#A: kotlin/Function<*>> com.kelvsyc.kotlin.lodash/once(#A): #A // com.kelvsyc.kotlin.lodash/once|once(0:0){0§<kotlin.Function<*>>}[0]
+final fun <#A: kotlin/Function<*>> com.kelvsyc.kotlin.lodash/throttle(#A, kotlin/Int, kotlin/Boolean = ..., kotlin/Boolean = ...): #A // com.kelvsyc.kotlin.lodash/throttle|throttle(0:0;kotlin.Int;kotlin.Boolean;kotlin.Boolean){0§<kotlin.Function<*>>}[0]
