@@ -21,6 +21,9 @@ private val GroovyRowResult.firstName: String by groovyProperty("first_name")
 private val Map<String, Any?>.title: String? by groovyProperty()
 private val Expando.nick: String by groovyProperty()
 private val File.text: String by groovyProperty()
+private var MutableMap<String, Any?>.mutTitle: String? by groovyProperty("title")
+private var GroovyRowResult.mutFirst: String by groovyProperty("first_name")
+private var Expando.mutNick: String by groovyProperty("nick")
 private val unnamed = groovyProperty<Plain, String>()
 private val Plain.label: String by unnamed
 
@@ -56,6 +59,26 @@ class GroovyPropertyAccessTest : FunSpec({
 
     test("reads an Expando property") {
         Expando(mutableMapOf<Any?, Any?>("nick" to "x")).nick shouldBe "x"
+    }
+
+    test("writes a mutable map key") {
+        val map = mutableMapOf<String, Any?>()
+        map.mutTitle = "T"
+        map["title"] shouldBe "T"
+    }
+
+    test("writes a GroovyRowResult column, case-insensitively") {
+        val row = GroovyRowResult(mutableMapOf<String, Any?>("FIRST_NAME" to "Ada"))
+        row.mutFirst = "Bea"
+        row.mutFirst shouldBe "Bea"
+        row["first_name"] shouldBe "Bea"
+    }
+
+    test("writes an Expando property") {
+        val e = Expando(mutableMapOf<Any?, Any?>("nick" to "x"))
+        e.mutNick = "y"
+        e.mutNick shouldBe "y"
+        e.getProperty("nick") shouldBe "y"
     }
 
     test("reads a GDK property") {

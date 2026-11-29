@@ -112,17 +112,24 @@ with `toString()`. For types that also implement `Map`, such as `GroovyRowResult
 the same, except that a missing key reads as `null` instead of throwing `NoSuchElementException`.
 
 **Source change:** `groovyProperty` now has two type parameters, receiver and value. Code that wrote the single type
-argument explicitly (`groovyProperty<String>()`) no longer compiles; drop it, as the types are inferred. Call sites
-without type arguments are unchanged, and code compiled against the old version keeps working.
+argument explicitly (`groovyProperty<String>()`) no longer compiles. At `by` sites drop it, as the types are inferred;
+a stored descriptor (`val d = groovyProperty<String>()`) must become `groovyProperty<Receiver, String>()`. A second
+break: a generic-receiver extension such as `private val <R : GroovyObject> R.genName: String by groovyProperty("name")`
+compiled before but now fails ("Cannot use 'R' as reified type parameter"); write
+`by groovyProperty<GroovyObject, String>("name")` instead, which works because `ReadWriteProperty` is contravariant in
+its receiver. Other call sites without type arguments are unchanged, and code compiled against the old version keeps
+working.
 
 #### One descriptor per facade
 
 The descriptor binds to the Kotlin property it is delegated to: it takes that property's name when none was passed, and
 records whether it is a `val` or a `var`, which the checks use. Delegating one descriptor to a second property with a
-different name or `val`/`var` fails with `IllegalStateException`, so write one descriptor per facade. A check before
+different effective Groovy name (the given name, else the Kotlin property's) or a different `val`/`var` fails with
+`IllegalStateException`. One explicitly named descriptor may therefore back several Kotlin properties of the same
+mutability; otherwise write one descriptor per facade. A check before
 binding with no name known fails the same way; pass the name, or check after the delegation.
 
-#### Static facades
+#### Static property facades
 
 `groovyStaticProperty` reads and writes the static property of a class, through an extension of its companion. The type
 arguments are written out, since the receiver is the companion, not the class. It has the same binding and class-level
@@ -138,7 +145,9 @@ It reaches what Groovy sees as a static property of the class: static getters an
 runtime as `static.getX` and `static.setX`) and real JVM statics. Groovy's own static value form,
 `Foo.metaClass.static.x = 1`, isn't supported by Groovy itself, so there is nothing to wrap. The lookup is always on the
 class, even when the class is a `Map` or `Expando` type. A Kotlin extension property is shadowed by a real member of the
-same name (a companion member, for example), so a facade must not reuse the name of a real member.
+same name (a companion member, for example), so a facade must not reuse the name of a real member. Following Groovy, when the class has no static property of the
+name, a name that is a property of `java.lang.Class` itself (such as `name`) reads that of the `Class` object;
+`check()` catches this, as the class has no such static property.
 
 #### Checking against the class
 

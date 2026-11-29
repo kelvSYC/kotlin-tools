@@ -69,7 +69,7 @@ internal class GroovyPropertySignature(
     fun read(receiver: Any?, property: KProperty<*>): Any? {
         val n = effectiveName ?: property.name
         return convertGroovyValue(InvokerHelper.getProperty(target(receiver), n), valueType, valueNullable) {
-            "Groovy property '$n'"
+            "Groovy property '$n' is null, but its type is not nullable"
         }
     }
 

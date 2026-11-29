@@ -10,12 +10,33 @@ import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContain
 import org.codehaus.groovy.runtime.GStringImpl
+import org.codehaus.groovy.runtime.InvokerHelper
 
 private val roPerObjectProp = groovyProperty<Plain, Int>("extra")
+// Binding-only: delegating here makes the descriptor a var, which the sample checks need.
 private var Plain.extraVar: Int by roPerObjectProp
 
 class GroovyPropertySampleCheckTest : FunSpec({
     afterTest { removeMetaClass(Plain::class.java) }
+
+    test("a sample check never runs a getter or propertyMissing") {
+        val counters = evalGroovy(
+            """
+            class Counting {
+                static int getterCalls = 0
+                static int missingCalls = 0
+                def getWatched() { getterCalls++; 'x' }
+                def propertyMissing(String n) { missingCalls++; 'm' }
+            }
+            Counting
+            """.trimIndent(),
+        ) as Class<*>
+        val sample = counters.getDeclaredConstructor().newInstance() as GroovyObject
+        shouldNotThrowAny { groovyProperty<GroovyObject, String>("watched").check(sample) }
+        shouldThrow<IllegalStateException> { groovyProperty<GroovyObject, String>("absent").check(sample) }
+        InvokerHelper.getProperty(counters, "getterCalls") shouldBe 0
+        InvokerHelper.getProperty(counters, "missingCalls") shouldBe 0
+    }
 
     test("a GroovyRowResult sample with the column passes, regardless of case") {
         val sample = GroovyRowResult(mapOf("FIRST_NAME" to "Ann"))

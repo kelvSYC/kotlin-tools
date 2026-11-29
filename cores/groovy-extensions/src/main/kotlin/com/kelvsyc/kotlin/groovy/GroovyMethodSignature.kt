@@ -92,6 +92,8 @@ internal class GroovyMethodSignature(
             InvokerHelper.invokeMethod(receiver, name, args)
         }
         if (returnType == Unit::class.java) return Unit
-        return convertGroovyValue(result, returnType, returnNullable) { "Groovy method '$name'" }
+        return convertGroovyValue(result, returnType, returnNullable) {
+            "Groovy method '$name' returned null, but its result type is not nullable"
+        }
     }
 }
