@@ -50,7 +50,9 @@ internal class GroovyMethodSignature(
      */
     fun check() {
         val signature = "'$name(${argumentTypes.joinToString { it.name }})' on ${receiverType.name}"
-        check(candidates() != null) { "Groovy method $signature is ambiguous: overloads overlap for these argument types" }
+        check(candidates() != null) {
+            "Groovy method $signature is ambiguous: overloads overlap for these argument types"
+        }
         check(isAvailable) { "No Groovy ${if (isStatic) "static method" else "method"} $signature" }
         val contradictions = nullnessContradictions()
         check(contradictions.isEmpty()) {

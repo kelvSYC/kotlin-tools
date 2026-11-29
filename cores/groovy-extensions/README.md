@@ -103,6 +103,100 @@ this library's `getValue` is imported (imports take precedence over Kotlin's def
 properties as its keys, so the result is the same, except that a missing key reads as `null` instead of throwing
 `NoSuchElementException`.
 
+## Method facades
+
+`groovyMethod` describes a Groovy method, typically one added through a metaclass, and calls it with typed arguments and
+result. Wrap the descriptor in an ordinary Kotlin function to get a typed facade. Name descriptors apart from their
+facades: inside `fun String.shout()`, a call `shout()` would resolve to the extension itself.
+
+```kotlin
+private val shoutMethod = groovyMethod<String, String>("shout")        // Groovy: String.metaClass.shout = { … }
+fun String.shout(): String = shoutMethod(this)
+
+private val padMethod = groovyMethod<String, Int, String>("pad")
+fun String.pad(n: Int): String = padMethod(this, n)
+
+class Foo { companion object }
+private val makeMethod = groovyStaticMethod<Foo, Foo>("make")          // Groovy: Foo.metaClass.static.make = { … }
+fun Foo.Companion.make(): Foo = makeMethod()
+
+shoutMethod.check()                                                    // in a test or at startup
+if (padMethod.isAvailable) …
+```
+
+### Calling
+
+Every call is dispatched dynamically, so the method need not exist when the descriptor is created, and Groovy's
+exceptions, `MissingMethodException` included, propagate unchanged. The type arguments (receiver, up to three
+arguments, result) must be written out.
+
+- **Results** are cast to `R`: a value of the wrong type fails with `ClassCastException` (an `Int` is not a `Long`), and
+  `null` into a non-null `R` with `NullPointerException`, naming the method. A `GString` returned for a `String` result
+  is converted with `toString()`. `R = Unit` means "ignore the result", not "the method returns nothing": whatever comes
+  back is discarded.
+- **Named arguments** are a leading `Map<String, Any?>` argument: `groovyMethod<Target, Map<String, Any?>, String>("m")`.
+- **Four or more arguments** use the escape hatch, which takes the argument types as a list and untyped arguments:
+  `groovyMethod<T, R>("m", listOf(String::class, Int::class, Int::class, Int::class))`, called as `m(t, a, b, c, d)`.
+  A call with the wrong number of arguments fails with `IllegalArgumentException`.
+- Arguments are passed exactly as given, never spread: a single array argument reaches a varargs method as one
+  argument.
+
+### Static facades
+
+`groovyStaticMethod` has the same shape without a receiver. It reaches what Groovy sees as static on the class:
+statics added Groovy-side and real JVM statics (including `@JvmStatic` companion members). Plain companion members live
+on `Foo.Companion` and are callable from Kotlin directly, so they need no facade. Expose the descriptor as an extension
+of the companion, as above.
+
+### Checking
+
+`isAvailable` asks the receiver type's metaclass whether it lists a method of this name accepting the declared argument
+types (for a static descriptor, a static one), and is recomputed on every read, so methods declared later are picked
+up. `check()` fails with `IllegalStateException` naming the type, the method and its argument types if it isn't. Calls
+never check first.
+
+A check passes when Groovy has a method that every `T` can be called with, given any values of the declared types, so:
+
+- Declare precise argument types. An argument declared `Any?` doesn't match a `String` parameter, though a call passing a
+  `String` would work. Widening and boxing are handled: an `Int` matches an `int` or `long` parameter.
+- Declare `T` as the class the method is added to, or a subclass. A method added to `String` isn't found on
+  `CharSequence`, and a facade on a supertype over a method only some subtypes have fails the check.
+- Overloads that are ambiguous for the declared types leave the method available, but `check()` fails, as a call would.
+
+Blind spots: a method served by `methodMissing` or `invokeMethod`, or added to the metaclass of a single object, makes
+the check fail though a call succeeds. The check says nothing about return types. Use it for methods declared on a class
+or its metaclass, not ones served dynamically.
+
+### Nullability
+
+Groovy has no nullable types, so a descriptor's type arguments are promises the Kotlin side makes, and only some are
+enforced.
+
+- **Results are enforced at the call.** Declare `R` nullable whenever the Groovy method can return `null`; Groovy code
+  rarely says, so when in doubt, choose nullable.
+- **Argument nullability only constrains Kotlin callers.** Groovy accepts `null` for any reference parameter, so `String`
+  makes the Groovy side no safer than `String?`, and `String?` no less safe.
+- **The check can't tell `String` from `String?`:** both erase to the same type, so passing says nothing about `null`
+  handling.
+- **`null` into a primitive parameter fails with `MissingMethodException`**, not `NullPointerException`, because Groovy
+  finds no method accepting it. An `Int?` argument passes the check but fails at a call with `null`; declare `Int`.
+- **Named-argument maps** are `Map<String, Any?>`: a missing key and a `null` value look the same to Groovy, unless the
+  method checks `containsKey`.
+
+`check()` also reads nullability annotations on the method it would call, and fails on unsafe contradictions: a
+`Nullable` return with a non-null `R`, or a non-null parameter with a nullable argument. It reports every contradiction
+at once. The safe directions pass.
+
+- Annotations are matched by simple name, with no annotation library needed: `Nullable`, and `NonNull`, `Nonnull` and
+  `NotNull`, as declaration or type-use annotations (type-use ones are emitted by newer Groovy only).
+- Only runtime-retained annotations are visible (JSpecify, JSR-305, Jakarta, Checker Framework). JetBrains annotations
+  and the ones Kotlin emits are class-retained, so a Kotlin-declared method gives no hints.
+- Package or class-level defaults (`@NullMarked`, `@ParametersAreNonnullByDefault`) are ignored: only explicit
+  annotations can fail a check.
+- Hints come from real class methods only. GDK, extension-module and closure-backed methods give none, and the
+  escape-hatch descriptors carry no argument nullability, so they check only the return.
+- Annotations never affect `isAvailable` or calls.
+
 ## Building GStrings
 
 A Kotlin string template is a plain `String`: the values are pasted into the text. Some Groovy APIs treat a `GString`'s

@@ -27,10 +27,10 @@ interface GroovyMethod {
      * or its metaclass, and not ones served dynamically.
      *
      * Also fails when the overloads are ambiguous for the argument types (a call would fail, though the method is
-     * [isAvailable]), and when the method is a real class method whose annotations (by simple name: `Nullable`, `NonNull`,
-     * `Nonnull`, `NotNull`, as declaration or type-use annotations) contradict the descriptor: a `Nullable` return
-     * with a non-null result type, or a non-null parameter with a nullable argument type. The message lists every
-     * contradiction. Methods without a reflected counterpart (GDK or closure additions) are not checked against
+     * [isAvailable]), and when the method is a real class method whose annotations (by simple name: `Nullable`,
+     * `NonNull`, `Nonnull`, `NotNull`, as declaration or type-use annotations) contradict the descriptor: a `Nullable`
+     * return with a non-null result type, or a non-null parameter with a nullable argument type. The message lists
+     * every contradiction. Methods without a reflected counterpart (GDK or closure additions) are not checked against
      * annotations, nor are the arguments of descriptors taking an argument list.
      */
     fun check()
@@ -143,7 +143,9 @@ inline fun <reified T : Any, reified A1, reified R> groovyMethod(name: String): 
  * Describes the Groovy instance method [name] of [T] taking an [A1] and an [A2] and returning [R]; see the no-argument
  * overload.
  */
-inline fun <reified T : Any, reified A1, reified A2, reified R> groovyMethod(name: String): GroovyMethod2<T, A1, A2, R> =
+inline fun <reified T : Any, reified A1, reified A2, reified R> groovyMethod(
+    name: String,
+): GroovyMethod2<T, A1, A2, R> =
     GroovyMethod2(
         GroovyMethodSignature(
             name,
