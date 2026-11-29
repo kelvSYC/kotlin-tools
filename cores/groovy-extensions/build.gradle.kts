@@ -61,6 +61,13 @@ kotlin.sourceSets.named("latestGroovyTest") {
     kotlin.srcDir("src/test/kotlin")
 }
 
+// Kotlin emits type annotations into the class files only on request; the nullability specs read them reflectively.
+tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
+    if (name == "compileTestKotlin" || name == "compileLatestGroovyTestKotlin") {
+        compilerOptions.freeCompilerArgs.add("-Xemit-jvm-type-annotations")
+    }
+}
+
 tasks.check {
     dependsOn(testing.suites.named("latestGroovyTest"))
 }
