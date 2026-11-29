@@ -63,13 +63,6 @@ kotlin.sourceSets.named("latestGroovyTest") {
     kotlin.srcDir("src/test/kotlin")
 }
 
-// The specs include those of @PublishedApi internal declarations, so latestGroovyTest sees main's internals as test
-// does.
-tasks.named<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>("compileLatestGroovyTestKotlin") {
-    val mainClasses = kotlin.target.compilations.getByName("main").output.classesDirs
-    compilerOptions.freeCompilerArgs.add(provider { "-Xfriend-paths=" + mainClasses.files.joinToString(",") })
-}
-
 // Kotlin emits type annotations into the class files only on request; the nullability specs read them reflectively.
 tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
     if (name == "compileTestKotlin" || name == "compileLatestGroovyTestKotlin") {
