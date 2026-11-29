@@ -5,7 +5,7 @@ import kotlin.reflect.KClass
 /**
  * A typed handle on a Groovy method resolved dynamically at each call.
  */
-interface GroovyMethod {
+sealed interface GroovyMethod {
     /**
      * The name of the Groovy method.
      */
@@ -17,7 +17,8 @@ interface GroovyMethod {
      * can't see everything that dispatch can: a method served by `methodMissing` or `invokeMethod`, or added to the
      * metaclass of a single object, makes this `false` even though a call would succeed. A method added only to a
      * subclass's metaclass isn't found through a supertype. Argument types follow Groovy's matching, so `Int` matches
-     * an `int` or `long` parameter, while `Any?` matches only an `Object` parameter.
+     * an `int` or `long` parameter, while `Any?` matches only an `Object` parameter. Overloads that are
+     * ambiguous for the argument types count as available: the method exists, though [check] fails on it.
      */
     val isAvailable: Boolean
 
@@ -96,7 +97,8 @@ class GroovyMethod3<T : Any, A1, A2, A3, R> @PublishedApi internal constructor(
 }
 
 private fun requireArity(name: String, arity: Int, actual: Int) {
-    require(actual == arity) { "Method '$name' takes $arity arguments but got $actual" }
+    val noun = if (arity == 1) "argument" else "arguments"
+    require(actual == arity) { "Method '$name' takes $arity $noun but got $actual" }
 }
 
 @PublishedApi
@@ -104,9 +106,9 @@ internal inline fun <reified X> javaTypeOf(): Class<*> = (X::class as KClass<*>)
 
 /**
  * Describes the Groovy instance method [name] of [T] taking no arguments and returning [R], e.g. a method added
- * through a metaclass: `val shout = groovyMethod<Target, String>("shout")`, called as `shout(target)`. Each call is
- * dispatched dynamically, so the method need not exist when the descriptor is created. The type arguments must be
- * written out. A result of the wrong type fails with [ClassCastException], and `null` into a non-null [R] with
+ * through a metaclass: `val shoutMethod = groovyMethod<Target, String>("shout")`, called as `shoutMethod(target)`. Each
+ * call is dispatched dynamically, so the method need not exist when the descriptor is created. The type arguments must
+ * be written out. A result of the wrong type fails with [ClassCastException], and `null` into a non-null [R] with
  * [NullPointerException]; with `R = Unit` the result is discarded.
  */
 inline fun <reified T : Any, reified R> groovyMethod(name: String): GroovyMethod0<T, R> =
@@ -116,10 +118,10 @@ inline fun <reified T : Any, reified R> groovyMethod(name: String): GroovyMethod
             javaTypeOf<T>(),
             emptyList(),
             // An empty list means "known: no arguments"; null would mean "unknown" (see the N factory).
-            emptyList(),
-            javaTypeOf<R>(),
-            null is R,
-            false,
+            argumentNullability = emptyList(),
+            returnType = javaTypeOf<R>(),
+            returnNullable = null is R,
+            isStatic = false,
         ),
     )
 
@@ -132,10 +134,10 @@ inline fun <reified T : Any, reified A1, reified R> groovyMethod(name: String): 
             name,
             javaTypeOf<T>(),
             listOf(javaTypeOf<A1>()),
-            listOf(null is A1),
-            javaTypeOf<R>(),
-            null is R,
-            false,
+            argumentNullability = listOf(null is A1),
+            returnType = javaTypeOf<R>(),
+            returnNullable = null is R,
+            isStatic = false,
         ),
     )
 
@@ -151,10 +153,10 @@ inline fun <reified T : Any, reified A1, reified A2, reified R> groovyMethod(
             name,
             javaTypeOf<T>(),
             listOf(javaTypeOf<A1>(), javaTypeOf<A2>()),
-            listOf(null is A1, null is A2),
-            javaTypeOf<R>(),
-            null is R,
-            false,
+            argumentNullability = listOf(null is A1, null is A2),
+            returnType = javaTypeOf<R>(),
+            returnNullable = null is R,
+            isStatic = false,
         ),
     )
 
@@ -174,10 +176,10 @@ inline fun <reified T : Any, reified A1, reified A2, reified A3, reified R> groo
                 javaTypeOf<A2>(),
                 javaTypeOf<A3>(),
             ),
-            listOf(null is A1, null is A2, null is A3),
-            javaTypeOf<R>(),
-            null is R,
-            false,
+            argumentNullability = listOf(null is A1, null is A2, null is A3),
+            returnType = javaTypeOf<R>(),
+            returnNullable = null is R,
+            isStatic = false,
         ),
     )
 
@@ -216,8 +218,8 @@ inline fun <reified T : Any, reified R> groovyMethod(
             name,
             javaTypeOf<T>(),
             argumentTypes.map { it.javaObjectType },
-            null,
-            javaTypeOf<R>(),
+            argumentNullability = null,
+            returnType = javaTypeOf<R>(),
             null is R,
             false,
         ),
@@ -315,10 +317,10 @@ inline fun <reified T : Any, reified R> groovyStaticMethod(name: String): Groovy
             name,
             javaTypeOf<T>(),
             emptyList(),
-            emptyList(),
-            javaTypeOf<R>(),
-            null is R,
-            true,
+            argumentNullability = emptyList(),
+            returnType = javaTypeOf<R>(),
+            returnNullable = null is R,
+            isStatic = true,
         ),
     )
 
@@ -331,10 +333,10 @@ inline fun <reified T : Any, reified A1, reified R> groovyStaticMethod(name: Str
             name,
             javaTypeOf<T>(),
             listOf(javaTypeOf<A1>()),
-            listOf(null is A1),
-            javaTypeOf<R>(),
-            null is R,
-            true,
+            argumentNullability = listOf(null is A1),
+            returnType = javaTypeOf<R>(),
+            returnNullable = null is R,
+            isStatic = true,
         ),
     )
 
@@ -350,10 +352,10 @@ inline fun <reified T : Any, reified A1, reified A2, reified R> groovyStaticMeth
             name,
             javaTypeOf<T>(),
             listOf(javaTypeOf<A1>(), javaTypeOf<A2>()),
-            listOf(null is A1, null is A2),
-            javaTypeOf<R>(),
-            null is R,
-            true,
+            argumentNullability = listOf(null is A1, null is A2),
+            returnType = javaTypeOf<R>(),
+            returnNullable = null is R,
+            isStatic = true,
         ),
     )
 
@@ -369,10 +371,10 @@ inline fun <reified T : Any, reified A1, reified A2, reified A3, reified R> groo
             name,
             javaTypeOf<T>(),
             listOf(javaTypeOf<A1>(), javaTypeOf<A2>(), javaTypeOf<A3>()),
-            listOf(null is A1, null is A2, null is A3),
-            javaTypeOf<R>(),
-            null is R,
-            true,
+            argumentNullability = listOf(null is A1, null is A2, null is A3),
+            returnType = javaTypeOf<R>(),
+            returnNullable = null is R,
+            isStatic = true,
         ),
     )
 
@@ -389,8 +391,8 @@ inline fun <reified T : Any, reified R> groovyStaticMethod(
             name,
             javaTypeOf<T>(),
             argumentTypes.map { it.javaObjectType },
-            null,
-            javaTypeOf<R>(),
+            argumentNullability = null,
+            returnType = javaTypeOf<R>(),
             null is R,
             true,
         ),

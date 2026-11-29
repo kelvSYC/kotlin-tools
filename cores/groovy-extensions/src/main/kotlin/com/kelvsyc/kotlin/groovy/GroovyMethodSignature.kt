@@ -12,6 +12,8 @@ import java.lang.reflect.AnnotatedElement
  * What a method descriptor knows about the Groovy method it calls: its [name], the [receiverType] it is looked up on,
  * and the Kotlin-side types and nullability of its arguments and result. The types are captured by the factories, since
  * a class's type parameters can't be reified. [argumentNullability] is `null` when unknown.
+ *
+ * The constructor is inlined into callers by the public factories, so it must stay binary-stable.
  */
 @PublishedApi
 internal class GroovyMethodSignature(
@@ -49,7 +51,7 @@ internal class GroovyMethodSignature(
      * argument types, or if its nullability annotations contradict the descriptor.
      */
     fun check() {
-        val signature = "'$name(${argumentTypes.joinToString { it.name }})' on ${receiverType.name}"
+        val signature = "'$name(${argumentTypes.joinToString { it.typeName }})' on ${receiverType.typeName}"
         check(candidates() != null) {
             "Groovy method $signature is ambiguous: overloads overlap for these argument types"
         }
@@ -125,17 +127,10 @@ private fun nullnessAnnotations(vararg elements: AnnotatedElement): List<NamedNu
  * The hint for an element from its nullability annotations, by simple name, with the annotation's name. An element
  * carrying both kinds of annotation has no hint.
  */
-internal fun nullnessHint(vararg elements: AnnotatedElement): NamedNullness? {
+private fun nullnessHint(vararg elements: AnnotatedElement): NamedNullness? {
     val found = nullnessAnnotations(*elements)
     return if (found.map { it.first }.distinct().size == 1) found.first() else null
 }
-
-/**
- * The nullability hints of [method]'s return value and parameters, read from declaration and type-use annotations of
- * the underlying `java.lang.reflect.Method`, or `null` if it has none (a GDK method or a closure addition).
- */
-internal fun nullnessHints(method: MetaMethod): Pair<Nullness?, List<Nullness?>>? =
-    namedNullnessHints(method)?.let { (returned, parameters) -> returned?.first to parameters.map { it?.first } }
 
 private fun namedNullnessHints(method: MetaMethod): Pair<NamedNullness?, List<NamedNullness?>>? {
     val reflected = (method as? CachedMethod)?.cachedMethod ?: return null

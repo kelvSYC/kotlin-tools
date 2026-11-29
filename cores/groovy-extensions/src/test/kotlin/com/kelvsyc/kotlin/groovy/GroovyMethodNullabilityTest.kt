@@ -15,6 +15,10 @@ class GroovyMethodNullabilityTest : FunSpec({
         e.message shouldContain "Nullable"
     }
 
+    test("an N descriptor with a non-null R over a Nullable return fails check") {
+        shouldThrow<IllegalStateException> { groovyMethod<Annotated, String>("find", emptyList()).check() }
+    }
+
     test("a Nullable return with a nullable R passes") {
         shouldNotThrowAny { groovyMethod<Annotated, String?>("find").check() }
     }

@@ -22,6 +22,16 @@ class GroovyStaticMethodTest : FunSpec({
         groovyStaticMethod<Companioned, Int, Int>("twice")(21) shouldBe 42
     }
 
+    test("a static descriptor with two arguments") {
+        addMethods(Companioned::class.java, "static.join2 = { String a, int b -> a + b }")
+        groovyStaticMethod<Companioned, String, Int, String>("join2")("a", 1) shouldBe "a1"
+    }
+
+    test("a static descriptor with three arguments") {
+        addMethods(Companioned::class.java, "static.join3 = { String a, int b, String c -> a + b + c }")
+        groovyStaticMethod<Companioned, String, Int, String, String>("join3")("a", 1, "b") shouldBe "a1b"
+    }
+
     test("a static descriptor calls a real JVM static") {
         groovyStaticMethod<String, Int, String>("valueOf")(5) shouldBe "5"
     }

@@ -84,6 +84,12 @@ class GroovyMethodCallTest : FunSpec({
         groovyMethod<Target, String?>("nothing")(Target()).shouldBeNull()
     }
 
+    test("Unit over a real void method returns Unit") {
+        val list = arrayListOf(1, 2)
+        groovyMethod<ArrayList<Int>, Unit>("clear")(list) shouldBe Unit
+        list.isEmpty() shouldBe true
+    }
+
     test("Unit discards the result") {
         addMethods(Target::class.java, "n = { -> 1 }; nothing = { -> null }")
         groovyMethod<Target, Unit>("n")(Target()) shouldBe Unit

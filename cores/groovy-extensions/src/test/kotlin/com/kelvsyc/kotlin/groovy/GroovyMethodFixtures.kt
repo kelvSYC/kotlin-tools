@@ -4,8 +4,6 @@ import groovy.lang.GroovySystem
 
 class Target
 
-class Other
-
 class Companioned {
     companion object
 }

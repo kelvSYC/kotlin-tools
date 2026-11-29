@@ -176,8 +176,8 @@ enforced.
   rarely says, so when in doubt, choose nullable.
 - **Argument nullability only constrains Kotlin callers.** Groovy accepts `null` for any reference parameter, so `String`
   makes the Groovy side no safer than `String?`, and `String?` no less safe.
-- **The check can't tell `String` from `String?`:** both erase to the same type, so passing says nothing about `null`
-  handling.
+- **The metaclass lookup can't tell `String` from `String?`:** both erase to the same type, so passing says nothing
+  about `null` handling; only the annotations described below can.
 - **`null` into a primitive parameter fails with `MissingMethodException`**, not `NullPointerException`, because Groovy
   finds no method accepting it. An `Int?` argument passes the check but fails at a call with `null`; declare `Int`.
 - **Named-argument maps** are `Map<String, Any?>`: a missing key and a `null` value look the same to Groovy, unless the
@@ -188,9 +188,11 @@ enforced.
 at once. The safe directions pass.
 
 - Annotations are matched by simple name, with no annotation library needed: `Nullable`, and `NonNull`, `Nonnull` and
-  `NotNull`, as declaration or type-use annotations (type-use ones are emitted by newer Groovy only).
-- Only runtime-retained annotations are visible (JSpecify, JSR-305, Jakarta, Checker Framework). JetBrains annotations
-  and the ones Kotlin emits are class-retained, so a Kotlin-declared method gives no hints.
+  `NotNull`, as declaration or type-use annotations (Groovy 3's compiler emits only declaration annotations; Java and newer Groovy
+  also emit type-use ones).
+- Only runtime-retained annotations are visible (JSpecify, JSR-305, Jakarta, Checker Framework). JetBrains annotations,
+  which is how Kotlin emits its own nullability (`String?`), are class-retained and give no hints; runtime-retained
+  annotations on Kotlin methods do.
 - Package or class-level defaults (`@NullMarked`, `@ParametersAreNonnullByDefault`) are ignored: only explicit
   annotations can fail a check.
 - Hints come from real class methods only. GDK, extension-module and closure-backed methods give none, and the
