@@ -64,3 +64,45 @@ inline fun <reified T : Any, reified V> groovyProperty(name: String? = null): Gr
             isStatic = false,
         ),
     )
+
+/**
+ * A delegate for extension properties over the companion object of [T], reading and writing the static Groovy property
+ * of [T] with a value of type [V]. The receiver is ignored; the property is looked up on [T] itself. Create it with
+ * [groovyStaticProperty]. Like [GroovyProperty] it binds to the first Kotlin property it is delegated to.
+ */
+class GroovyStaticProperty<T : Any, V> @PublishedApi internal constructor(
+    private val signature: GroovyPropertySignature,
+) : ReadWriteProperty<Any?, V>, GroovyPropertyDescriptor {
+    override val name: String? get() = signature.effectiveName
+
+    override val isAvailable: Boolean get() = signature.isAvailable
+
+    @Suppress("UNCHECKED_CAST")
+    override fun getValue(thisRef: Any?, property: KProperty<*>): V = signature.read(thisRef, property) as V
+
+    override fun setValue(thisRef: Any?, property: KProperty<*>, value: V) = signature.write(thisRef, property, value)
+
+    /** Binds this descriptor to [property] as it is delegated; fails if it is already bound to another. */
+    operator fun provideDelegate(thisRef: Any?, property: KProperty<*>): GroovyStaticProperty<T, V> {
+        signature.bind(property)
+        return this
+    }
+
+    override fun check() = signature.check()
+}
+
+/**
+ * Returns a delegate for extension properties over the companion object of [T], reading and writing the static Groovy
+ * property [name] of [T]: `val Holder.Companion.kind: String by groovyStaticProperty<Holder, String>("kind")`.
+ * Values are converted as for [groovyProperty].
+ */
+inline fun <reified T : Any, reified V> groovyStaticProperty(name: String): GroovyStaticProperty<T, V> =
+    GroovyStaticProperty(
+        GroovyPropertySignature(
+            name = name,
+            receiverType = javaTypeOf<T>(),
+            valueType = javaTypeOf<V>(),
+            valueNullable = null is V,
+            isStatic = true,
+        ),
+    )

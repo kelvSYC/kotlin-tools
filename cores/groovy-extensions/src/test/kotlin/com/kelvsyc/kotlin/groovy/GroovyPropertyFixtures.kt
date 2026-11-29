@@ -10,3 +10,10 @@ class Bean {
 class Holder {
     companion object
 }
+
+class WithStatic {
+    companion object {
+        @JvmStatic
+        var count: Int = 7
+    }
+}

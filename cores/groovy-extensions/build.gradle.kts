@@ -17,9 +17,9 @@ fun majorOf(groovy: Provider<MinimalExternalModuleDependency>) =
 
 // Consumers bring their own Groovy (3.x as org.codehaus.groovy, 4+ as org.apache.groovy), so it is never published as a
 // dependency: compile against the oldest supported line, and test against it and the newest.
-// Real builders for the builder DSL's smoke tests, per Groovy line.
-val groovy3BuilderModules = listOf(libs.groovy.xml3, libs.groovy.json3, libs.groovy.ant3)
-val latestGroovyBuilderModules = listOf(libs.groovy.xml, libs.groovy.json, libs.groovy.ant)
+// Real builders for the builder DSL's smoke tests (and groovy-sql for the property facades), per Groovy line.
+val groovy3BuilderModules = listOf(libs.groovy.xml3, libs.groovy.json3, libs.groovy.ant3, libs.groovy.sql3)
+val latestGroovyBuilderModules = listOf(libs.groovy.xml, libs.groovy.json, libs.groovy.ant, libs.groovy.sql)
 
 dependencies {
     compileOnly(groovy3)
@@ -38,7 +38,6 @@ testing {
     suites {
         named<JvmTestSuite>("test") {
             dependencies {
-                implementation(libs.groovy.sql3)
             }
             targets.configureEach {
                 testTask.configure { systemProperty("groovy.expected.major", majorOf(groovy3)) }
@@ -49,7 +48,6 @@ testing {
                 implementation(project())
                 implementation(latestGroovy)
                 latestGroovyBuilderModules.forEach { implementation(it) }
-                implementation(libs.groovy.sql)
                 implementation(platform(libs.conventions.platform))
                 kotestModules.forEach { implementation(it) }
             }
@@ -63,6 +61,13 @@ testing {
 // Both suites run the same specs.
 kotlin.sourceSets.named("latestGroovyTest") {
     kotlin.srcDir("src/test/kotlin")
+}
+
+// The specs include those of @PublishedApi internal declarations, so latestGroovyTest sees main's internals as test
+// does.
+tasks.named<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>("compileLatestGroovyTestKotlin") {
+    val mainClasses = kotlin.target.compilations.getByName("main").output.classesDirs
+    compilerOptions.freeCompilerArgs.add(provider { "-Xfriend-paths=" + mainClasses.files.joinToString(",") })
 }
 
 // Kotlin emits type annotations into the class files only on request; the nullability specs read them reflectively.

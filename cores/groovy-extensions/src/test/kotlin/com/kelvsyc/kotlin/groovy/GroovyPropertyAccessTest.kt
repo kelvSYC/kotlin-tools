@@ -11,23 +11,23 @@ import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContain
 import java.io.File
 
-val Plain.color: String by groovyProperty()
-var Plain.size: Int by groovyProperty()
-var Plain.color2: String by groovyProperty()
-val Plain.missing: String by groovyProperty()
-val Plain.nonNull: String by groovyProperty()
-val Plain.wrongType: Int by groovyProperty("color")
-val GroovyRowResult.firstName: String by groovyProperty("first_name")
-val Map<String, Any?>.title: String? by groovyProperty()
-val Expando.nick: String by groovyProperty()
-val File.text: String by groovyProperty()
+private val Plain.color: String by groovyProperty()
+private var Plain.size: Int by groovyProperty()
+private var Plain.color2: String by groovyProperty()
+private val Plain.missing: String by groovyProperty()
+private val Plain.nonNull: String by groovyProperty()
+private val Plain.wrongType: Int by groovyProperty("color")
+private val GroovyRowResult.firstName: String by groovyProperty("first_name")
+private val Map<String, Any?>.title: String? by groovyProperty()
+private val Expando.nick: String by groovyProperty()
+private val File.text: String by groovyProperty()
 private val unnamed = groovyProperty<Plain, String>()
-val Plain.label: String by unnamed
+private val Plain.label: String by unnamed
 
-val alpha = 1
-val beta = 2
-var gamma = 1
-val gammaVal = 1
+private val alpha = 1
+private val beta = 2
+private var gamma = 1
+private val gammaVal = 1
 
 class GroovyPropertyAccessTest : FunSpec({
     afterTest { removeMetaClass(Plain::class.java) }
@@ -102,6 +102,13 @@ class GroovyPropertyAccessTest : FunSpec({
         val d = groovyProperty<Plain, String>()
         d.provideDelegate(null, ::alpha)
         shouldThrow<IllegalStateException> { d.provideDelegate(null, ::beta) }
+    }
+
+    test("rebinding a descriptor to the same name and mutability succeeds") {
+        val d = groovyProperty<Plain, String>()
+        d.provideDelegate(null, ::alpha)
+        d.provideDelegate(null, ::alpha)
+        d.name shouldBe "alpha"
     }
 
     test("binding records a var") {
