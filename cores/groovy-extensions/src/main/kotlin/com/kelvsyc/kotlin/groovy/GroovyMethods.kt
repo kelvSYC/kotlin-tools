@@ -26,11 +26,12 @@ interface GroovyMethod {
      * its argument types. Subject to the same blind spots as [isAvailable], so it suits methods declared on a class
      * or its metaclass, and not ones served dynamically.
      *
-     * Also fails when the method is a real class method whose annotations (by simple name: `Nullable`, `NonNull`,
+     * Also fails when the overloads are ambiguous for the argument types (a call would fail, though the method is
+     * [isAvailable]), and when the method is a real class method whose annotations (by simple name: `Nullable`, `NonNull`,
      * `Nonnull`, `NotNull`, as declaration or type-use annotations) contradict the descriptor: a `Nullable` return
      * with a non-null result type, or a non-null parameter with a nullable argument type. The message lists every
-     * contradiction. Methods without a reflected counterpart (GDK or closure additions) and ambiguous overloads
-     * are not checked this way; neither is nullability on descriptors taking an argument list.
+     * contradiction. Methods without a reflected counterpart (GDK or closure additions) are not checked against
+     * annotations, nor are the arguments of descriptors taking an argument list.
      */
     fun check()
 }
