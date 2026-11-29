@@ -27,3 +27,36 @@ fun addMethods(type: Class<*>, body: String) {
 fun removeMetaClass(type: Class<*>) {
     GroovySystem.getMetaClassRegistry().removeMetaClass(type)
 }
+
+@Retention(AnnotationRetention.RUNTIME)
+@kotlin.annotation.Target(AnnotationTarget.FUNCTION, AnnotationTarget.VALUE_PARAMETER)
+annotation class Nullable
+
+@Retention(AnnotationRetention.RUNTIME)
+@kotlin.annotation.Target(AnnotationTarget.FUNCTION, AnnotationTarget.VALUE_PARAMETER)
+annotation class NonNull
+
+@Retention(AnnotationRetention.RUNTIME)
+@kotlin.annotation.Target(AnnotationTarget.FUNCTION, AnnotationTarget.VALUE_PARAMETER)
+annotation class NotNull
+
+class Annotated {
+    @Nullable
+    fun find(): String? = null
+
+    fun take(@NonNull s: String) = s
+
+    fun takeNotNull(@NotNull s: String) = s
+
+    @Nullable
+    fun both(@NonNull s: String): String? = s
+
+    fun plain(): String = ""
+
+    @Nullable
+    fun lenient(@Nullable s: String?): String? = s
+
+    fun ambiguous(a: Int, b: Any?) = 1
+
+    fun ambiguous(a: Any?, b: Int) = 2
+}

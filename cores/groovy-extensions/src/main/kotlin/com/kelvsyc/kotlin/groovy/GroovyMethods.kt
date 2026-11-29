@@ -25,6 +25,12 @@ interface GroovyMethod {
      * Fails with [IllegalStateException] if the method isn't [isAvailable], naming the receiver type, the method and
      * its argument types. Subject to the same blind spots as [isAvailable], so it suits methods declared on a class
      * or its metaclass, and not ones served dynamically.
+     *
+     * Also fails when the method is a real class method whose annotations (by simple name: `Nullable`, `NonNull`,
+     * `Nonnull`, `NotNull`, as declaration or type-use annotations) contradict the descriptor: a `Nullable` return
+     * with a non-null result type, or a non-null parameter with a nullable argument type. The message lists every
+     * contradiction. Methods without a reflected counterpart (GDK or closure additions) and ambiguous overloads
+     * are not checked this way; neither is nullability on descriptors taking an argument list.
      */
     fun check()
 }

@@ -94,6 +94,11 @@ class GroovyMethodCheckTest : FunSpec({
         groovyMethod<Companioned, String>("make").isAvailable shouldBe true
     }
 
+    test("a static descriptor is available for a static method") {
+        addMethods(Companioned::class.java, "static.make = { -> 'made' }")
+        groovyStaticMethod<Companioned, String>("make").isAvailable shouldBe true
+    }
+
     test("methodMissing is invisible to the check but the call works") {
         val d = evalGroovy("class D { def methodMissing(String n, a) { n } }; new D()") as GroovyObject
         val x = groovyMethod<GroovyObject, String>("x")

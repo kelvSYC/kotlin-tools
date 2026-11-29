@@ -61,6 +61,15 @@ kotlin.sourceSets.named("latestGroovyTest") {
     kotlin.srcDir("src/test/kotlin")
 }
 
+// Specs of internal declarations compile against main's internals in both suites. The latest suite gets them as friend
+// paths, since associating the compilations would put main's Groovy 3 compile-only dependency on its classpath.
+kotlin.target.compilations.named("latestGroovyTest") {
+    compileTaskProvider.configure {
+        val mainClasses = kotlin.target.compilations.getByName("main").output.classesDirs
+        compilerOptions.freeCompilerArgs.add(provider { "-Xfriend-paths=" + mainClasses.files.joinToString(",") })
+    }
+}
+
 tasks.check {
     dependsOn(testing.suites.named("latestGroovyTest"))
 }
