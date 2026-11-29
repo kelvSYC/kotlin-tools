@@ -1,5 +1,7 @@
 package com.kelvsyc.kotlin.groovy
 
+import org.codehaus.groovy.runtime.GStringImpl
+
 class Plain
 
 class Bean {
@@ -39,4 +41,8 @@ class Annotated2 {
     @JvmField
     @Nullable
     var loose: String? = null
+}
+
+class Greeting {
+    val text: groovy.lang.GString = GStringImpl(emptyArray(), arrayOf(""))
 }

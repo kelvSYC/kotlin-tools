@@ -8,6 +8,7 @@ import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContain
+import io.kotest.matchers.string.shouldNotContain
 
 private val nameProp = groovyProperty<Declared, String>("name")
 private var Declared.nameVar: String by nameProp
@@ -122,6 +123,15 @@ class GroovyPropertyCheckTest : FunSpec({
         val p = groovyProperty<Expando, String>("x")
         p.isAvailable shouldBe false
         shouldThrow<IllegalStateException> { p.check() }.message shouldContain "check against a sample"
+    }
+
+    test("a static descriptor on an Expando type is not sent to a sample check") {
+        val e = shouldThrow<IllegalStateException> { groovyStaticProperty<Expando, String>("x").check() }
+        e.message shouldNotContain "check against a sample"
+    }
+
+    test("a declared GString property is related to String") {
+        shouldNotThrowAny { groovyProperty<Greeting, String>("text").check() }
     }
 
     test("GroovyObject receivers fail with a clear message") {

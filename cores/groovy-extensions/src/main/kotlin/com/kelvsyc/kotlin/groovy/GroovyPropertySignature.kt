@@ -93,7 +93,7 @@ internal class GroovyPropertySignature(
 
     // A static property is looked up on the type itself, so a Map type's own static properties are fine.
     private fun isMapLike() = !isStatic &&
-        Map::class.java.isAssignableFrom(receiverType) || Expando::class.java.isAssignableFrom(receiverType)
+        (Map::class.java.isAssignableFrom(receiverType) || Expando::class.java.isAssignableFrom(receiverType))
 
     private fun lookup(n: String): MetaProperty? =
         GroovySystem.getMetaClassRegistry().getMetaClass(receiverType).hasProperty(null, n)
