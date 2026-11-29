@@ -15,6 +15,8 @@ jobs:
   claude-review:
     if: github.event.pull_request.user.login != 'dependabot[bot]'
     continue-on-error: true
+    # Backstop for the whole job; the review step has its own, shorter timeout.
+    timeout-minutes: 30
 
     runs-on: ubuntu-latest
     permissions:
@@ -31,16 +33,20 @@ jobs:
 
       - name: Run Claude Code Review
         id: claude-review
+        # A review takes a few minutes. A step timeout fails the step (a job timeout would cancel it, skipping the
+        # failure comment below), and bounds hangs such as a stalled Claude Code download during the action's setup.
+        timeout-minutes: 20
         uses: anthropics/claude-code-action@eb56b6666facdbd501035f4a0269d8caee2e7a8b # v1.0.289
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          claude_args: '--model claude-sonnet-5'
+          claude_args: '--model claude-sonnet-5 --max-turns 50'
           plugin_marketplaces: 'https://github.com/anthropics/claude-code.git'
           plugins: 'code-review@claude-code-plugins'
           prompt: '/code-review:code-review ${{ github.repository }}/pull/${{ github.event.pull_request.number }}'
 
       - name: Flag review failure
-        if: steps.claude-review.outcome == 'failure'
+        # failure() is needed: without a status function, `if` implies success() and never runs after a failed step.
+        if: failure() && steps.claude-review.outcome == 'failure'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
