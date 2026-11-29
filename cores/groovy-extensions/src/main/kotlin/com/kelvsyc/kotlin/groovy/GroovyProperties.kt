@@ -11,10 +11,20 @@ sealed interface GroovyPropertyDescriptor {
     /** The effective Groovy property name, or `null` while unnamed and unbound. */
     val name: String?
 
-    /** Whether the Groovy property currently exists on the receiver type. */
+    /**
+     * Whether the Groovy property currently exists on the receiver type (and is static, for a static descriptor).
+     * Always `false` for a `Map` or `Expando` receiver type, whose properties belong to the instance, so those are
+     * only checked against a sample. Fails with [IllegalStateException] while the descriptor has no name.
+     */
     val isAvailable: Boolean
 
-    /** Fails with [IllegalStateException] if the property isn't usable as described. */
+    /**
+     * Fails with a single [IllegalStateException] listing every way the property isn't usable as described: it doesn't
+     * exist (or isn't static), it is read-only though the Kotlin property is a `var`, its type is unrelated to the
+     * value type (a property of type `Object` is not checked), or its getter, field or setter carries a `Nullable` or
+     * `NonNull` annotation contradicting the value type's nullability. The check is on the receiver type, so a `Map`
+     * or `Expando` receiver type fails it; check those against a sample.
+     */
     fun check()
 }
 

@@ -37,8 +37,6 @@ val kotestModules = listOf(
 testing {
     suites {
         named<JvmTestSuite>("test") {
-            dependencies {
-            }
             targets.configureEach {
                 testTask.configure { systemProperty("groovy.expected.major", majorOf(groovy3)) }
             }
