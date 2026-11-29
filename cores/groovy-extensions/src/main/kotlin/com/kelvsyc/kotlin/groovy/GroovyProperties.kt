@@ -21,7 +21,7 @@ sealed interface GroovyPropertyDescriptor {
     /**
      * Fails with a single [IllegalStateException] listing every way the property isn't usable as described: it doesn't
      * exist (or isn't static), it is read-only though the Kotlin property is a `var`, its type is unrelated to the
-     * value type (a property of type `Object` is not checked), or its getter, field or setter carries a `Nullable` or
+     * value type (its type is not checked), or its getter, field or setter carries a `Nullable` or
      * `NonNull` annotation contradicting the value type's nullability. The check is on the receiver type, so a `Map`
      * or `Expando` receiver type fails it; check those against a sample.
      */

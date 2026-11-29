@@ -1,5 +1,6 @@
 package com.kelvsyc.kotlin.groovy
 
+import groovy.lang.GString
 import groovy.lang.GroovySystem
 import groovy.lang.MetaBeanProperty
 import groovy.lang.MetaProperty
@@ -8,7 +9,6 @@ import java.lang.reflect.Modifier
 import kotlin.reflect.KMutableProperty
 import kotlin.reflect.KProperty
 import org.codehaus.groovy.reflection.CachedField
-import org.codehaus.groovy.reflection.CachedMethod
 import org.codehaus.groovy.runtime.InvokerHelper
 
 /**
@@ -91,7 +91,8 @@ internal class GroovyPropertySignature(
     private fun requireName(): String =
         checkNotNull(effectiveName) { "Groovy property has no name: pass the name or check after delegating" }
 
-    private fun isMapLike() =
+    // A static property is looked up on the type itself, so a Map type's own static properties are fine.
+    private fun isMapLike() = !isStatic &&
         Map::class.java.isAssignableFrom(receiverType) || Expando::class.java.isAssignableFrom(receiverType)
 
     private fun lookup(n: String): MetaProperty? =
@@ -112,7 +113,7 @@ internal class GroovyPropertySignature(
             else -> {
                 val found = lookup(n)
                 if (found == null) {
-                    listOf("no such ${if (isStatic) "static " else ""}property on ${receiverType.name}")
+                    listOf("no such ${if (isStatic) "static " else ""}property")
                 } else {
                     problemsWith(found)
                 }
@@ -131,7 +132,9 @@ internal class GroovyPropertySignature(
         val problems = mutableListOf<String>()
         if (isMutable && isReadOnly(property)) problems += "it is read-only, but the Kotlin property is a var"
         val actual = property.type.kotlin.javaObjectType
-        if (actual != Any::class.java && !actual.isAssignableFrom(valueType) && !valueType.isAssignableFrom(actual)) {
+        val related = actual.isAssignableFrom(valueType) || valueType.isAssignableFrom(actual) ||
+            (actual == GString::class.java && valueType == String::class.java) // reads convert a GString
+        if (actual != Any::class.java && !related) {
             problems += "its type ${actual.name} is unrelated to ${valueType.name}"
         }
         if (!valueNullable) {
@@ -159,13 +162,11 @@ internal class GroovyPropertySignature(
     }
 
     /**
-     * The nullness annotation on the value written to [property]: the setter's parameter, else the setter itself (as
-     * Kotlin's `@set:` places it).
+     * The nullness annotation on the value written to [property]: the setter's parameter.
      */
     private fun writeHint(property: MetaProperty): NamedNullness? {
         val setter = (property as? MetaBeanProperty)?.setter ?: return null
         return namedNullnessHints(setter)?.second?.firstOrNull()
-            ?: (setter as? CachedMethod)?.cachedMethod?.let { nullnessHint(it) }
     }
 
     private fun isReadOnly(property: MetaProperty) = when (property) {

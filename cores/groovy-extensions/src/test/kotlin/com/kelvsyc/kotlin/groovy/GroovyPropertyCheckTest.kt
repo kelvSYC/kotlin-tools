@@ -2,6 +2,7 @@ package com.kelvsyc.kotlin.groovy
 
 import groovy.lang.GroovyObject
 import groovy.sql.GroovyRowResult
+import groovy.util.Expando
 import io.kotest.assertions.throwables.shouldNotThrowAny
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.FunSpec
@@ -117,8 +118,16 @@ class GroovyPropertyCheckTest : FunSpec({
         shouldThrow<IllegalStateException> { p.check() }.message shouldContain "check against a sample"
     }
 
+    test("Expando receivers point to a sample check") {
+        val p = groovyProperty<Expando, String>("x")
+        p.isAvailable shouldBe false
+        shouldThrow<IllegalStateException> { p.check() }.message shouldContain "check against a sample"
+    }
+
     test("GroovyObject receivers fail with a clear message") {
-        shouldThrow<IllegalStateException> { groovyProperty<GroovyObject, String>("name").check() }
+        val e = shouldThrow<IllegalStateException> { groovyProperty<GroovyObject, String>("name").check() }
+        e.message shouldContain "name"
+        e.message shouldContain "GroovyObject"
     }
 
     test("a Nullable getter with a non-null V fails") {

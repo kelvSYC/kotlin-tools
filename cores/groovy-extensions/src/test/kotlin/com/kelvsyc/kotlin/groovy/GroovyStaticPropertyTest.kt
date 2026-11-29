@@ -8,7 +8,7 @@ import io.kotest.matchers.string.shouldContain
 private val Holder.Companion.kind: String by groovyStaticProperty<Holder, String>("kind")
 private var Holder.Companion.level: Int by groovyStaticProperty<Holder, Int>("level")
 private val Holder.Companion.nonNull: String by groovyStaticProperty<Holder, String>("nonNull")
-private val WithStatic.Companion.count: Int by groovyStaticProperty<WithStatic, Int>("count")
+private val WithStatic.Companion.countViaGroovy: Int by groovyStaticProperty<WithStatic, Int>("count")
 
 class GroovyStaticPropertyTest : FunSpec({
     afterTest { removeMetaClass(Holder::class.java) }
@@ -29,7 +29,7 @@ class GroovyStaticPropertyTest : FunSpec({
     }
 
     test("reads a real JVM static property") {
-        WithStatic.count shouldBe 7
+        WithStatic.countViaGroovy shouldBe 7
     }
 
     test("null into a non-null static facade fails naming the property") {

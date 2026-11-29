@@ -33,7 +33,7 @@ class Annotated2 {
     @get:Nullable
     val maybe: String? = null
 
-    @set:NonNull
+    @setparam:NonNull
     var strict: String = "s"
 
     @JvmField
