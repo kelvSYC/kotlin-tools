@@ -98,3 +98,7 @@ are resolved from GitHub Packages when Gradle configures the build. Use a PAT wi
 `read:packages` scope, supplied as the `gpr.user`/`gpr.key` Gradle properties (see
 [Authentication](#authentication)) or the `GITHUB_ACTOR`/`GITHUB_TOKEN` environment variables.
 Run Gradle from the repository root with JDK 25: `./gradlew :check`.
+
+## License
+
+Apache-2.0. See [LICENSE](LICENSE) for details.
