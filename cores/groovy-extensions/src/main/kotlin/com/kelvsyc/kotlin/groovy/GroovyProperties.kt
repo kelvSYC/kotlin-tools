@@ -53,7 +53,19 @@ class GroovyProperty<T : Any, V> @PublishedApi internal constructor(
 
     override fun check() = signature.check()
 
-    /** Like [check], and also checks the property against the [sample] receiver. */
+    /**
+     * Like [check], but against the [sample] receiver instead of the receiver type, resolved in this order:
+     * - a `Map` sample must contain the property name as a key (a `GroovyRowResult` matches it case-insensitively);
+     * - an `Expando` sample must have it among its properties;
+     * - any other sample must have it in its own metaclass, which finds per-object properties as well; then
+     *   writability, type and nullness are checked as in [check].
+     *
+     * For a `Map` or `Expando`, the value is also checked: `null` needs a nullable value type, and any other value
+     * must be an instance of the value type (a `GString` counts for `String`). Writability is assumed there. The
+     * check never calls getters, `propertyMissing` or reads a missing `ConfigObject` key, so a sample proves only
+     * what it contains: another instance of the type may still lack the property. Fails with
+     * [IllegalStateException] listing every problem.
+     */
     fun check(sample: T) = signature.check(sample)
 }
 

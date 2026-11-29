@@ -91,7 +91,8 @@ internal class GroovyPropertySignature(
     private fun requireName(): String =
         checkNotNull(effectiveName) { "Groovy property has no name: pass the name or check after delegating" }
 
-    // A static property is looked up on the type itself, so a Map type's own static properties are fine.
+    // The properties of a Map or Expando instance belong to the instance, so they are only checked by a sample; a
+    // static property is looked up on the type itself, so a Map type's own static properties are fine.
     private fun isMapLike() = !isStatic &&
         (Map::class.java.isAssignableFrom(receiverType) || Expando::class.java.isAssignableFrom(receiverType))
 
@@ -102,7 +103,8 @@ internal class GroovyPropertySignature(
     /**
      * Fails with a single [IllegalStateException] listing every problem found on the receiver type: the property is
      * missing (or not static), or isn't writable, of a related type, or compatible with the nullability annotations
-     * it carries. A `Map` or `Expando` receiver type can only be checked against a sample.
+     * it carries. A `Map` or `Expando` receiver type has no properties of its own to check: its instance properties
+     * can only be checked against a sample.
      */
     fun check() {
         val n = requireName()
@@ -175,5 +177,44 @@ internal class GroovyPropertySignature(
         else -> false
     }
 
-    fun check(sample: Any): Unit = throw NotImplementedError("Implemented in a later task")
+    /**
+     * Like [check], but against the instance [sample] instead of the receiver type, resolved in this order: a `Map`
+     * sample has the property when it contains the key, an `Expando` sample when its properties do (the value is then
+     * checked against the value type, and writability is assumed), and any other sample when its metaclass has the
+     * property, which also finds per-object properties. Never reads a value through a getter, `propertyMissing` or a
+     * `ConfigObject` lookup. A static descriptor has no sample overload; it uses the class lookup of [check].
+     */
+    fun check(sample: Any) {
+        val n = requireName()
+        val entries = when (sample) {
+            is Map<*, *> -> sample
+            is Expando -> sample.properties
+            else -> null
+        }
+        val problems = if (entries != null) {
+            problemsWith(entries, n)
+        } else {
+            InvokerHelper.getMetaClass(sample).hasProperty(sample, n)?.let { problemsWith(it) }
+                ?: listOf("no such property")
+        }
+        check(problems.isEmpty()) {
+            "Groovy property '$n' of ${sample.javaClass.name} sample: " + problems.joinToString("; ")
+        }
+    }
+
+    /** The problems of the key [n] of the [entries] of a `Map` or `Expando` sample, whose values are checked. */
+    private fun problemsWith(entries: Map<*, *>, n: String): List<String> {
+        if (!entries.containsKey(n)) return listOf("no key '$n'")
+        val value = entries[n]
+        return when {
+            value == null ->
+                if (valueNullable) emptyList() else listOf("the value is null, but the Kotlin type is not nullable")
+            isInstanceOfValueType(value) -> emptyList()
+            else -> listOf("the value's type ${value.javaClass.name} is not ${valueType.name}")
+        }
+    }
+
+    private fun isInstanceOfValueType(value: Any) =
+        valueType.kotlin.javaObjectType.isInstance(value) ||
+            (value is GString && valueType == String::class.java) // reads convert a GString
 }
