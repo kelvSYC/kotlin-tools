@@ -89,4 +89,26 @@ class GroovyMethodCallTest : FunSpec({
         groovyMethod<Target, Unit>("n")(Target()) shouldBe Unit
         groovyMethod<Target, Unit>("nothing")(Target()) shouldBe Unit
     }
+
+    test("an N descriptor calls a four-argument method") {
+        addMethods(Target::class.java, "four = { a, b, c, d -> \"\$a\$b\$c\$d\" }")
+        val four = groovyMethod<Target, String>(
+            "four",
+            listOf(String::class, Int::class, String::class, Int::class),
+        )
+        four(Target(), "a", 1, "b", 2) shouldBe "a1b2"
+    }
+
+    test("an N descriptor rejects the wrong argument count") {
+        val four = groovyMethod<Target, String>(
+            "four",
+            listOf(String::class, Int::class, String::class, Int::class),
+        )
+        val e = shouldThrow<IllegalArgumentException> { four(Target(), "a", 1, "b") }
+        e.message shouldContain "four"
+    }
+
+    test("an N descriptor with element types calls varargs") {
+        groovyMethod<Vararger, String>("join", listOf(String::class, String::class))(Vararger(), "a", "b") shouldBe "a,b"
+    }
 })

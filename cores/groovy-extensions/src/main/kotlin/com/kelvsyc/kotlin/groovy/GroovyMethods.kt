@@ -81,6 +81,9 @@ class GroovyMethod3<T : Any, A1, A2, A3, R> @PublishedApi internal constructor(
         signature.call(receiver, arrayOf<Any?>(a1, a2, a3)) as R
 }
 
+@PublishedApi
+internal inline fun <reified X> javaTypeOf(): Class<*> = (X::class as KClass<*>).javaObjectType
+
 /**
  * Describes the Groovy instance method [name] of [T] taking no arguments and returning [R], e.g. a method added
  * through a metaclass: `val shout = groovyMethod<Target, String>("shout")`, called as `shout(target)`. Each call is
@@ -92,10 +95,11 @@ inline fun <reified T : Any, reified R> groovyMethod(name: String): GroovyMethod
     GroovyMethod0(
         GroovyMethodSignature(
             name,
-            (T::class as KClass<*>).javaObjectType,
+            javaTypeOf<T>(),
             emptyList(),
+            // An empty list means "known: no arguments"; null would mean "unknown" (see the N factory).
             emptyList(),
-            (R::class as KClass<*>).javaObjectType,
+            javaTypeOf<R>(),
             null is R,
             false,
         ),
@@ -108,10 +112,10 @@ inline fun <reified T : Any, reified A1, reified R> groovyMethod(name: String): 
     GroovyMethod1(
         GroovyMethodSignature(
             name,
-            (T::class as KClass<*>).javaObjectType,
-            listOf((A1::class as KClass<*>).javaObjectType),
+            javaTypeOf<T>(),
+            listOf(javaTypeOf<A1>()),
             listOf(null is A1),
-            (R::class as KClass<*>).javaObjectType,
+            javaTypeOf<R>(),
             null is R,
             false,
         ),
@@ -125,10 +129,10 @@ inline fun <reified T : Any, reified A1, reified A2, reified R> groovyMethod(nam
     GroovyMethod2(
         GroovyMethodSignature(
             name,
-            (T::class as KClass<*>).javaObjectType,
-            listOf((A1::class as KClass<*>).javaObjectType, (A2::class as KClass<*>).javaObjectType),
+            javaTypeOf<T>(),
+            listOf(javaTypeOf<A1>(), javaTypeOf<A2>()),
             listOf(null is A1, null is A2),
-            (R::class as KClass<*>).javaObjectType,
+            javaTypeOf<R>(),
             null is R,
             false,
         ),
@@ -144,14 +148,56 @@ inline fun <reified T : Any, reified A1, reified A2, reified A3, reified R> groo
     GroovyMethod3(
         GroovyMethodSignature(
             name,
-            (T::class as KClass<*>).javaObjectType,
+            javaTypeOf<T>(),
             listOf(
-                (A1::class as KClass<*>).javaObjectType,
-                (A2::class as KClass<*>).javaObjectType,
-                (A3::class as KClass<*>).javaObjectType,
+                javaTypeOf<A1>(),
+                javaTypeOf<A2>(),
+                javaTypeOf<A3>(),
             ),
             listOf(null is A1, null is A2, null is A3),
-            (R::class as KClass<*>).javaObjectType,
+            javaTypeOf<R>(),
+            null is R,
+            false,
+        ),
+    )
+
+/**
+ * Escape-hatch descriptor of a Groovy instance method of [T] taking any number of arguments and returning [R],
+ * created by [groovyMethod] with a list of argument types. Arguments are untyped; a call with the wrong number of
+ * arguments fails with [IllegalArgumentException].
+ */
+class GroovyMethodN<T : Any, R> @PublishedApi internal constructor(
+    private val signature: GroovyMethodSignature,
+) : GroovyMethod {
+    private val arity = signature.argumentTypes.size
+
+    override val name: String get() = signature.name
+    override val isAvailable: Boolean get() = signature.isAvailable
+    override fun check() = signature.check()
+
+    @Suppress("UNCHECKED_CAST")
+    operator fun invoke(receiver: T, vararg args: Any?): R {
+        require(args.size == arity) { "Method '$name' takes $arity arguments but got ${args.size}" }
+        return signature.call(receiver, arrayOf(*args)) as R
+    }
+}
+
+/**
+ * Describes the Groovy instance method [name] of [T] taking arguments of [argumentTypes] and returning [R], for
+ * arities beyond the typed overloads or when types are only known at runtime. Argument nullability is not known, so
+ * it is not checked; see the no-argument overload for the other semantics.
+ */
+inline fun <reified T : Any, reified R> groovyMethod(
+    name: String,
+    argumentTypes: List<KClass<*>>,
+): GroovyMethodN<T, R> =
+    GroovyMethodN(
+        GroovyMethodSignature(
+            name,
+            javaTypeOf<T>(),
+            argumentTypes.map { it.javaObjectType },
+            null,
+            javaTypeOf<R>(),
             null is R,
             false,
         ),
