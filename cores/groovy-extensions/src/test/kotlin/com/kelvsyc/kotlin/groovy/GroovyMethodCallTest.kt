@@ -45,9 +45,14 @@ class GroovyMethodCallTest : FunSpec({
     }
 
     test("passes a named-argument map first") {
-        addMethods(Target::class.java, "configure = { Map o, String n -> n + ':' + o.port }")
+        addMethods(Target::class.java, "configure = { Map o, String n -> \"\$n:\${o.port}\" }")
         groovyMethod<Target, Map<String, Any?>, String, String>("configure")(Target(), mapOf("port" to 80), "x") shouldBe
             "x:80"
+    }
+
+    test("a GString result converts to String") {
+        addMethods(Target::class.java, "greet = { String n -> \"hi \$n\" }")
+        groovyMethod<Target, String, String>("greet")(Target(), "x") shouldBe "hi x"
     }
 
     test("passes a single array argument to varargs as one argument") {

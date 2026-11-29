@@ -1,5 +1,6 @@
 package com.kelvsyc.kotlin.groovy
 
+import groovy.lang.GString
 import org.codehaus.groovy.runtime.InvokerHelper
 
 /**
@@ -31,7 +32,8 @@ internal class GroovyMethodSignature(
     /**
      * Calls the method on [receiver] (ignored for static methods) with [args], dispatched dynamically, and converts
      * the result to the return type: `Unit` discards it, `null` into a non-null result fails with
-     * [NullPointerException], and any other value is cast, failing with [ClassCastException] on a mismatch.
+     * [NullPointerException], a `GString` into a `String` result is converted with `toString()`, as Groovy does, and
+     * any other value is cast, failing with [ClassCastException] on a mismatch.
      */
     fun call(receiver: Any?, args: Array<Any?>): Any? {
         val result = if (isStatic) {
@@ -43,6 +45,7 @@ internal class GroovyMethodSignature(
         if (result == null && !returnNullable) {
             throw NullPointerException("Groovy method '$name' returned null, but its result is not nullable")
         }
+        if (returnType == String::class.java && result is GString) return result.toString()
         return returnType.cast(result)
     }
 }
