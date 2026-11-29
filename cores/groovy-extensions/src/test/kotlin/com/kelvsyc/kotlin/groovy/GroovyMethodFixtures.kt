@@ -29,11 +29,11 @@ fun removeMetaClass(type: Class<*>) {
 }
 
 @Retention(AnnotationRetention.RUNTIME)
-@kotlin.annotation.Target(AnnotationTarget.FUNCTION, AnnotationTarget.VALUE_PARAMETER)
+@kotlin.annotation.Target(AnnotationTarget.FUNCTION, AnnotationTarget.VALUE_PARAMETER, AnnotationTarget.TYPE)
 annotation class Nullable
 
 @Retention(AnnotationRetention.RUNTIME)
-@kotlin.annotation.Target(AnnotationTarget.FUNCTION, AnnotationTarget.VALUE_PARAMETER)
+@kotlin.annotation.Target(AnnotationTarget.FUNCTION, AnnotationTarget.VALUE_PARAMETER, AnnotationTarget.TYPE)
 annotation class NonNull
 
 @Retention(AnnotationRetention.RUNTIME)
@@ -50,6 +50,10 @@ class Annotated {
 
     @Nullable
     fun both(@NonNull s: String): String? = s
+
+    fun typeUseFind(): @Nullable String? = null
+
+    fun typeUseTake(s: @NonNull String) = s
 
     fun plain(): String = ""
 

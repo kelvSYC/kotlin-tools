@@ -61,12 +61,10 @@ kotlin.sourceSets.named("latestGroovyTest") {
     kotlin.srcDir("src/test/kotlin")
 }
 
-// Specs of internal declarations compile against main's internals in both suites. The latest suite gets them as friend
-// paths, since associating the compilations would put main's Groovy 3 compile-only dependency on its classpath.
-kotlin.target.compilations.named("latestGroovyTest") {
-    compileTaskProvider.configure {
-        val mainClasses = kotlin.target.compilations.getByName("main").output.classesDirs
-        compilerOptions.freeCompilerArgs.add(provider { "-Xfriend-paths=" + mainClasses.files.joinToString(",") })
+// Kotlin emits type annotations into the class files only on request; the nullability specs read them reflectively.
+tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
+    if (name == "compileTestKotlin" || name == "compileLatestGroovyTestKotlin") {
+        compilerOptions.freeCompilerArgs.add("-Xemit-jvm-type-annotations")
     }
 }
 

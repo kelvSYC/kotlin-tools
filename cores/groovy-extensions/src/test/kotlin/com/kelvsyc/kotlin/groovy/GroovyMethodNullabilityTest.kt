@@ -1,6 +1,5 @@
 package com.kelvsyc.kotlin.groovy
 
-import groovy.lang.GroovyObject
 import io.kotest.assertions.throwables.shouldNotThrowAny
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.FunSpec
@@ -61,26 +60,25 @@ class GroovyMethodNullabilityTest : FunSpec({
         groovyMethod<Annotated, String>("find").isAvailable shouldBe true
     }
 
-    test("an ambiguous overload skips the hints instead of throwing") {
-        shouldNotThrowAny { groovyMethod<Annotated, Int, Int, Int>("ambiguous").check() }
+    test("an ambiguous overload is available but check fails") {
+        val ambiguous = groovyMethod<Annotated, Int, Int, Int>("ambiguous")
+        ambiguous.isAvailable shouldBe true
+        shouldThrow<IllegalStateException> { ambiguous.check() }.message shouldContain "ambiguous"
     }
 
     test("N descriptors check only the return") {
         shouldNotThrowAny { groovyMethod<Annotated, String?>("take", listOf(String::class)).check() }
     }
 
-    test("type-use annotations are read").config(
-        enabled = System.getProperty("groovy.expected.major").toInt() >= 4,
-    ) {
-        val type = evalGroovy(
-            """
-            import java.lang.annotation.*
-            @Retention(RetentionPolicy.RUNTIME) @Target(ElementType.TYPE_USE) @interface Nullable {}
-            class TU { @Nullable String f() { null } }
-            TU
-            """.trimIndent(),
-        ) as Class<*>
-        val method = (type.getDeclaredConstructor().newInstance() as GroovyObject).metaClass.pickMethod("f", arrayOf())
-        nullnessHints(method)!!.first shouldBe Nullness.NULLABLE
+    test("type-use annotations on the return are read") {
+        val e = shouldThrow<IllegalStateException> { groovyMethod<Annotated, String>("typeUseFind").check() }
+        e.message shouldContain "return"
+        e.message shouldContain "Nullable"
+    }
+
+    test("type-use annotations on a parameter are read") {
+        val e = shouldThrow<IllegalStateException> { groovyMethod<Annotated, String?, String>("typeUseTake").check() }
+        e.message shouldContain "parameter 0"
+        e.message shouldContain "NonNull"
     }
 })

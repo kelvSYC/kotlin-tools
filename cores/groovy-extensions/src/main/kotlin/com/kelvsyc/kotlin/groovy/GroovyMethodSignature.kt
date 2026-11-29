@@ -25,33 +25,36 @@ internal class GroovyMethodSignature(
 ) {
     /**
      * Whether the metaclass of the receiver type currently has a method of this name accepting the argument types
-     * (and, for a static signature, a static one). Computed on every read from the live metaclass registry.
+     * (and, for a static signature, a static one). Computed on every read from the live metaclass registry. Overloads
+     * that are ambiguous for the argument types count as available: the method exists, though a call would fail.
      */
     val isAvailable: Boolean
         get() {
-            val metaClass = GroovySystem.getMetaClassRegistry().getMetaClass(receiverType)
-            val candidates = try {
-                metaClass.respondsTo(null, name, argumentTypes.toTypedArray())
-            } catch (_: GroovyRuntimeException) {
-                // Overloads that overlap for these argument types: the method exists, though calling it is ambiguous.
-                return true
-            }
+            val candidates = candidates() ?: return true
             return if (isStatic) candidates.any { it.isStatic } else candidates.isNotEmpty()
         }
 
+    /** The methods the metaclass offers for the argument types, or `null` if the overloads are ambiguous for them. */
+    private fun candidates(): List<MetaMethod>? {
+        val metaClass = GroovySystem.getMetaClassRegistry().getMetaClass(receiverType)
+        return try {
+            metaClass.respondsTo(null, name, argumentTypes.toTypedArray())
+        } catch (_: GroovyRuntimeException) {
+            null
+        }
+    }
+
     /**
-     * Fails with [IllegalStateException] if the method isn't [isAvailable], or if its nullability annotations
-     * contradict the descriptor.
+     * Fails with [IllegalStateException] if the method isn't [isAvailable], if its overloads are ambiguous for the
+     * argument types, or if its nullability annotations contradict the descriptor.
      */
     fun check() {
-        check(isAvailable) {
-            val kind = if (isStatic) "static method" else "method"
-            "No Groovy $kind '$name(${argumentTypes.joinToString { it.name }})' found on ${receiverType.name}"
-        }
+        val signature = "'$name(${argumentTypes.joinToString { it.name }})' on ${receiverType.name}"
+        check(candidates() != null) { "Groovy method $signature is ambiguous: overloads overlap for these argument types" }
+        check(isAvailable) { "No Groovy ${if (isStatic) "static method" else "method"} $signature" }
         val contradictions = nullnessContradictions()
         check(contradictions.isEmpty()) {
-            "Groovy method '$name(${argumentTypes.joinToString { it.name }})' on ${receiverType.name} contradicts " +
-                "its nullability annotations: ${contradictions.joinToString("; ")}"
+            "Groovy method $signature contradicts its nullability annotations: ${contradictions.joinToString("; ")}"
         }
     }
 
