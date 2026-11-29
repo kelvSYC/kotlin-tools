@@ -12,12 +12,19 @@ interface GroovyMethod {
     val name: String
 
     /**
-     * Whether the method can currently be resolved.
+     * Whether the metaclass registry currently lists a method of this name accepting the declared argument types
+     * (for a static descriptor, a static one), looked up on the receiver type on every read. Static metaclass lookup
+     * can't see everything that dispatch can: a method served by `methodMissing` or `invokeMethod`, or added to the
+     * metaclass of a single object, makes this `false` even though a call would succeed. A method added only to a
+     * subclass's metaclass isn't found through a supertype. Argument types follow Groovy's matching, so `Int` matches
+     * an `int` or `long` parameter, while `Any?` matches only an `Object` parameter.
      */
     val isAvailable: Boolean
 
     /**
-     * Fails if the method can't currently be resolved.
+     * Fails with [IllegalStateException] if the method isn't [isAvailable], naming the receiver type, the method and
+     * its argument types. Subject to the same blind spots as [isAvailable], so it suits methods declared on a class
+     * or its metaclass, and not ones served dynamically.
      */
     fun check()
 }
@@ -289,9 +296,9 @@ class GroovyStaticMethodN<T : Any, R> @PublishedApi internal constructor(
 
 /**
  * Describes the Groovy static method [name] of [T] taking no arguments and returning [R], e.g. a static added through
- * a metaclass: `val make = groovyStaticMethod<Foo, String>("make")`, typically exposed as an extension of a companion
- * object: `fun Foo.Companion.make(): String = make()`. Each call is dispatched dynamically; see [groovyMethod] for the
- * other semantics.
+ * a metaclass: `val makeMethod = groovyStaticMethod<Foo, String>("make")`, typically exposed as an extension of a
+ * companion object: `fun Foo.Companion.make(): String = makeMethod()`. Each call is dispatched dynamically; see
+ * [groovyMethod] for the other semantics.
  */
 inline fun <reified T : Any, reified R> groovyStaticMethod(name: String): GroovyStaticMethod0<T, R> =
     GroovyStaticMethod0(

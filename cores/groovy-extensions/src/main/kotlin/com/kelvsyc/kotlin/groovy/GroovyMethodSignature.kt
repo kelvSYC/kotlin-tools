@@ -1,6 +1,7 @@
 package com.kelvsyc.kotlin.groovy
 
 import groovy.lang.GString
+import groovy.lang.GroovySystem
 import org.codehaus.groovy.runtime.InvokerHelper
 
 /**
@@ -19,15 +20,25 @@ internal class GroovyMethodSignature(
     val isStatic: Boolean,
 ) {
     /**
-     * Whether the method can currently be resolved on the receiver type.
+     * Whether the metaclass of the receiver type currently has a method of this name accepting the argument types
+     * (and, for a static signature, a static one). Computed on every read from the live metaclass registry.
      */
     val isAvailable: Boolean
-        get() = throw NotImplementedError("Implemented in a later task")
+        get() {
+            val metaClass = GroovySystem.getMetaClassRegistry().getMetaClass(receiverType)
+            val candidates = metaClass.respondsTo(null, name, argumentTypes.toTypedArray())
+            return if (isStatic) candidates.any { it.isStatic } else candidates.isNotEmpty()
+        }
 
     /**
-     * Fails if the method can't currently be resolved on the receiver type.
+     * Fails with [IllegalStateException] if the method isn't [isAvailable].
      */
-    fun check(): Unit = throw NotImplementedError("Implemented in a later task")
+    fun check() {
+        check(isAvailable) {
+            val kind = if (isStatic) "static method" else "method"
+            "No Groovy $kind '$name(${argumentTypes.joinToString { it.name }})' found on ${receiverType.name}"
+        }
+    }
 
     /**
      * Calls the method on [receiver] (ignored for static methods) with [args], dispatched dynamically, and converts
