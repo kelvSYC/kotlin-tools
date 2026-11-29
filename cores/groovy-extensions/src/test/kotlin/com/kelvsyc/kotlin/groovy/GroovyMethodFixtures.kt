@@ -6,6 +6,10 @@ class Target
 
 class Other
 
+class Companioned {
+    companion object
+}
+
 class Vararger {
     fun join(vararg xs: String) = xs.joinToString(",")
 }

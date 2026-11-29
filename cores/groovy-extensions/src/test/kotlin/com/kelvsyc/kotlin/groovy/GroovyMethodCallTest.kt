@@ -104,8 +104,11 @@ class GroovyMethodCallTest : FunSpec({
             "four",
             listOf(String::class, Int::class, String::class, Int::class),
         )
-        val e = shouldThrow<IllegalArgumentException> { four(Target(), "a", 1, "b") }
-        e.message shouldContain "four"
+        val tooFew = shouldThrow<IllegalArgumentException> { four(Target(), "a", 1, "b") }
+        tooFew.message shouldContain "four"
+        tooFew.message shouldContain "takes 4 arguments but got 3"
+        val tooMany = shouldThrow<IllegalArgumentException> { four(Target(), "a", 1, "b", 2, "c") }
+        tooMany.message shouldContain "takes 4 arguments but got 5"
     }
 
     test("an N descriptor with element types calls varargs") {

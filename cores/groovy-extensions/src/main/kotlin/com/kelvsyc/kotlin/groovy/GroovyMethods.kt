@@ -81,6 +81,10 @@ class GroovyMethod3<T : Any, A1, A2, A3, R> @PublishedApi internal constructor(
         signature.call(receiver, arrayOf<Any?>(a1, a2, a3)) as R
 }
 
+private fun requireArity(name: String, arity: Int, actual: Int) {
+    require(actual == arity) { "Method '$name' takes $arity arguments but got $actual" }
+}
+
 @PublishedApi
 internal inline fun <reified X> javaTypeOf(): Class<*> = (X::class as KClass<*>).javaObjectType
 
@@ -177,7 +181,7 @@ class GroovyMethodN<T : Any, R> @PublishedApi internal constructor(
 
     @Suppress("UNCHECKED_CAST")
     operator fun invoke(receiver: T, vararg args: Any?): R {
-        require(args.size == arity) { "Method '$name' takes $arity arguments but got ${args.size}" }
+        requireArity(name, arity, args.size)
         return signature.call(receiver, arrayOf(*args)) as R
     }
 }
@@ -200,5 +204,178 @@ inline fun <reified T : Any, reified R> groovyMethod(
             javaTypeOf<R>(),
             null is R,
             false,
+        ),
+    )
+
+/**
+ * Descriptor of a Groovy static method of [T] taking no arguments and returning [R], created by [groovyStaticMethod].
+ * It is typically wrapped in an extension of a companion object.
+ */
+class GroovyStaticMethod0<T : Any, R> @PublishedApi internal constructor(
+    private val signature: GroovyMethodSignature,
+) : GroovyMethod {
+    override val name: String get() = signature.name
+    override val isAvailable: Boolean get() = signature.isAvailable
+    override fun check() = signature.check()
+
+    @Suppress("UNCHECKED_CAST")
+    operator fun invoke(): R = signature.call(null, arrayOf()) as R
+}
+
+/**
+ * Descriptor of a Groovy static method of [T] taking an [A1] and returning [R], created by [groovyStaticMethod].
+ */
+class GroovyStaticMethod1<T : Any, A1, R> @PublishedApi internal constructor(
+    private val signature: GroovyMethodSignature,
+) : GroovyMethod {
+    override val name: String get() = signature.name
+    override val isAvailable: Boolean get() = signature.isAvailable
+    override fun check() = signature.check()
+
+    @Suppress("UNCHECKED_CAST")
+    operator fun invoke(a1: A1): R = signature.call(null, arrayOf<Any?>(a1)) as R
+}
+
+/**
+ * Descriptor of a Groovy static method of [T] taking an [A1] and an [A2] and returning [R], created by
+ * [groovyStaticMethod].
+ */
+class GroovyStaticMethod2<T : Any, A1, A2, R> @PublishedApi internal constructor(
+    private val signature: GroovyMethodSignature,
+) : GroovyMethod {
+    override val name: String get() = signature.name
+    override val isAvailable: Boolean get() = signature.isAvailable
+    override fun check() = signature.check()
+
+    @Suppress("UNCHECKED_CAST")
+    operator fun invoke(a1: A1, a2: A2): R = signature.call(null, arrayOf<Any?>(a1, a2)) as R
+}
+
+/**
+ * Descriptor of a Groovy static method of [T] taking an [A1], an [A2] and an [A3] and returning [R], created by
+ * [groovyStaticMethod].
+ */
+class GroovyStaticMethod3<T : Any, A1, A2, A3, R> @PublishedApi internal constructor(
+    private val signature: GroovyMethodSignature,
+) : GroovyMethod {
+    override val name: String get() = signature.name
+    override val isAvailable: Boolean get() = signature.isAvailable
+    override fun check() = signature.check()
+
+    @Suppress("UNCHECKED_CAST")
+    operator fun invoke(a1: A1, a2: A2, a3: A3): R = signature.call(null, arrayOf<Any?>(a1, a2, a3)) as R
+}
+
+/**
+ * Escape-hatch descriptor of a Groovy static method of [T] taking any number of arguments and returning [R],
+ * created by [groovyStaticMethod] with a list of argument types. Arguments are untyped; a call with the wrong number
+ * of arguments fails with [IllegalArgumentException].
+ */
+class GroovyStaticMethodN<T : Any, R> @PublishedApi internal constructor(
+    private val signature: GroovyMethodSignature,
+) : GroovyMethod {
+    private val arity = signature.argumentTypes.size
+
+    override val name: String get() = signature.name
+    override val isAvailable: Boolean get() = signature.isAvailable
+    override fun check() = signature.check()
+
+    @Suppress("UNCHECKED_CAST")
+    operator fun invoke(vararg args: Any?): R {
+        requireArity(name, arity, args.size)
+        return signature.call(null, arrayOf(*args)) as R
+    }
+}
+
+/**
+ * Describes the Groovy static method [name] of [T] taking no arguments and returning [R], e.g. a static added through
+ * a metaclass: `val make = groovyStaticMethod<Foo, String>("make")`, typically exposed as an extension of a companion
+ * object: `fun Foo.Companion.make(): String = make()`. Each call is dispatched dynamically; see [groovyMethod] for the
+ * other semantics.
+ */
+inline fun <reified T : Any, reified R> groovyStaticMethod(name: String): GroovyStaticMethod0<T, R> =
+    GroovyStaticMethod0(
+        GroovyMethodSignature(
+            name,
+            javaTypeOf<T>(),
+            emptyList(),
+            emptyList(),
+            javaTypeOf<R>(),
+            null is R,
+            true,
+        ),
+    )
+
+/**
+ * Describes the Groovy static method [name] of [T] taking an [A1] and returning [R]; see the no-argument overload.
+ */
+inline fun <reified T : Any, reified A1, reified R> groovyStaticMethod(name: String): GroovyStaticMethod1<T, A1, R> =
+    GroovyStaticMethod1(
+        GroovyMethodSignature(
+            name,
+            javaTypeOf<T>(),
+            listOf(javaTypeOf<A1>()),
+            listOf(null is A1),
+            javaTypeOf<R>(),
+            null is R,
+            true,
+        ),
+    )
+
+/**
+ * Describes the Groovy static method [name] of [T] taking an [A1] and an [A2] and returning [R]; see the no-argument
+ * overload.
+ */
+inline fun <reified T : Any, reified A1, reified A2, reified R> groovyStaticMethod(
+    name: String,
+): GroovyStaticMethod2<T, A1, A2, R> =
+    GroovyStaticMethod2(
+        GroovyMethodSignature(
+            name,
+            javaTypeOf<T>(),
+            listOf(javaTypeOf<A1>(), javaTypeOf<A2>()),
+            listOf(null is A1, null is A2),
+            javaTypeOf<R>(),
+            null is R,
+            true,
+        ),
+    )
+
+/**
+ * Describes the Groovy static method [name] of [T] taking an [A1], an [A2] and an [A3] and returning [R]; see the
+ * no-argument overload.
+ */
+inline fun <reified T : Any, reified A1, reified A2, reified A3, reified R> groovyStaticMethod(
+    name: String,
+): GroovyStaticMethod3<T, A1, A2, A3, R> =
+    GroovyStaticMethod3(
+        GroovyMethodSignature(
+            name,
+            javaTypeOf<T>(),
+            listOf(javaTypeOf<A1>(), javaTypeOf<A2>(), javaTypeOf<A3>()),
+            listOf(null is A1, null is A2, null is A3),
+            javaTypeOf<R>(),
+            null is R,
+            true,
+        ),
+    )
+
+/**
+ * Describes the Groovy static method [name] of [T] taking arguments of [argumentTypes] and returning [R], for arities
+ * beyond the typed overloads or when types are only known at runtime. Argument nullability is not checked.
+ */
+inline fun <reified T : Any, reified R> groovyStaticMethod(
+    name: String,
+    argumentTypes: List<KClass<*>>,
+): GroovyStaticMethodN<T, R> =
+    GroovyStaticMethodN(
+        GroovyMethodSignature(
+            name,
+            javaTypeOf<T>(),
+            argumentTypes.map { it.javaObjectType },
+            null,
+            javaTypeOf<R>(),
+            null is R,
+            true,
         ),
     )
