@@ -1,0 +1,66 @@
+package com.kelvsyc.kotlin.groovy
+
+import kotlin.properties.ReadWriteProperty
+import kotlin.reflect.KProperty
+
+/**
+ * What every Groovy property descriptor can report: the Groovy property [name] it accesses (the Kotlin property's own
+ * name when none was given, once bound to one), whether it is currently [isAvailable], and a [check] of it.
+ */
+sealed interface GroovyPropertyDescriptor {
+    /** The effective Groovy property name, or `null` while unnamed and unbound. */
+    val name: String?
+
+    /** Whether the Groovy property currently exists on the receiver type. */
+    val isAvailable: Boolean
+
+    /** Fails with [IllegalStateException] if the property isn't usable as described. */
+    fun check()
+}
+
+/**
+ * A delegate for extension properties over any receiver [T], reading and writing the Groovy property of the receiver
+ * with a value of type [V]. Create it with [groovyProperty]. It holds no per-receiver state, so one instance serves
+ * every receiver, but it binds to the first Kotlin property it is delegated to.
+ */
+class GroovyProperty<T : Any, V> @PublishedApi internal constructor(
+    private val signature: GroovyPropertySignature,
+) : ReadWriteProperty<T, V>, GroovyPropertyDescriptor {
+    override val name: String? get() = signature.effectiveName
+
+    override val isAvailable: Boolean get() = signature.isAvailable
+
+    @Suppress("UNCHECKED_CAST")
+    override fun getValue(thisRef: T, property: KProperty<*>): V = signature.read(thisRef, property) as V
+
+    override fun setValue(thisRef: T, property: KProperty<*>, value: V) = signature.write(thisRef, property, value)
+
+    /** Binds this descriptor to [property] as it is delegated; fails if it is already bound to another. */
+    operator fun provideDelegate(thisRef: Any?, property: KProperty<*>): GroovyProperty<T, V> {
+        signature.bind(property)
+        return this
+    }
+
+    override fun check() = signature.check()
+
+    /** Like [check], and also checks the property against the [sample] receiver. */
+    fun check(sample: T) = signature.check(sample)
+}
+
+/**
+ * Returns a delegate for extension properties over [T], reading and writing the receiver's Groovy property [name], or
+ * the Kotlin property's own name when [name] is `null`:
+ * `val GroovyRowResult.firstName: String by groovyProperty("first_name")`.
+ * Access is dispatched dynamically, as Groovy's `obj.name` is. Reads are converted to [V]: a value of the wrong type
+ * fails with [ClassCastException], and `null` into a non-null [V] with [NullPointerException].
+ */
+inline fun <reified T : Any, reified V> groovyProperty(name: String? = null): GroovyProperty<T, V> =
+    GroovyProperty(
+        GroovyPropertySignature(
+            name = name,
+            receiverType = javaTypeOf<T>(),
+            valueType = javaTypeOf<V>(),
+            valueNullable = null is V,
+            isStatic = false,
+        ),
+    )

@@ -1,12 +1,9 @@
 package com.kelvsyc.kotlin.groovy
 
-import groovy.lang.GString
 import groovy.lang.GroovySystem
 import groovy.lang.GroovyRuntimeException
 import groovy.lang.MetaMethod
-import org.codehaus.groovy.reflection.CachedMethod
 import org.codehaus.groovy.runtime.InvokerHelper
-import java.lang.reflect.AnnotatedElement
 
 /**
  * What a method descriptor knows about the Groovy method it calls: its [name], the [receiverType] it is looked up on,
@@ -95,47 +92,6 @@ internal class GroovyMethodSignature(
             InvokerHelper.invokeMethod(receiver, name, args)
         }
         if (returnType == Unit::class.java) return Unit
-        if (result == null && !returnNullable) {
-            throw NullPointerException("Groovy method '$name' returned null, but its result is not nullable")
-        }
-        if (returnType == String::class.java && result is GString) return result.toString()
-        return returnType.cast(result)
+        return convertGroovyValue(result, returnType, returnNullable) { "Groovy method '$name'" }
     }
-}
-
-/**
- * What a nullability annotation says about a method's return value or a parameter.
- */
-internal enum class Nullness { NULLABLE, NON_NULL }
-
-private typealias NamedNullness = Pair<Nullness, String>
-
-private val NULLABLE_NAMES = setOf("Nullable")
-private val NON_NULL_NAMES = setOf("NonNull", "Nonnull", "NotNull")
-
-private fun nullnessAnnotations(vararg elements: AnnotatedElement): List<NamedNullness> =
-    elements.flatMap { it.annotations.asList() }.mapNotNull {
-        val simpleName = it.annotationClass.java.simpleName
-        when (simpleName) {
-            in NULLABLE_NAMES -> Nullness.NULLABLE to simpleName
-            in NON_NULL_NAMES -> Nullness.NON_NULL to simpleName
-            else -> null
-        }
-    }
-
-/**
- * The hint for an element from its nullability annotations, by simple name, with the annotation's name. An element
- * carrying both kinds of annotation has no hint.
- */
-private fun nullnessHint(vararg elements: AnnotatedElement): NamedNullness? {
-    val found = nullnessAnnotations(*elements)
-    return if (found.map { it.first }.distinct().size == 1) found.first() else null
-}
-
-private fun namedNullnessHints(method: MetaMethod): Pair<NamedNullness?, List<NamedNullness?>>? {
-    val reflected = (method as? CachedMethod)?.cachedMethod ?: return null
-    val parameters = reflected.parameters.indices.map {
-        nullnessHint(reflected.parameters[it], reflected.annotatedParameterTypes[it])
-    }
-    return nullnessHint(reflected, reflected.annotatedReturnType) to parameters
 }

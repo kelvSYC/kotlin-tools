@@ -2,7 +2,6 @@ package com.kelvsyc.kotlin.groovy
 
 import groovy.lang.GroovyObject
 import kotlin.properties.ReadWriteProperty
-import kotlin.reflect.KClass
 import kotlin.reflect.KProperty
 
 /**
@@ -37,7 +36,7 @@ operator fun <T> GroovyObject.setValue(thisRef: Any?, property: KProperty<*>, va
 
 /**
  * Reads and writes the property [name] (or the Kotlin property's name) of the [GroovyObject] it is accessed on, casting
- * reads to [type]. The type is captured by [groovyProperty], since a class's type parameter can't be reified.
+ * reads to [type]. Kept for binary compatibility with earlier releases of `groovyProperty`.
  */
 @PublishedApi
 internal class GroovyPropertyDelegate<V>(
@@ -58,14 +57,3 @@ internal class GroovyPropertyDelegate<V>(
     override fun setValue(thisRef: GroovyObject, property: KProperty<*>, value: V) =
         thisRef.setProperty(name ?: property.name, value)
 }
-
-/**
- * Returns a delegate for extension properties over Groovy objects, reading and writing the receiver's property [name],
- * or the Kotlin property's own name when [name] is `null`:
- * `val GroovyRowResult.firstName: String by groovyProperty("first_name")`. [V] is inferred from the property's type,
- * and reads are cast to it: a value of the wrong type fails with [ClassCastException], and `null` read into a non-null
- * property with [NullPointerException]. The delegate holds no per-receiver state, so one instance serves every
- * receiver.
- */
-inline fun <reified V> groovyProperty(name: String? = null): ReadWriteProperty<GroovyObject, V> =
-    GroovyPropertyDelegate(name, (V::class as KClass<*>).javaObjectType, null is V)

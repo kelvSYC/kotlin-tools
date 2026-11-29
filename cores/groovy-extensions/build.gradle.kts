@@ -37,6 +37,9 @@ val kotestModules = listOf(
 testing {
     suites {
         named<JvmTestSuite>("test") {
+            dependencies {
+                implementation(libs.groovy.sql3)
+            }
             targets.configureEach {
                 testTask.configure { systemProperty("groovy.expected.major", majorOf(groovy3)) }
             }
@@ -46,6 +49,7 @@ testing {
                 implementation(project())
                 implementation(latestGroovy)
                 latestGroovyBuilderModules.forEach { implementation(it) }
+                implementation(libs.groovy.sql)
                 implementation(platform(libs.conventions.platform))
                 kotestModules.forEach { implementation(it) }
             }
