@@ -17,7 +17,8 @@ Guidance for coding agents (and humans) working in this Gradle composite build: 
 
 ```bash
 ./gradlew :build          # Build all cores
-./gradlew :check          # Run tests across all cores
+./gradlew :check          # Run tests across all cores (includes each core's checkKotlinAbi)
+./gradlew :checkKotlinAbi # Public-API dump check of every core with dumps (:updateKotlinAbi rewrites them)
 ./gradlew :publish        # Publish to GitHub Packages (requires `GitHubPackagesUsername`/`GitHubPackagesPassword` Gradle properties)
 ./gradlew dokkaGenerate   # Generate HTML API docs for all cores
 ```
@@ -118,6 +119,12 @@ Shared (from gradle-build-conventions; see its README for details):
 Per-core settings go through the shared conventions' extensions rather than raw compiler options, e.g. `luxon-extensions` sets `kelvsycKotlin { languageVersion = KotlinVersion.KOTLIN_2_3 }`.
 
 Dokka external documentation links for third-party libraries are declared in the cores that use them (`guava-extensions`, `commons-lang-extensions`, `commons-numbers-extensions`) with `dokka { dokkaSourceSets.configureEach { externalDocumentationLinks.register(...) } }`; the Guava link takes its version from the `guava` catalog entry.
+
+### Public-API Dumps
+
+Every core but `kotlin-core` sets the shared conventions' public API validation switch, `com.kelvsyc.kotlin.abiValidation=true`, in its own `gradle.properties` (read per build; a new core must set it too, unless it has a native target). Each such core's public API is committed in `cores/<core>/api/`: `<core>.api` for the JVM target, `<core>.klib.api` for JS (`dice-core` has both). The core's `check` runs `checkKotlinAbi`, which fails when the API differs from the dumps; after an intended API change, run `./gradlew :<core>:updateKotlinAbi` (or root `:updateKotlinAbi` for every core) and commit the dumps. The dumps are generated, never edited by hand: `checkKotlinAbi` fails on any byte that differs from what `updateKotlinAbi` writes, and `.gitattributes` marks them `linguist-generated`, so GitHub collapses them in pull requests. The root `checkKotlinAbi`/`updateKotlinAbi` tasks cover the cores whose `gradle.properties` turn the switch on.
+
+The conventions skip projects with a Kotlin/Native target (each host declares only its own native target, so a klib dump would differ between hosts), so `kotlin-core` has no dump and no `checkKotlinAbi` task, and its API changes are not checked. Turning the switch on there has no effect, and the root tasks would then fail looking for its missing `checkKotlinAbi`, so it stays off until the conventions support native targets.
 
 ### Testing
 
