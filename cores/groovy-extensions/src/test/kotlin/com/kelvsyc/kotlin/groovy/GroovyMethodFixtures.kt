@@ -27,11 +27,25 @@ fun removeMetaClass(type: Class<*>) {
 }
 
 @Retention(AnnotationRetention.RUNTIME)
-@kotlin.annotation.Target(AnnotationTarget.FUNCTION, AnnotationTarget.VALUE_PARAMETER, AnnotationTarget.TYPE)
+@kotlin.annotation.Target(
+    AnnotationTarget.FUNCTION,
+    AnnotationTarget.VALUE_PARAMETER,
+    AnnotationTarget.TYPE,
+    AnnotationTarget.PROPERTY_GETTER,
+    AnnotationTarget.PROPERTY_SETTER,
+    AnnotationTarget.FIELD,
+)
 annotation class Nullable
 
 @Retention(AnnotationRetention.RUNTIME)
-@kotlin.annotation.Target(AnnotationTarget.FUNCTION, AnnotationTarget.VALUE_PARAMETER, AnnotationTarget.TYPE)
+@kotlin.annotation.Target(
+    AnnotationTarget.FUNCTION,
+    AnnotationTarget.VALUE_PARAMETER,
+    AnnotationTarget.TYPE,
+    AnnotationTarget.PROPERTY_GETTER,
+    AnnotationTarget.PROPERTY_SETTER,
+    AnnotationTarget.FIELD,
+)
 annotation class NonNull
 
 @Retention(AnnotationRetention.RUNTIME)

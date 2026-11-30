@@ -76,7 +76,7 @@ The method call is `callMethod`, not `invoke`, because a `Closure` is itself a `
 closure. Types that also implement `Map`, such as `groovy.sql.GroovyRowResult`, resolve `obj["key"]` to their own
 `Map.get`, not to this extension.
 
-### Delegated properties
+### Property facades
 
 A Kotlin property can be delegated to a Groovy object's property of the same name:
 
@@ -85,23 +85,114 @@ val name: String by person           // person.getProperty("name")
 var age: Int by person               // writes go to person.setProperty("age", …)
 ```
 
-For extension properties, which can't refer to their receiver in the delegate expression, `groovyProperty()` reads and
-writes the receiver's property instead, optionally under another name. This gives typed facades over dynamic objects:
+`groovyProperty()` goes further: it works on **any receiver** (Java and Kotlin classes, `GroovyObject`s, maps), reading
+and writing the receiver's Groovy property, optionally under another name. This gives typed facades over dynamic
+objects, with the receiver type inferred from the extension property. Like method facades (see [Method
+facades](#method-facades)), it returns a descriptor that is the delegate and can also be checked:
 
 ```kotlin
 val GroovyRowResult.firstName: String by groovyProperty("first_name")
-val GroovyRowResult.age: Int by groovyProperty()
+val Plain.color: String by groovyProperty()                      // Groovy: Plain.metaClass.getColor = { … }
+
+private val ageProperty = groovyProperty<GroovyRowResult, Int?>("age")
+val GroovyRowResult.age: Int? by ageProperty
+
+ageProperty.check(sampleRow)                                     // in a test
 ```
 
-`groovyProperty()` returns a standard `ReadWriteProperty<GroovyObject, V>`, with `V` inferred from the property's type, so
-the delegate can also be stored, passed around or wrapped.
+The descriptor is a standard `ReadWriteProperty<T, V>`, so it can also be stored, passed around or wrapped. Access is
+dispatched dynamically, as Groovy's `obj.name` is, and Groovy's exceptions (`MissingPropertyException`,
+`ReadOnlyPropertyException`, `UnsupportedOperationException` from an unmodifiable map) propagate unchanged.
 
 Values are cast to the property's type when read: a value of the wrong type fails with `ClassCastException`, and `null`
-read into a non-null property fails with `NullPointerException`. For types that also implement `Map`, such as
-`GroovyRowResult`, `val x by row` resolves to this delegate rather than the standard library's `Map` delegate whenever
-this library's `getValue` is imported (imports take precedence over Kotlin's default imports). Groovy reads a map's
-properties as its keys, so the result is the same, except that a missing key reads as `null` instead of throwing
-`NoSuchElementException`.
+read into a non-null property fails with `NullPointerException`. A `GString` read for a `String` property is converted
+with `toString()`. For types that also implement `Map`, such as `GroovyRowResult`, `val x by row` resolves to the
+`GroovyObject` delegate rather than the standard library's `Map` delegate whenever this library's `getValue` is imported
+(imports take precedence over Kotlin's default imports). Groovy reads a map's properties as its keys, so the result is
+the same, except that a missing key reads as `null` instead of throwing `NoSuchElementException`.
+
+**Source change:** `groovyProperty` now has two type parameters, receiver and value. Code that wrote the single type
+argument explicitly (`groovyProperty<String>()`) no longer compiles. At `by` sites drop it, as the types are inferred;
+a stored descriptor (`val d = groovyProperty<String>()`) must become `groovyProperty<Receiver, String>()`. A second
+break: a generic-receiver extension such as `private val <R : GroovyObject> R.genName: String by groovyProperty("name")`
+compiled before but now fails ("Cannot use 'R' as reified type parameter"); write
+`by groovyProperty<GroovyObject, String>("name")` instead, which works because `ReadWriteProperty` is contravariant in
+its receiver. Other call sites without type arguments are unchanged, and code compiled against the old version keeps
+working.
+
+#### One descriptor per facade
+
+The descriptor binds to the Kotlin property it is delegated to: it takes that property's name when none was passed, and
+records whether it is a `val` or a `var`, which the checks use. Delegating one descriptor to a second property with a
+different effective Groovy name (the given name, else the Kotlin property's) or a different `val`/`var` fails with
+`IllegalStateException`. One explicitly named descriptor may therefore back several Kotlin properties of the same
+mutability; otherwise write one descriptor per facade. A check before
+binding with no name known fails the same way; pass the name, or check after the delegation.
+
+#### Static property facades
+
+`groovyStaticProperty` reads and writes the static property of a class, through an extension of its companion. The type
+arguments are written out, since the receiver is the companion, not the class. It has the same binding and class-level
+checks as `groovyProperty`, but no sample check:
+
+```kotlin
+class Holder { companion object }
+val Holder.Companion.kind: String by groovyStaticProperty<Holder, String>("kind")
+// Groovy: Holder.metaClass.static.getKind = { … }
+```
+
+It reaches what Groovy sees as a static property of the class: static getters and setters (including ones added at
+runtime as `static.getX` and `static.setX`) and real JVM statics. Groovy's own static value form,
+`Foo.metaClass.static.x = 1`, isn't supported by Groovy itself, so there is nothing to wrap. The lookup is always on the
+class, even when the class is a `Map` or `Expando` type. A Kotlin extension property is shadowed by a real member of the
+same name (a companion member, for example), so a facade must not reuse the name of a real member. Following Groovy, when the class has no static property of the
+name, a name that is a property of `java.lang.Class` itself (such as `name`) reads that of the `Class` object;
+`check()` catches this, as the class has no such static property.
+
+#### Checking against the class
+
+`isAvailable` asks the receiver type's metaclass whether it has a property of this name (a static one, for a static
+descriptor), and is recomputed on every read, so properties declared later are picked up. `check()` fails with a single
+`IllegalStateException` listing every problem:
+
+- the property doesn't exist (or isn't static);
+- the facade is a `var` but the property has no setter or is a final field;
+- the property's declared type is unrelated to the facade's type, neither being assignable to the other. The comparison
+  is skipped for `Object`, which is what a closure getter reports. A `GString` property counts as related to a `String`
+  facade;
+- a nullability annotation contradicts the facade: a `Nullable` getter or field with a non-null type, or, for a `var`, a
+  `NonNull` setter parameter with a nullable type. Annotations are matched by simple name and read as described under
+  [Nullability](#nullability); a setter's hint comes from its parameter's annotation (in Kotlin, `@setparam:`), not from
+  one on the setter itself.
+
+When the receiver type is a `Map` or an `Expando` (or a subtype), the class has no say in which keys an instance holds:
+`isAvailable` is always `false` and `check()` fails, telling you to check against a sample. Broader receivers that merely
+could hold a map, such as `GroovyObject` or `Any`, go through the ordinary lookup, which mostly finds nothing: check
+those against a sample too.
+
+#### Checking against a sample
+
+`check(sample)` runs the same checks on an instance, resolved by the sample's kind, and never runs user code:
+
+- **A `Map`** (`GroovyRowResult`, JSON maps, `ConfigObject`) must contain the name as a key, by the map's own
+  `containsKey`, so a `GroovyRowResult` matches case-insensitively. A key whose value is `null` counts as present.
+  Groovy reads a map's properties as its keys, so bean properties are not considered.
+- **An `Expando`** must have the name among its properties.
+- **Anything else** must have the property in its own metaclass, which also finds properties added to that one object;
+  then writability, type and nullness are checked as for the class.
+
+For a map or `Expando` the value is checked too: `null` needs a nullable type, and any other value must be an instance of
+the facade's type (a `GString` counts for `String`). Writability is assumed there. Getters, `propertyMissing` and missing
+`ConfigObject` keys, which a read would create, are never touched.
+
+**A sample proves only what it contains.** Another instance of the same type may still lack the property or hold another
+type of value, and a sample can't show that a setter exists on a map.
+
+#### Out of reach
+
+Properties served by `propertyMissing`, builder-style access and GPath results (`doc.missing` is an empty node list, so
+presence needs a read) can't be checked, since checking them would mean running code. Facades over them work; only the
+check can't vouch for them.
 
 ## Method facades
 
