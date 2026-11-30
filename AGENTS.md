@@ -71,7 +71,7 @@ The shared version is pinned once, as `gradle-build-conventions` in `gradle/libs
 
 A bump PR from Dependabot completes itself (`.github/workflows/conventions-bump.yml`): it moves the Gradle wrapper to the Gradle version the new release is built for (`.github/scripts/follow-conventions-gradle.sh`, reading the release's catalog), pushes that to the PR, and enables GitHub auto-merge, so the PR merges once the required checks pass. Dependabot's release-age cooldown (`cooldown` in `.github/dependabot.yml`) exempts `com.kelvsyc.internal:*`, so a conventions release gets its PR on the next run. Other Dependabot PRs are left alone, and Dependabot does not propose standalone Gradle wrapper updates: the wrapper follows the conventions. The push and the auto-merge use the `CONVENTIONS_TOKEN` personal access token, stored in both the Dependabot and Actions secrets (a run started by Dependabot sees only the former, one started by the token's own push only the latter); only those two steps get it, not the Gradle build. A push or merge made with `GITHUB_TOKEN` triggers no workflows, so neither CI on the wrapper change nor the snapshot publish after the merge would run. The shared catalog's `gradle` and `kotlin` versions apply here: keep the wrapper and the Kotlin Gradle plugin in step with them.
 
-GitHub Actions are pinned to a full commit SHA with the full version as a trailing comment (`uses: actions/checkout@<sha> # v7.0.1`), which lets Dependabot classify an update as minor or patch. `.github/workflows/actions-bump.yml` enables auto-merge on a Dependabot Actions PR when the update is minor or patch and every bumped action is from `actions/*`, `github/*`, `dependabot/*`, `gradle/actions` or `anthropics/claude-code-action`, so the PR merges once the required checks pass. Major bumps and other actions stay manual. It uses the same `CONVENTIONS_TOKEN`, which must be allowed to merge workflow-file changes (a classic token needs the `workflow` scope; a fine-grained token needs Workflows read/write).
+GitHub Actions are pinned to a full commit SHA with the full version as a trailing comment (`uses: actions/checkout@<sha> # v7.0.1`), which lets Dependabot classify an update as minor or patch. `.github/workflows/actions-bump.yml` enables auto-merge on a Dependabot Actions PR when the update is minor or patch and every bumped action is from `actions/*`, `github/*`, `dependabot/*`, `gradle/actions`, `anthropics/claude-code-action` or gradle-build-conventions' shared release actions (exempt from Dependabot's cooldown), so the PR merges once the required checks pass. Major bumps and other actions stay manual. It uses the same `CONVENTIONS_TOKEN`, which must be allowed to merge workflow-file changes (a classic token needs the `workflow` scope; a fine-grained token needs Workflows read/write).
 
 Resolving the shared plugin requires GitHub Packages credentials even to configure the build (see Building Requires GitHub Packages Credentials). The Kotlin and Dokka convention plugins are shared too (`com.kelvsyc.internal:kotlin-plugin` and `com.kelvsyc.internal:dokka-plugin`, same version as the rest); cores apply them by their `com.kelvsyc.internal.<name>` IDs, resolved versionless at the pinned version.
 
@@ -159,6 +159,30 @@ Published JVM artifacts require Java 17, and the cores are compiled with JDK 25.
 The Kotlin Gradle plugin does not set `org.gradle.jvm.version` on Kotlin Multiplatform JVM targets, so `kotlin-multiplatform-jvm` sets it itself. That covers both the published variants and the JVM classpaths, so a dependency whose Gradle metadata declares a newer JVM fails resolution.
 
 Use LTS JDKs only. Raise the release only if a library needs it. The shared convention plugins and `gradle/settings` are built for Java 21, so Gradle itself runs on JDK 21 or later; the JDK 25 that compiles the cores is a toolchain, provisioned on demand. CI runs Gradle on JDK 25.
+
+## Releasing
+
+Every core, the BOM and the catalog are released together under one version, the `vX.Y.Z` git tag (see Versioning). Today a release is a manually created GitHub Release, whose creation runs `gradle-publish.yml`; every push to `main` publishes `-SNAPSHOT`s (`publish-snapshot` in `gradle-build.yml`).
+
+**Labels.** A PR's release bump comes from its labels: `release:major`, `release:minor`, none for patch. The rule depends on the latest release tag's major version:
+
+| Change | 0.x | ≥ 1.0 |
+|---|---|---|
+| API removed or changed (a removed or changed line in a `cores/*/api/*.api` or `*.klib.api` dump) | `release:minor` | `release:major` |
+| API added only | none (patch) | `release:minor` |
+| Non-API break (`kotlin-core` API removed or changed, which has no dump; source breaks a dump can't show, such as new type parameters on an inline function; documented behavior changed; a consumer floor raised or a target dropped) | `release:minor` (by hand; the PR template's checklist) | `release:major` |
+| Fixes, docs, build, dependencies | none (patch) | none (patch) |
+
+While 0.x, `release:major` counts as minor. A higher label than required is allowed.
+
+**API dumps.** The API rule reads the dumps in `cores/<core>/api/` (see Public-API Dumps). After an intended API change, run `./gradlew :updateKotlinAbi` (or `./gradlew :<core>:updateKotlinAbi`) and commit the dumps with the change.
+
+**Label check.** `.github/workflows/release-label.yml` (job `release-label`) runs gradle-build-conventions' shared `release-label` action, which fails a PR whose labels are below what its own API change (diffed from the merge base) requires, naming the dumps and the required label. It re-runs on labelling, so adding the label fixes it. The bump rules and their tests live in gradle-build-conventions (`.github/actions/`); this repository pins the action by SHA with the release tag as a comment, and Dependabot's `github-actions` updates bump the pin (exempt from the cooldown, and auto-merged by `actions-bump.yml`).
+
+**Repository prerequisites (owner, once).**
+
+- Create the labels `release:major` and `release:minor` (`gh label create release:major`, `gh label create release:minor`). They must exist before a PR can use them.
+- Add the `release-label` check to the main branch's required status checks. Until then it is advisory.
 
 ## Critical Gotchas
 
