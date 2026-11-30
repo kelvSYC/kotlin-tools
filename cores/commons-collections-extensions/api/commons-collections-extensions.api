@@ -1,0 +1,83 @@
+public final class com/kelvsyc/kotlin/commons/collections/CollectionExtensionsKt {
+	public static final fun cardinalityMap (Ljava/util/Collection;)Ljava/util/Map;
+	public static final fun isEqualCollection (Ljava/util/Collection;Ljava/util/Collection;)Z
+	public static final fun isSubCollectionOf (Ljava/util/Collection;Ljava/util/Collection;)Z
+	public static final fun multisetDisjunction (Ljava/util/Collection;Ljava/util/Collection;)Ljava/util/Collection;
+	public static final fun multisetIntersection (Ljava/util/Collection;Ljava/util/Collection;)Ljava/util/Collection;
+	public static final fun multisetSubtract (Ljava/util/Collection;Ljava/util/Collection;)Ljava/util/Collection;
+	public static final fun multisetUnion (Ljava/util/Collection;Ljava/util/Collection;)Ljava/util/Collection;
+	public static final fun permutations (Ljava/util/Collection;)Ljava/util/Collection;
+}
+
+public final class com/kelvsyc/kotlin/commons/collections/ListExtensionsKt {
+	public static final fun listIntersection (Ljava/util/List;Ljava/util/List;)Ljava/util/List;
+	public static final fun listSubtract (Ljava/util/List;Ljava/util/List;)Ljava/util/List;
+	public static final fun listUnion (Ljava/util/List;Ljava/util/List;)Ljava/util/List;
+	public static final fun longestCommonSubsequence (Ljava/util/List;Ljava/util/List;)Ljava/util/List;
+	public static final fun longestCommonSubsequence (Ljava/util/List;Ljava/util/List;Lkotlin/jvm/functions/Function2;)Ljava/util/List;
+}
+
+public final class com/kelvsyc/kotlin/commons/collections/MapExtensionsKt {
+	public static final fun invertedMap (Ljava/util/Map;)Ljava/util/Map;
+	public static final fun toMultiValuedMap (Ljava/util/Map;)Lorg/apache/commons/collections4/MultiValuedMap;
+}
+
+public final class com/kelvsyc/kotlin/commons/collections/SetExtensionsKt {
+	public static final fun disjunction (Ljava/util/Set;Ljava/util/Set;)Ljava/util/Set;
+}
+
+public final class com/kelvsyc/kotlin/commons/collections/collect/BagsKt {
+	public static final fun buildBag (Lkotlin/jvm/functions/Function1;)Lorg/apache/commons/collections4/Bag;
+	public static final fun buildTreeBag (Lkotlin/jvm/functions/Function1;)Lorg/apache/commons/collections4/Bag;
+	public static final fun hashBagOf ()Lorg/apache/commons/collections4/bag/HashBag;
+	public static final fun hashBagOf ([Ljava/lang/Object;)Lorg/apache/commons/collections4/bag/HashBag;
+	public static final fun minusAssign (Lorg/apache/commons/collections4/Bag;Ljava/lang/Object;)V
+	public static final fun minusAssign (Lorg/apache/commons/collections4/Bag;Lorg/apache/commons/collections4/Bag;)V
+	public static final fun plusAssign (Lorg/apache/commons/collections4/Bag;Ljava/lang/Object;)V
+	public static final fun plusAssign (Lorg/apache/commons/collections4/Bag;Lorg/apache/commons/collections4/Bag;)V
+	public static final fun treeBagOf ()Lorg/apache/commons/collections4/bag/TreeBag;
+	public static final fun treeBagOf ([Ljava/lang/Object;)Lorg/apache/commons/collections4/bag/TreeBag;
+}
+
+public final class com/kelvsyc/kotlin/commons/collections/collect/BidiMapsKt {
+	public static final fun buildBidiMap (Lkotlin/jvm/functions/Function1;)Lorg/apache/commons/collections4/BidiMap;
+	public static final fun buildDualTreeBidiMap (Lkotlin/jvm/functions/Function1;)Lorg/apache/commons/collections4/BidiMap;
+	public static final fun dualHashBidiMapOf ()Lorg/apache/commons/collections4/bidimap/DualHashBidiMap;
+	public static final fun dualHashBidiMapOf ([Lkotlin/Pair;)Lorg/apache/commons/collections4/bidimap/DualHashBidiMap;
+	public static final fun dualTreeBidiMapOf ()Lorg/apache/commons/collections4/bidimap/DualTreeBidiMap;
+	public static final fun dualTreeBidiMapOf ([Lkotlin/Pair;)Lorg/apache/commons/collections4/bidimap/DualTreeBidiMap;
+	public static final fun getInverse (Lorg/apache/commons/collections4/BidiMap;)Lorg/apache/commons/collections4/BidiMap;
+}
+
+public final class com/kelvsyc/kotlin/commons/collections/collect/CircularFifoQueuesKt {
+	public static final fun circularFifoQueueOf (I)Lorg/apache/commons/collections4/queue/CircularFifoQueue;
+	public static final fun circularFifoQueueOf (I[Ljava/lang/Object;)Lorg/apache/commons/collections4/queue/CircularFifoQueue;
+	public static final fun minusAssign (Lorg/apache/commons/collections4/queue/CircularFifoQueue;Ljava/lang/Object;)V
+	public static final fun plusAssign (Lorg/apache/commons/collections4/queue/CircularFifoQueue;Ljava/lang/Object;)V
+}
+
+public final class com/kelvsyc/kotlin/commons/collections/collect/MultiValuedMapsKt {
+	public static final fun arrayListValuedHashMapOf ()Lorg/apache/commons/collections4/multimap/ArrayListValuedHashMap;
+	public static final fun arrayListValuedHashMapOf ([Lkotlin/Pair;)Lorg/apache/commons/collections4/multimap/ArrayListValuedHashMap;
+	public static final fun buildListValuedMap (Lkotlin/jvm/functions/Function1;)Lorg/apache/commons/collections4/MultiValuedMap;
+	public static final fun buildSetValuedMap (Lkotlin/jvm/functions/Function1;)Lorg/apache/commons/collections4/MultiValuedMap;
+	public static final fun get (Lorg/apache/commons/collections4/MultiValuedMap;Ljava/lang/Object;)Ljava/util/Collection;
+	public static final fun hashSetValuedHashMapOf ()Lorg/apache/commons/collections4/multimap/HashSetValuedHashMap;
+	public static final fun hashSetValuedHashMapOf ([Lkotlin/Pair;)Lorg/apache/commons/collections4/multimap/HashSetValuedHashMap;
+	public static final fun plusAssign (Lorg/apache/commons/collections4/MultiValuedMap;Lkotlin/Pair;)V
+}
+
+public final class com/kelvsyc/kotlin/commons/collections/collect/OrderedMapsKt {
+	public static final fun buildLinkedMap (Lkotlin/jvm/functions/Function1;)Lorg/apache/commons/collections4/map/LinkedMap;
+	public static final fun linkedOrderedMapOf ()Lorg/apache/commons/collections4/map/LinkedMap;
+	public static final fun linkedOrderedMapOf ([Lkotlin/Pair;)Lorg/apache/commons/collections4/map/LinkedMap;
+}
+
+public final class com/kelvsyc/kotlin/commons/collections/collect/TriesKt {
+	public static final fun buildPatriciaTrie (Lkotlin/jvm/functions/Function1;)Lorg/apache/commons/collections4/trie/PatriciaTrie;
+	public static final fun entriesWithPrefix (Lorg/apache/commons/collections4/trie/PatriciaTrie;Ljava/lang/String;)Ljava/util/Set;
+	public static final fun keysWithPrefix (Lorg/apache/commons/collections4/trie/PatriciaTrie;Ljava/lang/String;)Ljava/util/Set;
+	public static final fun patriciaTrie ()Lorg/apache/commons/collections4/trie/PatriciaTrie;
+	public static final fun patriciaTrie ([Lkotlin/Pair;)Lorg/apache/commons/collections4/trie/PatriciaTrie;
+}
+

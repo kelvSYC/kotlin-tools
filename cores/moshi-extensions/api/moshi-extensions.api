@@ -1,0 +1,293 @@
+public final class com/kelvsyc/kotlin/moshi/JsonArray : com/kelvsyc/kotlin/moshi/JsonValue, java/util/List, kotlin/jvm/internal/markers/KMappedMarker {
+	public static final field Companion Lcom/kelvsyc/kotlin/moshi/JsonArray$Companion;
+	public fun <init> (Ljava/util/List;)V
+	public fun add (ILcom/kelvsyc/kotlin/moshi/JsonValue;)V
+	public synthetic fun add (ILjava/lang/Object;)V
+	public fun add (Lcom/kelvsyc/kotlin/moshi/JsonValue;)Z
+	public synthetic fun add (Ljava/lang/Object;)Z
+	public fun addAll (ILjava/util/Collection;)Z
+	public fun addAll (Ljava/util/Collection;)Z
+	public fun asArray ()Lcom/kelvsyc/kotlin/moshi/JsonArray;
+	public fun clear ()V
+	public final fun component1 ()Ljava/util/List;
+	public fun contains (Lcom/kelvsyc/kotlin/moshi/JsonValue;)Z
+	public final fun contains (Ljava/lang/Object;)Z
+	public fun containsAll (Ljava/util/Collection;)Z
+	public final fun copy (Ljava/util/List;)Lcom/kelvsyc/kotlin/moshi/JsonArray;
+	public static synthetic fun copy$default (Lcom/kelvsyc/kotlin/moshi/JsonArray;Ljava/util/List;ILjava/lang/Object;)Lcom/kelvsyc/kotlin/moshi/JsonArray;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun get (I)Lcom/kelvsyc/kotlin/moshi/JsonValue;
+	public synthetic fun get (I)Ljava/lang/Object;
+	public final fun getElements ()Ljava/util/List;
+	public fun getSize ()I
+	public fun hashCode ()I
+	public fun indexOf (Lcom/kelvsyc/kotlin/moshi/JsonValue;)I
+	public final fun indexOf (Ljava/lang/Object;)I
+	public fun isEmpty ()Z
+	public fun iterator ()Ljava/util/Iterator;
+	public fun lastIndexOf (Lcom/kelvsyc/kotlin/moshi/JsonValue;)I
+	public final fun lastIndexOf (Ljava/lang/Object;)I
+	public fun listIterator ()Ljava/util/ListIterator;
+	public fun listIterator (I)Ljava/util/ListIterator;
+	public fun remove (I)Lcom/kelvsyc/kotlin/moshi/JsonValue;
+	public synthetic fun remove (I)Ljava/lang/Object;
+	public fun remove (Ljava/lang/Object;)Z
+	public fun removeAll (Ljava/util/Collection;)Z
+	public fun replaceAll (Ljava/util/function/UnaryOperator;)V
+	public fun retainAll (Ljava/util/Collection;)Z
+	public fun set (ILcom/kelvsyc/kotlin/moshi/JsonValue;)Lcom/kelvsyc/kotlin/moshi/JsonValue;
+	public synthetic fun set (ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun size ()I
+	public fun sort (Ljava/util/Comparator;)V
+	public fun subList (II)Ljava/util/List;
+	public fun toArray ()[Ljava/lang/Object;
+	public fun toArray ([Ljava/lang/Object;)[Ljava/lang/Object;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/kotlin/moshi/JsonArray$Companion {
+}
+
+public final class com/kelvsyc/kotlin/moshi/JsonBoolean : com/kelvsyc/kotlin/moshi/JsonValue {
+	public static final field Companion Lcom/kelvsyc/kotlin/moshi/JsonBoolean$Companion;
+	public fun <init> (Z)V
+	public fun asBoolean ()Ljava/lang/Boolean;
+	public final fun component1 ()Z
+	public final fun copy (Z)Lcom/kelvsyc/kotlin/moshi/JsonBoolean;
+	public static synthetic fun copy$default (Lcom/kelvsyc/kotlin/moshi/JsonBoolean;ZILjava/lang/Object;)Lcom/kelvsyc/kotlin/moshi/JsonBoolean;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/kotlin/moshi/JsonBoolean$Companion {
+}
+
+public final class com/kelvsyc/kotlin/moshi/JsonNull : com/kelvsyc/kotlin/moshi/JsonValue {
+	public static final field INSTANCE Lcom/kelvsyc/kotlin/moshi/JsonNull;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun isNull ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/kotlin/moshi/JsonNumber : com/kelvsyc/kotlin/moshi/JsonValue {
+	public static final field Companion Lcom/kelvsyc/kotlin/moshi/JsonNumber$Companion;
+	public fun <init> (Ljava/lang/Number;)V
+	public fun asNumber ()Ljava/lang/Number;
+	public final fun component1 ()Ljava/lang/Number;
+	public final fun copy (Ljava/lang/Number;)Lcom/kelvsyc/kotlin/moshi/JsonNumber;
+	public static synthetic fun copy$default (Lcom/kelvsyc/kotlin/moshi/JsonNumber;Ljava/lang/Number;ILjava/lang/Object;)Lcom/kelvsyc/kotlin/moshi/JsonNumber;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Ljava/lang/Number;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/kotlin/moshi/JsonNumber$Companion {
+}
+
+public final class com/kelvsyc/kotlin/moshi/JsonObject : com/kelvsyc/kotlin/moshi/JsonValue, java/util/Map, kotlin/jvm/internal/markers/KMappedMarker {
+	public static final field Companion Lcom/kelvsyc/kotlin/moshi/JsonObject$Companion;
+	public fun <init> (Ljava/util/Map;)V
+	public fun asObject ()Lcom/kelvsyc/kotlin/moshi/JsonObject;
+	public fun clear ()V
+	public final fun component1 ()Ljava/util/Map;
+	public synthetic fun compute (Ljava/lang/Object;Ljava/util/function/BiFunction;)Ljava/lang/Object;
+	public fun compute (Ljava/lang/String;Ljava/util/function/BiFunction;)Lcom/kelvsyc/kotlin/moshi/JsonValue;
+	public synthetic fun computeIfAbsent (Ljava/lang/Object;Ljava/util/function/Function;)Ljava/lang/Object;
+	public fun computeIfAbsent (Ljava/lang/String;Ljava/util/function/Function;)Lcom/kelvsyc/kotlin/moshi/JsonValue;
+	public synthetic fun computeIfPresent (Ljava/lang/Object;Ljava/util/function/BiFunction;)Ljava/lang/Object;
+	public fun computeIfPresent (Ljava/lang/String;Ljava/util/function/BiFunction;)Lcom/kelvsyc/kotlin/moshi/JsonValue;
+	public final fun containsKey (Ljava/lang/Object;)Z
+	public fun containsKey (Ljava/lang/String;)Z
+	public fun containsValue (Lcom/kelvsyc/kotlin/moshi/JsonValue;)Z
+	public final fun containsValue (Ljava/lang/Object;)Z
+	public final fun copy (Ljava/util/Map;)Lcom/kelvsyc/kotlin/moshi/JsonObject;
+	public static synthetic fun copy$default (Lcom/kelvsyc/kotlin/moshi/JsonObject;Ljava/util/Map;ILjava/lang/Object;)Lcom/kelvsyc/kotlin/moshi/JsonObject;
+	public final fun entrySet ()Ljava/util/Set;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun get (Ljava/lang/Object;)Lcom/kelvsyc/kotlin/moshi/JsonValue;
+	public final synthetic fun get (Ljava/lang/Object;)Ljava/lang/Object;
+	public fun get (Ljava/lang/String;)Lcom/kelvsyc/kotlin/moshi/JsonValue;
+	public fun getEntries ()Ljava/util/Set;
+	public fun getKeys ()Ljava/util/Set;
+	public final fun getMembers ()Ljava/util/Map;
+	public fun getSize ()I
+	public fun getValues ()Ljava/util/Collection;
+	public fun hashCode ()I
+	public fun isEmpty ()Z
+	public final fun keySet ()Ljava/util/Set;
+	public synthetic fun merge (Ljava/lang/Object;Ljava/lang/Object;Ljava/util/function/BiFunction;)Ljava/lang/Object;
+	public fun merge (Ljava/lang/String;Lcom/kelvsyc/kotlin/moshi/JsonValue;Ljava/util/function/BiFunction;)Lcom/kelvsyc/kotlin/moshi/JsonValue;
+	public synthetic fun put (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+	public fun put (Ljava/lang/String;Lcom/kelvsyc/kotlin/moshi/JsonValue;)Lcom/kelvsyc/kotlin/moshi/JsonValue;
+	public fun putAll (Ljava/util/Map;)V
+	public synthetic fun putIfAbsent (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+	public fun putIfAbsent (Ljava/lang/String;Lcom/kelvsyc/kotlin/moshi/JsonValue;)Lcom/kelvsyc/kotlin/moshi/JsonValue;
+	public fun remove (Ljava/lang/Object;)Lcom/kelvsyc/kotlin/moshi/JsonValue;
+	public synthetic fun remove (Ljava/lang/Object;)Ljava/lang/Object;
+	public fun remove (Ljava/lang/Object;Ljava/lang/Object;)Z
+	public synthetic fun replace (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+	public synthetic fun replace (Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Z
+	public fun replace (Ljava/lang/String;Lcom/kelvsyc/kotlin/moshi/JsonValue;)Lcom/kelvsyc/kotlin/moshi/JsonValue;
+	public fun replace (Ljava/lang/String;Lcom/kelvsyc/kotlin/moshi/JsonValue;Lcom/kelvsyc/kotlin/moshi/JsonValue;)Z
+	public fun replaceAll (Ljava/util/function/BiFunction;)V
+	public final fun size ()I
+	public fun toString ()Ljava/lang/String;
+	public final fun values ()Ljava/util/Collection;
+}
+
+public final class com/kelvsyc/kotlin/moshi/JsonObject$Companion {
+}
+
+public final class com/kelvsyc/kotlin/moshi/JsonPath : java/io/Serializable {
+	public static final field Companion Lcom/kelvsyc/kotlin/moshi/JsonPath$Companion;
+	public static final synthetic fun box-impl (Ljava/util/List;)Lcom/kelvsyc/kotlin/moshi/JsonPath;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/util/List;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/util/List;Ljava/util/List;)Z
+	public final fun getSegments ()Ljava/util/List;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/util/List;)I
+	public static final fun query-impl (Ljava/util/List;Lcom/kelvsyc/kotlin/moshi/JsonValue;)Ljava/util/List;
+	public static final fun queryOne-impl (Ljava/util/List;Lcom/kelvsyc/kotlin/moshi/JsonValue;)Lcom/kelvsyc/kotlin/moshi/JsonValue;
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/util/List;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/util/List;
+}
+
+public final class com/kelvsyc/kotlin/moshi/JsonPath$Companion {
+	public final fun parse-i6dtrEs (Ljava/lang/String;)Ljava/util/List;
+}
+
+public abstract class com/kelvsyc/kotlin/moshi/JsonPathSegment : java/io/Serializable {
+	public static final field Companion Lcom/kelvsyc/kotlin/moshi/JsonPathSegment$Companion;
+}
+
+public final class com/kelvsyc/kotlin/moshi/JsonPathSegment$Companion {
+}
+
+public final class com/kelvsyc/kotlin/moshi/JsonPathSegment$Index : com/kelvsyc/kotlin/moshi/JsonPathSegment {
+	public static final field Companion Lcom/kelvsyc/kotlin/moshi/JsonPathSegment$Index$Companion;
+	public fun <init> (I)V
+	public final fun component1 ()I
+	public final fun copy (I)Lcom/kelvsyc/kotlin/moshi/JsonPathSegment$Index;
+	public static synthetic fun copy$default (Lcom/kelvsyc/kotlin/moshi/JsonPathSegment$Index;IILjava/lang/Object;)Lcom/kelvsyc/kotlin/moshi/JsonPathSegment$Index;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getIndex ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/kotlin/moshi/JsonPathSegment$Index$Companion {
+}
+
+public final class com/kelvsyc/kotlin/moshi/JsonPathSegment$Key : com/kelvsyc/kotlin/moshi/JsonPathSegment {
+	public static final field Companion Lcom/kelvsyc/kotlin/moshi/JsonPathSegment$Key$Companion;
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/kelvsyc/kotlin/moshi/JsonPathSegment$Key;
+	public static synthetic fun copy$default (Lcom/kelvsyc/kotlin/moshi/JsonPathSegment$Key;Ljava/lang/String;ILjava/lang/Object;)Lcom/kelvsyc/kotlin/moshi/JsonPathSegment$Key;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/kotlin/moshi/JsonPathSegment$Key$Companion {
+}
+
+public final class com/kelvsyc/kotlin/moshi/JsonPathSegment$RecursiveDescent : com/kelvsyc/kotlin/moshi/JsonPathSegment {
+	public static final field INSTANCE Lcom/kelvsyc/kotlin/moshi/JsonPathSegment$RecursiveDescent;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/kotlin/moshi/JsonPathSegment$Wildcard : com/kelvsyc/kotlin/moshi/JsonPathSegment {
+	public static final field INSTANCE Lcom/kelvsyc/kotlin/moshi/JsonPathSegment$Wildcard;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/kotlin/moshi/JsonReaderExtensionsKt {
+	public static final fun readArray (Lcom/squareup/moshi/JsonReader;Lkotlin/jvm/functions/Function1;)V
+	public static final fun readArrayToList (Lcom/squareup/moshi/JsonReader;Lkotlin/jvm/functions/Function1;)Ljava/util/List;
+	public static final fun readObject (Lcom/squareup/moshi/JsonReader;Lkotlin/jvm/functions/Function2;)V
+	public static final fun readObjectToMap (Lcom/squareup/moshi/JsonReader;Lkotlin/jvm/functions/Function2;)Ljava/util/Map;
+}
+
+public final class com/kelvsyc/kotlin/moshi/JsonString : com/kelvsyc/kotlin/moshi/JsonValue {
+	public static final field Companion Lcom/kelvsyc/kotlin/moshi/JsonString$Companion;
+	public fun <init> (Ljava/lang/String;)V
+	public fun asString ()Ljava/lang/String;
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/kelvsyc/kotlin/moshi/JsonString;
+	public static synthetic fun copy$default (Lcom/kelvsyc/kotlin/moshi/JsonString;Ljava/lang/String;ILjava/lang/Object;)Lcom/kelvsyc/kotlin/moshi/JsonString;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/kotlin/moshi/JsonString$Companion {
+}
+
+public abstract class com/kelvsyc/kotlin/moshi/JsonValue : java/io/Serializable {
+	public static final field Companion Lcom/kelvsyc/kotlin/moshi/JsonValue$Companion;
+	public fun asArray ()Lcom/kelvsyc/kotlin/moshi/JsonArray;
+	public fun asBoolean ()Ljava/lang/Boolean;
+	public fun asNumber ()Ljava/lang/Number;
+	public fun asObject ()Lcom/kelvsyc/kotlin/moshi/JsonObject;
+	public fun asString ()Ljava/lang/String;
+	public final fun at ([Ljava/lang/String;)Lcom/kelvsyc/kotlin/moshi/JsonValue;
+	public fun isNull ()Z
+}
+
+public final class com/kelvsyc/kotlin/moshi/JsonValue$Companion {
+}
+
+public final class com/kelvsyc/kotlin/moshi/JsonValueAdapter : com/squareup/moshi/JsonAdapter {
+	public fun <init> ()V
+	public fun fromJson (Lcom/squareup/moshi/JsonReader;)Lcom/kelvsyc/kotlin/moshi/JsonValue;
+	public synthetic fun fromJson (Lcom/squareup/moshi/JsonReader;)Ljava/lang/Object;
+	public fun toJson (Lcom/squareup/moshi/JsonWriter;Lcom/kelvsyc/kotlin/moshi/JsonValue;)V
+	public synthetic fun toJson (Lcom/squareup/moshi/JsonWriter;Ljava/lang/Object;)V
+}
+
+public final class com/kelvsyc/kotlin/moshi/JsonValueExtensionsKt {
+	public static final fun arrayAt (Lcom/kelvsyc/kotlin/moshi/JsonValue;[Ljava/lang/String;)Lcom/kelvsyc/kotlin/moshi/JsonArray;
+	public static final fun booleanAt (Lcom/kelvsyc/kotlin/moshi/JsonValue;[Ljava/lang/String;)Ljava/lang/Boolean;
+	public static final fun doubleAt (Lcom/kelvsyc/kotlin/moshi/JsonValue;[Ljava/lang/String;)Ljava/lang/Double;
+	public static final fun intAt (Lcom/kelvsyc/kotlin/moshi/JsonValue;[Ljava/lang/String;)Ljava/lang/Integer;
+	public static final fun isNullAt (Lcom/kelvsyc/kotlin/moshi/JsonValue;[Ljava/lang/String;)Z
+	public static final fun longAt (Lcom/kelvsyc/kotlin/moshi/JsonValue;[Ljava/lang/String;)Ljava/lang/Long;
+	public static final fun numberAt (Lcom/kelvsyc/kotlin/moshi/JsonValue;[Ljava/lang/String;)Ljava/lang/Number;
+	public static final fun numbers (Lcom/kelvsyc/kotlin/moshi/JsonArray;)Ljava/util/List;
+	public static final fun objectAt (Lcom/kelvsyc/kotlin/moshi/JsonValue;[Ljava/lang/String;)Lcom/kelvsyc/kotlin/moshi/JsonObject;
+	public static final fun query (Lcom/kelvsyc/kotlin/moshi/JsonValue;Ljava/lang/String;)Ljava/util/List;
+	public static final fun queryOne (Lcom/kelvsyc/kotlin/moshi/JsonValue;Ljava/lang/String;)Lcom/kelvsyc/kotlin/moshi/JsonValue;
+	public static final fun stringAt (Lcom/kelvsyc/kotlin/moshi/JsonValue;[Ljava/lang/String;)Ljava/lang/String;
+	public static final fun strings (Lcom/kelvsyc/kotlin/moshi/JsonArray;)Ljava/util/List;
+}
+
+public final class com/kelvsyc/kotlin/moshi/JsonWriterExtensionsKt {
+	public static final fun arrayField (Lcom/squareup/moshi/JsonWriter;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V
+	public static final fun field (Lcom/squareup/moshi/JsonWriter;Ljava/lang/String;Ljava/lang/Boolean;)V
+	public static final fun field (Lcom/squareup/moshi/JsonWriter;Ljava/lang/String;Ljava/lang/Number;)V
+	public static final fun field (Lcom/squareup/moshi/JsonWriter;Ljava/lang/String;Ljava/lang/String;)V
+	public static final fun objectField (Lcom/squareup/moshi/JsonWriter;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V
+	public static final fun writeArray (Lcom/squareup/moshi/JsonWriter;Lkotlin/jvm/functions/Function1;)V
+	public static final fun writeObject (Lcom/squareup/moshi/JsonWriter;Lkotlin/jvm/functions/Function1;)V
+}
+
+public final class com/kelvsyc/kotlin/moshi/MoshiExtensionsKt {
+	public static final fun addJsonValueAdapter (Lcom/squareup/moshi/Moshi$Builder;)Lcom/squareup/moshi/Moshi$Builder;
+	public static final fun parseJson (Ljava/io/InputStream;)Lcom/kelvsyc/kotlin/moshi/JsonValue;
+	public static final fun parseJson (Ljava/lang/String;)Lcom/kelvsyc/kotlin/moshi/JsonValue;
+	public static final fun parseJson (Lokio/BufferedSource;)Lcom/kelvsyc/kotlin/moshi/JsonValue;
+}
+

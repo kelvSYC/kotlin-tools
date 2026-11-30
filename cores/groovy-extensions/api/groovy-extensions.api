@@ -1,0 +1,211 @@
+public final class com/kelvsyc/kotlin/groovy/ClosureExtensionsKt {
+	public static final fun invoke (Lgroovy/lang/Closure;[Ljava/lang/Object;)Ljava/lang/Object;
+	public static final fun toFunction0 (Lgroovy/lang/Closure;)Lkotlin/jvm/functions/Function0;
+	public static final fun toFunction1 (Lgroovy/lang/Closure;)Lkotlin/jvm/functions/Function1;
+	public static final fun toFunction2 (Lgroovy/lang/Closure;)Lkotlin/jvm/functions/Function2;
+	public static final fun toFunction3 (Lgroovy/lang/Closure;)Lkotlin/jvm/functions/Function3;
+}
+
+public final class com/kelvsyc/kotlin/groovy/ClosureFactoriesKt {
+	public static final fun closureOf (Lkotlin/jvm/functions/Function0;)Lgroovy/lang/Closure;
+	public static final fun closureOf (Lkotlin/jvm/functions/Function1;)Lgroovy/lang/Closure;
+	public static final fun closureOf (Lkotlin/jvm/functions/Function2;)Lgroovy/lang/Closure;
+	public static final fun closureOf (Lkotlin/jvm/functions/Function3;)Lgroovy/lang/Closure;
+	public static final fun delegateClosureOf (Ljava/lang/Class;Lkotlin/jvm/functions/Function1;)Lgroovy/lang/Closure;
+}
+
+public final class com/kelvsyc/kotlin/groovy/GStringScope {
+	public final fun value (Ljava/lang/Object;)Ljava/lang/String;
+}
+
+public final class com/kelvsyc/kotlin/groovy/GStringsKt {
+	public static final fun gstring (Lkotlin/jvm/functions/Function1;)Lgroovy/lang/GString;
+}
+
+public abstract interface annotation class com/kelvsyc/kotlin/groovy/GroovyBuilderDsl : java/lang/annotation/Annotation {
+}
+
+public abstract interface class com/kelvsyc/kotlin/groovy/GroovyBuilderScope {
+	public static final field Companion Lcom/kelvsyc/kotlin/groovy/GroovyBuilderScope$Companion;
+	public fun get (Ljava/lang/String;)Ljava/lang/Object;
+	public abstract fun getDelegate ()Lgroovy/lang/GroovyObject;
+	public fun invoke (Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+	public fun invoke (Ljava/lang/String;[Ljava/lang/Object;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;
+	public fun set (Ljava/lang/String;Ljava/lang/Object;)V
+}
+
+public final class com/kelvsyc/kotlin/groovy/GroovyBuilderScope$Companion {
+	public final fun of (Lgroovy/lang/GroovyObject;)Lcom/kelvsyc/kotlin/groovy/GroovyBuilderScope;
+}
+
+public final class com/kelvsyc/kotlin/groovy/GroovyBuilderScope$DefaultImpls {
+	public static fun get (Lcom/kelvsyc/kotlin/groovy/GroovyBuilderScope;Ljava/lang/String;)Ljava/lang/Object;
+	public static fun invoke (Lcom/kelvsyc/kotlin/groovy/GroovyBuilderScope;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+	public static fun invoke (Lcom/kelvsyc/kotlin/groovy/GroovyBuilderScope;Ljava/lang/String;[Ljava/lang/Object;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;
+	public static fun set (Lcom/kelvsyc/kotlin/groovy/GroovyBuilderScope;Ljava/lang/String;Ljava/lang/Object;)V
+}
+
+public final class com/kelvsyc/kotlin/groovy/GroovyBuilderScopeKt {
+	public static final fun withGroovyBuilder (Lgroovy/lang/GroovyObject;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;
+}
+
+public abstract interface class com/kelvsyc/kotlin/groovy/GroovyMethod {
+	public abstract fun check ()V
+	public abstract fun getName ()Ljava/lang/String;
+	public abstract fun isAvailable ()Z
+}
+
+public final class com/kelvsyc/kotlin/groovy/GroovyMethod0 : com/kelvsyc/kotlin/groovy/GroovyMethod {
+	public fun <init> (Lcom/kelvsyc/kotlin/groovy/GroovyMethodSignature;)V
+	public fun check ()V
+	public fun getName ()Ljava/lang/String;
+	public final fun invoke (Ljava/lang/Object;)Ljava/lang/Object;
+	public fun isAvailable ()Z
+}
+
+public final class com/kelvsyc/kotlin/groovy/GroovyMethod1 : com/kelvsyc/kotlin/groovy/GroovyMethod {
+	public fun <init> (Lcom/kelvsyc/kotlin/groovy/GroovyMethodSignature;)V
+	public fun check ()V
+	public fun getName ()Ljava/lang/String;
+	public final fun invoke (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+	public fun isAvailable ()Z
+}
+
+public final class com/kelvsyc/kotlin/groovy/GroovyMethod2 : com/kelvsyc/kotlin/groovy/GroovyMethod {
+	public fun <init> (Lcom/kelvsyc/kotlin/groovy/GroovyMethodSignature;)V
+	public fun check ()V
+	public fun getName ()Ljava/lang/String;
+	public final fun invoke (Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+	public fun isAvailable ()Z
+}
+
+public final class com/kelvsyc/kotlin/groovy/GroovyMethod3 : com/kelvsyc/kotlin/groovy/GroovyMethod {
+	public fun <init> (Lcom/kelvsyc/kotlin/groovy/GroovyMethodSignature;)V
+	public fun check ()V
+	public fun getName ()Ljava/lang/String;
+	public final fun invoke (Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+	public fun isAvailable ()Z
+}
+
+public final class com/kelvsyc/kotlin/groovy/GroovyMethodN : com/kelvsyc/kotlin/groovy/GroovyMethod {
+	public fun <init> (Lcom/kelvsyc/kotlin/groovy/GroovyMethodSignature;)V
+	public fun check ()V
+	public fun getName ()Ljava/lang/String;
+	public final fun invoke (Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+	public fun isAvailable ()Z
+}
+
+public final class com/kelvsyc/kotlin/groovy/GroovyMethodSignature {
+	public fun <init> (Ljava/lang/String;Ljava/lang/Class;Ljava/util/List;Ljava/util/List;Ljava/lang/Class;ZZ)V
+	public final fun call (Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+	public final fun check ()V
+	public final fun getArgumentNullability ()Ljava/util/List;
+	public final fun getArgumentTypes ()Ljava/util/List;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getReceiverType ()Ljava/lang/Class;
+	public final fun getReturnNullable ()Z
+	public final fun getReturnType ()Ljava/lang/Class;
+	public final fun isAvailable ()Z
+	public final fun isStatic ()Z
+}
+
+public final class com/kelvsyc/kotlin/groovy/GroovyObjectExtensionsKt {
+	public static final fun callMethod (Lgroovy/lang/GroovyObject;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+	public static final fun get (Lgroovy/lang/GroovyObject;Ljava/lang/String;)Ljava/lang/Object;
+	public static final fun set (Lgroovy/lang/GroovyObject;Ljava/lang/String;Ljava/lang/Object;)V
+	public static final fun setValue (Lgroovy/lang/GroovyObject;Ljava/lang/Object;Lkotlin/reflect/KProperty;Ljava/lang/Object;)V
+}
+
+public final class com/kelvsyc/kotlin/groovy/GroovyProperty : com/kelvsyc/kotlin/groovy/GroovyPropertyDescriptor, kotlin/properties/ReadWriteProperty {
+	public fun <init> (Lcom/kelvsyc/kotlin/groovy/GroovyPropertySignature;)V
+	public fun check ()V
+	public final fun check (Ljava/lang/Object;)V
+	public fun getName ()Ljava/lang/String;
+	public fun getValue (Ljava/lang/Object;Lkotlin/reflect/KProperty;)Ljava/lang/Object;
+	public fun isAvailable ()Z
+	public final fun provideDelegate (Ljava/lang/Object;Lkotlin/reflect/KProperty;)Lcom/kelvsyc/kotlin/groovy/GroovyProperty;
+	public fun setValue (Ljava/lang/Object;Lkotlin/reflect/KProperty;Ljava/lang/Object;)V
+}
+
+public final class com/kelvsyc/kotlin/groovy/GroovyPropertyDelegate : kotlin/properties/ReadWriteProperty {
+	public fun <init> (Ljava/lang/String;Ljava/lang/Class;Z)V
+	public fun getValue (Lgroovy/lang/GroovyObject;Lkotlin/reflect/KProperty;)Ljava/lang/Object;
+	public synthetic fun getValue (Ljava/lang/Object;Lkotlin/reflect/KProperty;)Ljava/lang/Object;
+	public fun setValue (Lgroovy/lang/GroovyObject;Lkotlin/reflect/KProperty;Ljava/lang/Object;)V
+	public synthetic fun setValue (Ljava/lang/Object;Lkotlin/reflect/KProperty;Ljava/lang/Object;)V
+}
+
+public abstract interface class com/kelvsyc/kotlin/groovy/GroovyPropertyDescriptor {
+	public abstract fun check ()V
+	public abstract fun getName ()Ljava/lang/String;
+	public abstract fun isAvailable ()Z
+}
+
+public final class com/kelvsyc/kotlin/groovy/GroovyPropertySignature {
+	public fun <init> (Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Class;ZZ)V
+	public final fun bind (Lkotlin/reflect/KProperty;)V
+	public final fun check ()V
+	public final fun check (Ljava/lang/Object;)V
+	public final fun getBoundName ()Ljava/lang/String;
+	public final fun getEffectiveName ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getReceiverType ()Ljava/lang/Class;
+	public final fun getValueNullable ()Z
+	public final fun getValueType ()Ljava/lang/Class;
+	public final fun isAvailable ()Z
+	public final fun isMutable ()Z
+	public final fun isStatic ()Z
+	public final fun read (Ljava/lang/Object;Lkotlin/reflect/KProperty;)Ljava/lang/Object;
+	public final fun write (Ljava/lang/Object;Lkotlin/reflect/KProperty;Ljava/lang/Object;)V
+}
+
+public final class com/kelvsyc/kotlin/groovy/GroovyStaticMethod0 : com/kelvsyc/kotlin/groovy/GroovyMethod {
+	public fun <init> (Lcom/kelvsyc/kotlin/groovy/GroovyMethodSignature;)V
+	public fun check ()V
+	public fun getName ()Ljava/lang/String;
+	public final fun invoke ()Ljava/lang/Object;
+	public fun isAvailable ()Z
+}
+
+public final class com/kelvsyc/kotlin/groovy/GroovyStaticMethod1 : com/kelvsyc/kotlin/groovy/GroovyMethod {
+	public fun <init> (Lcom/kelvsyc/kotlin/groovy/GroovyMethodSignature;)V
+	public fun check ()V
+	public fun getName ()Ljava/lang/String;
+	public final fun invoke (Ljava/lang/Object;)Ljava/lang/Object;
+	public fun isAvailable ()Z
+}
+
+public final class com/kelvsyc/kotlin/groovy/GroovyStaticMethod2 : com/kelvsyc/kotlin/groovy/GroovyMethod {
+	public fun <init> (Lcom/kelvsyc/kotlin/groovy/GroovyMethodSignature;)V
+	public fun check ()V
+	public fun getName ()Ljava/lang/String;
+	public final fun invoke (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+	public fun isAvailable ()Z
+}
+
+public final class com/kelvsyc/kotlin/groovy/GroovyStaticMethod3 : com/kelvsyc/kotlin/groovy/GroovyMethod {
+	public fun <init> (Lcom/kelvsyc/kotlin/groovy/GroovyMethodSignature;)V
+	public fun check ()V
+	public fun getName ()Ljava/lang/String;
+	public final fun invoke (Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+	public fun isAvailable ()Z
+}
+
+public final class com/kelvsyc/kotlin/groovy/GroovyStaticMethodN : com/kelvsyc/kotlin/groovy/GroovyMethod {
+	public fun <init> (Lcom/kelvsyc/kotlin/groovy/GroovyMethodSignature;)V
+	public fun check ()V
+	public fun getName ()Ljava/lang/String;
+	public final fun invoke ([Ljava/lang/Object;)Ljava/lang/Object;
+	public fun isAvailable ()Z
+}
+
+public final class com/kelvsyc/kotlin/groovy/GroovyStaticProperty : com/kelvsyc/kotlin/groovy/GroovyPropertyDescriptor, kotlin/properties/ReadWriteProperty {
+	public fun <init> (Lcom/kelvsyc/kotlin/groovy/GroovyPropertySignature;)V
+	public fun check ()V
+	public fun getName ()Ljava/lang/String;
+	public fun getValue (Ljava/lang/Object;Lkotlin/reflect/KProperty;)Ljava/lang/Object;
+	public fun isAvailable ()Z
+	public final fun provideDelegate (Ljava/lang/Object;Lkotlin/reflect/KProperty;)Lcom/kelvsyc/kotlin/groovy/GroovyStaticProperty;
+	public fun setValue (Ljava/lang/Object;Lkotlin/reflect/KProperty;Ljava/lang/Object;)V
+}
+
