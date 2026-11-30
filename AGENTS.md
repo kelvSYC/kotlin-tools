@@ -126,6 +126,10 @@ Every core but `kotlin-core` sets the shared conventions' public API validation 
 
 The conventions skip projects with a Kotlin/Native target (each host declares only its own native target, so a klib dump would differ between hosts), so `kotlin-core` has no dump and no `checkKotlinAbi` task, and its API changes are not checked. Turning the switch on there has no effect, and the root tasks would then fail looking for its missing `checkKotlinAbi`, so it stays off until the conventions support native targets.
 
+### Dependency License Check
+
+Every core sets the shared conventions' dependency license check switch, `com.kelvsyc.licenseCheck=true`, in its own `gradle.properties` (read per build; a new core must set it too). The core's `check` then runs licensee (`app.cash.licensee`), which fails when a runtime dependency of any target has a license the shared policy does not allow, or none, and `checkLicenseExceptions`, which fails on a core's own exception that no dependency uses. The shared policy lives in gradle-build-conventions; npm dependencies of JS targets are not checked. A core that needs an exception declares it in its own build script with a reason, e.g. `licensee { allowDependency("group", "module", "version") { because("…") } }`; prefer `allowDependency` pinned to the verified version over `ignoreDependencies`. No core needs one yet.
+
 ### Testing
 
 Tests use [Kotest](https://kotest.io/) with JUnit Platform (JVM target only).
