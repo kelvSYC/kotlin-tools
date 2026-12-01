@@ -179,9 +179,11 @@ While 0.x, `release:major` counts as minor. A higher label than required is allo
 
 **Label check.** `.github/workflows/release-label.yml` (job `release-label`) runs gradle-build-conventions' shared `release-label` action, which fails a PR whose labels are below what its own API change (diffed from the merge base) requires, naming the dumps and the required label. It re-runs on labelling, so adding the label fixes it. The bump rules and their tests live in gradle-build-conventions (`.github/actions/`); this repository pins the action by SHA with the release tag as a comment, and Dependabot's `github-actions` updates bump the pin (exempt from the cooldown, and auto-merged by `actions-bump.yml`).
 
+**Conventions bumps.** `conventions-bump.yml` runs gradle-build-conventions' shared `conventions-moves` action, which labels a gradle-build-conventions bump PR `release:minor` when a library in the new release's platform or catalog moves across a breaking version (major changed, or minor changed while 0.x or from a pre-release), since such a move can reach the published POMs. It considers every library of the platform and catalog, including ones no core uses, so a label may be conservative; remove it if no published dependency moved. Otherwise the PR stays unlabelled. Other Dependabot PRs are labelled by the maintainer at merge.
+
 **Repository prerequisites (owner, once).**
 
-- Create the labels `release:major` and `release:minor` (`gh label create release:major`, `gh label create release:minor`). They must exist before a PR can use them.
+- Create the labels `release:major` and `release:minor` (`gh label create release:major`, `gh label create release:minor`). They must exist before `conventions-bump.yml`'s labelling step runs or a PR can use them (both exist).
 - Add the `release-label` check to the main branch's required status checks. Until then it is advisory.
 
 ## Critical Gotchas
