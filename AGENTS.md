@@ -162,7 +162,7 @@ Use LTS JDKs only. Raise the release only if a library needs it. The shared conv
 
 ## Releasing
 
-Every core, the BOM and the catalog are released together under one version, the `vX.Y.Z` git tag (see Versioning). Today a release is a manually created GitHub Release, whose creation runs `gradle-publish.yml`; every push to `main` publishes `-SNAPSHOT`s (`publish-snapshot` in `gradle-build.yml`).
+Every core, the BOM and the catalog are released together under one version, the `vX.Y.Z` git tag (see Versioning). A release is made by the `Release` workflow (see Running a release); every push to `main` publishes `-SNAPSHOT`s (`publish-snapshot` in `gradle-build.yml`).
 
 **Labels.** A PR's release bump comes from its labels: `release:major`, `release:minor`, none for patch. The rule depends on the latest release tag's major version:
 
@@ -173,7 +173,7 @@ Every core, the BOM and the catalog are released together under one version, the
 | Non-API break (`kotlin-core` API removed or changed, which has no dump; source breaks a dump can't show, such as new type parameters on an inline function; documented behavior changed; a consumer floor raised or a target dropped) | `release:minor` (by hand; the PR template's checklist) | `release:major` |
 | Fixes, docs, build, dependencies | none (patch) | none (patch) |
 
-While 0.x, `release:major` counts as minor. A higher label than required is allowed.
+While 0.x, `release:major` counts as minor; only the release workflow's `bump: major` input leaves 0.x. A higher label than required is allowed.
 
 **API dumps.** The API rule reads the dumps in `cores/<core>/api/` (see Public-API Dumps). After an intended API change, run `./gradlew :updateKotlinAbi` (or `./gradlew :<core>:updateKotlinAbi`) and commit the dumps with the change.
 
@@ -184,7 +184,22 @@ While 0.x, `release:major` counts as minor. A higher label than required is allo
 **Repository prerequisites (owner, once).**
 
 - Create the labels `release:major` and `release:minor` (`gh label create release:major`, `gh label create release:minor`). They must exist before `conventions-bump.yml`'s labelling step runs or a PR can use them (both exist).
-- Add the `release-label` check to the main branch's required status checks. Until then it is advisory.
+- Add the `release-label` check to the main branch's required status checks. Until then it is advisory; the release workflow applies the API rule again regardless.
+- Enable GitHub private vulnerability reporting (repository Settings, Code security), which is the reporting route `SECURITY.md` names.
+
+**Running a release.** Run the `Release` workflow (`.github/workflows/release.yml`, `workflow_dispatch`, from `main` only) with `bump` (`auto`, `patch`, `minor`, `major`) and `dry-run`. Run it with `dry-run: true` first and read the plan in the run summary.
+
+1. It releases the commit `main` pointed at when dispatched, and fails unless that commit's `build` check (the `build` job of `gradle-build.yml`) concluded `success`.
+2. gradle-build-conventions' shared `release-plan` action computes the version from the latest `vX.Y.Z` tag: the largest bump of the labels of the PRs merged since (first-parent commits of `main`; labels are read at dispatch, so a label added after merge counts), raised to what the API change over that range requires (`raised=` in the plan). Commits with no PR (direct pushes) count as patch and are listed as `direct=`. A `bump` input other than `auto` overrides the result but fails if it is lower. No commits since the latest tag fails. `dry-run` stops here.
+3. It tags `HEAD` locally (annotated), runs `./gradlew :publish` on Linux, and only after a successful publish pushes the tag and creates the GitHub Release with generated notes, categorised by `.github/release.yml`.
+
+The release runs on one Linux runner, and the native convention publishes only the build host's native target, so `kotlin-core`'s only published native target is `linuxX64` (as with every release so far); macOS and Windows native consumers cannot resolve it.
+
+The first release after the release automation must be at least a minor (`v0.8.0`): v0.7.0 has no API dumps, so the API diff from it sees only added files, and #234 (property facades on any receiver) is a source break that predates the labels. Label #234 `release:minor` or run with `bump: minor`.
+
+**Partial publish.** GitHub Packages refuses to republish a version, so a release that failed during `:publish` leaves some packages published at that version. Delete that version from every package that has it (repository Packages, or `gh api -X DELETE /user/packages/maven/<package>/versions/<id>`), delete the remote tag if it was pushed (`git push origin :refs/tags/vX.Y.Z`) and any GitHub Release, then re-run the workflow.
+
+**Publish and tag succeeded, release creation failed.** If `:publish` and the tag push succeeded but `gh release create` failed, the packages are fine: do not delete them or the tag. Create the release by hand with `gh release create vX.Y.Z --verify-tag --generate-notes`.
 
 ## Critical Gotchas
 

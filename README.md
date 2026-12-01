@@ -71,6 +71,11 @@ dependencyResolutionManagement {
 Replace `VERSION` with the desired release version from the
 [Releases](https://github.com/kelvSYC/kotlin-tools/releases) page.
 
+Every library, the BOM and the catalog are released together under one version. The released versions and their
+notes (breaking changes first) are listed on the Releases page. While the version is 0.x, a minor release may break
+compatibility and a patch release does not. `-SNAPSHOT` versions of the next release are published from every commit
+to `main`.
+
 Then use the catalog aliases in your build:
 
 ```kotlin
