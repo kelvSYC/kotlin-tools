@@ -160,3 +160,63 @@ Inside a `transaction`, a batch commits or rolls back with it. `Sql`'s statement
 form isn't offered: plain statement batches can't bind values, so any value in them is pasted into the SQL text.
 
 Stored procedures and anything else not offered here are available through `db.groovy`.
+
+## Migrating off Groovy
+
+`SqlDatabase` makes `groovy.sql` safe to use from Kotlin; it is not meant as a long-term Kotlin database layer. Code
+moving off Groovy for good is better served by a Kotlin or Java data-access library: a SQL DSL (Exposed, jOOQ, Komapper),
+generated queries (SQLDelight), or plain SQL with less JDBC boilerplate (JDBI, Kotliquery, Spring `JdbcClient`).
+
+### Moving queries one at a time
+
+Every `SqlQuery` is placeholder text and its values, `query.text` and `query.parameters`, which is what JDBC and most
+SQL-text libraries take. Queries can therefore move over unchanged, one at a time, while both libraries share one
+`DataSource`:
+
+```kotlin
+val q = query { "select title from books where author = ${param(author)}" }
+dataSource.connection.use { connection ->
+    connection.prepareStatement(q.text).use { statement ->
+        q.parameters.forEachIndexed { i, value -> statement.setObject(i + 1, value) }
+        statement.executeQuery().use { rs -> /* … */ }
+    }
+}
+```
+
+Collections passed to `param` are already expanded into one placeholder each. Typed parameters such as `Sql.VARCHAR(x)`
+are Groovy objects that other libraries won't bind; replace them before moving their queries.
+
+A transaction can't be split between libraries: `db.transaction` and another library's transaction run on separate
+connections. Move each transactional unit of work as a whole.
+
+### Coroutines
+
+`SqlDatabase` has no `suspend` or `Flow` API, and its transactions are bound to the calling thread, which a coroutine
+can leave whenever it suspends. Code needing coroutines should move to a library that keeps the transaction in the
+coroutine context: either suspending APIs over blocking JDBC, or a non-blocking R2DBC stack (Exposed, Komapper, Spring
+`DatabaseClient`, jOOQ). R2DBC uses its own connection factory and drivers, so a move to it is not query-by-query; moving
+to a blocking Kotlin library first, then to R2DBC, is usually the smoother path.
+
+### Gradle plugins
+
+Gradle 8 bundles `groovy-sql` with its Groovy 3; Gradle 9 bundles Groovy 4 but not `groovy-sql`. A plugin that relied on
+Gradle's copy fails on Gradle 9 with `NoClassDefFoundError` until it declares `org.apache.groovy:groovy-sql` itself, at
+the Groovy 4.0.x version of the Gradle it targets (the Groovy modules expect the same version as Groovy core, which Gradle
+supplies). From there:
+
+1. **Port the plugin to Kotlin, keeping `groovy-sql`.** `SqlDatabase` works with the Groovy that Gradle provides, on
+   Gradle 8 and 9 alike.
+2. **Drop `groovy-sql`.** Task actions block, so coroutines don't matter here; a small blocking library fits, or plain
+   JDBC for a few reads. Prefer libraries with few Kotlin dependencies: a newer `kotlin-stdlib`, `kotlin-reflect` or
+   `kotlinx-coroutines` on the plugin classpath can conflict with Gradle's embedded Kotlin.
+
+Either way:
+
+- **Connect through a `DataSource`.** On Gradle 8, `Sql` is loaded by Gradle's own class loader, which can't see a JDBC
+  driver on the plugin classpath, so `DriverManager` rejects the driver: `SqlDatabase.open` and `connect` fail with
+  "No suitable driver", even given `driverClassName`. Create the driver's `DataSource` and use `SqlDatabase.of`.
+- **Read at configuration time in a `ValueSource`**, so the configuration cache records the result.
+- **Share a connection or pool between tasks through a `BuildService`** that implements `AutoCloseable`, so Gradle closes
+  it when the build ends.
+- **Run with a user-chosen JDBC driver through the Worker API with class loader isolation**, with the driver on a
+  configuration the user adds to.
