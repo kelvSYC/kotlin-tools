@@ -91,6 +91,11 @@ Extension functions for parsing XML into an `XmlElement` tree:
 The parser is **non-validating**, does not process DTDs, and disables external entity resolution.
 This matches `XmlSlurper`'s default behavior and prevents XML External Entity (XXE) attacks.
 
+The input must be a well-formed document with exactly one root element. Whitespace, comments and
+processing instructions may surround the root element; any other content after it, a second root
+element, or a missing root element throws `javax.xml.stream.XMLStreamException`, as does any other
+malformed input.
+
 Whitespace-only text nodes between elements are discarded; significant text content (including
 whitespace in mixed content) is preserved.
 
