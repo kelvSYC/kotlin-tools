@@ -2,6 +2,7 @@ package com.kelvsyc.kotlin.snakeyaml
 
 import org.snakeyaml.engine.v2.api.LoadSettings
 import org.snakeyaml.engine.v2.api.lowlevel.Compose
+import org.snakeyaml.engine.v2.exceptions.DuplicateKeyException
 import org.snakeyaml.engine.v2.nodes.MappingNode
 import org.snakeyaml.engine.v2.nodes.Node
 import org.snakeyaml.engine.v2.nodes.ScalarNode
@@ -17,6 +18,10 @@ private val compose: Compose = Compose(defaultSettings)
 /**
  * Parses this string as YAML and returns the root [YamlValue], or `null` if the
  * document is empty.
+ *
+ * @throws org.snakeyaml.engine.v2.exceptions.DuplicateKeyException if a mapping has the same key
+ * twice, including distinct keys with the same string form (such as `1` and `"1"`).
+ * @throws org.snakeyaml.engine.v2.exceptions.YamlEngineException if the YAML is otherwise malformed.
  */
 fun String.parseYaml(): YamlValue? {
     val node = compose.composeString(this).getOrNull() ?: return null
@@ -26,6 +31,10 @@ fun String.parseYaml(): YamlValue? {
 /**
  * Parses YAML from this [Reader] and returns the root [YamlValue], or `null` if the
  * document is empty.
+ *
+ * @throws org.snakeyaml.engine.v2.exceptions.DuplicateKeyException if a mapping has the same key
+ * twice, including distinct keys with the same string form (such as `1` and `"1"`).
+ * @throws org.snakeyaml.engine.v2.exceptions.YamlEngineException if the YAML is otherwise malformed.
  */
 fun Reader.parseYaml(): YamlValue? {
     val node = compose.composeReader(this).getOrNull() ?: return null
@@ -35,6 +44,10 @@ fun Reader.parseYaml(): YamlValue? {
 /**
  * Parses YAML from this [InputStream] and returns the root [YamlValue], or `null` if the
  * document is empty.
+ *
+ * @throws org.snakeyaml.engine.v2.exceptions.DuplicateKeyException if a mapping has the same key
+ * twice, including distinct keys with the same string form (such as `1` and `"1"`).
+ * @throws org.snakeyaml.engine.v2.exceptions.YamlEngineException if the YAML is otherwise malformed.
  */
 fun InputStream.parseYaml(): YamlValue? {
     val node = compose.composeInputStream(this).getOrNull() ?: return null
@@ -56,6 +69,12 @@ private fun convertMapping(node: MappingNode): YamlMapping {
         val key = when (val keyNode = tuple.keyNode) {
             is ScalarNode -> keyNode.value
             else -> keyNode.toString()
+        }
+        // YAML 1.2 requires unique keys. Composing node trees does not apply snakeyaml-engine's
+        // allowDuplicateKeys setting (only its constructor does), so the check is made here. It also
+        // catches distinct keys whose string forms collide, which would otherwise lose an entry.
+        if (key in entries) {
+            throw DuplicateKeyException(node.startMark, key, tuple.keyNode.startMark)
         }
         entries[key] = convertNode(tuple.valueNode)
     }

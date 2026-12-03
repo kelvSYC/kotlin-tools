@@ -111,3 +111,8 @@ All three return `YamlValue?` — `null` indicates an empty document.
 The parser uses snakeyaml-engine's default `LoadSettings`, which implements YAML 1.2 and resolves
 core schema tags (nulls, booleans, integers, floats). Non-string mapping keys are converted to
 their string representation. Mapping entry order is preserved.
+
+Duplicate mapping keys, which YAML 1.2 forbids, are rejected with snakeyaml-engine's
+`DuplicateKeyException`. Keys are compared by their string form, so distinct keys that convert to
+the same string (such as `1` and `"1"`) are rejected too rather than one silently replacing the
+other. Other malformed input throws snakeyaml-engine's `YamlEngineException` subclasses.
