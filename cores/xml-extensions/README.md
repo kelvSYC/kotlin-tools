@@ -119,6 +119,12 @@ the complexity of a full XPath expression evaluator.
 | `[@attr='value']` | Attribute equality predicate | `item[@type='a']` |
 | `[child]` | Child existence predicate | `item[sub]` |
 
+`XPath.parse` (and the `query` extensions, which parse their argument) rejects any expression
+outside the supported syntax with `IllegalArgumentException`, whose message gives the position of
+the error. In particular, an `@attr` step must be the last step, predicates may follow only element
+name and `*` steps, attribute predicate values must be quoted (`'` or `"`), and whitespace is
+allowed only inside predicates. The expression `/` alone selects the root element.
+
 ### Deliberate omissions
 
 The following XPath features are **intentionally unsupported**:
