@@ -163,138 +163,167 @@ value class XPath private constructor(val locations: List<XPathLocation>) : Seri
         /**
          * Parses an XPath expression string.
          *
-         * @throws IllegalArgumentException if the expression is malformed.
+         * The whole expression must match the supported grammar: a sequence of location steps
+         * separated by `/` or `//`, optionally starting with `/` or `//`. An attribute step must be
+         * the last step, predicates may only follow element name and `*` steps, and attribute
+         * predicate values must be quoted with `'` or `"`. Whitespace is allowed only inside
+         * predicates. The expression `/` alone selects the root element itself.
+         *
+         * @throws IllegalArgumentException if the expression is malformed; the message names the
+         * expression and the position of the error.
          */
-        fun parse(expression: String): XPath {
-            require(expression.isNotEmpty()) { "XPath expression must not be empty" }
-            val locations = mutableListOf<XPathLocation>()
-            val tokens = tokenize(expression)
-            var i = 0
+        fun parse(expression: String): XPath = XPath(XPathParser(expression).parse())
+    }
+}
 
-            while (i < tokens.size) {
-                val token = tokens[i]
-                when {
-                    token == "//" -> {
-                        locations.add(XPathLocation(XPathStep.RecursiveDescent))
-                        i++
-                    }
-                    token == "/" -> {
-                        i++
-                    }
-                    token.startsWith("@") -> {
-                        locations.add(XPathLocation(XPathStep.Attribute(token.substring(1))))
-                        i++
-                    }
-                    token == "*" -> {
-                        val predicates = mutableListOf<XPathPredicate>()
-                        i++
-                        while (i < tokens.size && tokens[i] == "[") {
-                            i++
-                            val (pred, newI) = parsePredicate(tokens, i)
-                            predicates.add(pred)
-                            i = newI
-                        }
-                        locations.add(XPathLocation(XPathStep.Wildcard, predicates))
-                    }
-                    token == "text()" -> {
-                        locations.add(XPathLocation(XPathStep.TextNodes))
-                        i++
-                    }
-                    token == "node()" -> {
-                        locations.add(XPathLocation(XPathStep.AllNodes))
-                        i++
-                    }
-                    else -> {
-                        val step = if (':' in token) {
-                            val parts = token.split(':', limit = 2)
-                            XPathStep.QualifiedChild(parts[0], parts[1])
-                        } else {
-                            XPathStep.Child(token)
-                        }
-                        val predicates = mutableListOf<XPathPredicate>()
-                        i++
-                        while (i < tokens.size && tokens[i] == "[") {
-                            i++
-                            val (pred, newI) = parsePredicate(tokens, i)
-                            predicates.add(pred)
-                            i = newI
-                        }
-                        locations.add(XPathLocation(step, predicates))
-                    }
-                }
-            }
+/**
+ * Recursive-descent parser for the [XPath] grammar.
+ */
+private class XPathParser(private val expression: String) {
+    private var pos = 0
+    private val locations = mutableListOf<XPathLocation>()
 
-            return XPath(locations)
+    fun parse(): List<XPathLocation> {
+        if (expression == "/") return emptyList()
+        parseSeparator()
+        parseStep()
+        while (pos < expression.length) {
+            if (!parseSeparator()) fail("expected '/' or end of expression")
+            parseStep()
         }
+        return locations
+    }
 
-        private fun tokenize(expression: String): List<String> {
-            val tokens = mutableListOf<String>()
-            var i = 0
-
-            while (i < expression.length) {
-                when {
-                    expression.startsWith("//", i) -> {
-                        tokens.add("//")
-                        i += 2
-                    }
-                    expression[i] == '/' -> {
-                        tokens.add("/")
-                        i++
-                    }
-                    expression[i] == '[' -> {
-                        tokens.add("[")
-                        i++
-                        val start = i
-                        var depth = 1
-                        while (i < expression.length && depth > 0) {
-                            if (expression[i] == '[') depth++
-                            if (expression[i] == ']') depth--
-                            i++
-                        }
-                        tokens.add(expression.substring(start, i - 1))
-                        tokens.add("]")
-                    }
-                    expression[i] == '@' -> {
-                        i++
-                        val start = i
-                        while (i < expression.length && expression[i] != '/' && expression[i] != '[') i++
-                        tokens.add("@${expression.substring(start, i)}")
-                    }
-                    else -> {
-                        val start = i
-                        while (i < expression.length && expression[i] != '/' && expression[i] != '[') i++
-                        val token = expression.substring(start, i)
-                        if (token.isNotEmpty()) tokens.add(token)
-                    }
-                }
-            }
-
-            return tokens
+    /** Consumes a `/` or `//` separator, if present, returning whether one was consumed. */
+    private fun parseSeparator(): Boolean = when {
+        expression.startsWith("//", pos) -> {
+            pos += 2
+            locations.add(XPathLocation(XPathStep.RecursiveDescent))
+            true
         }
-
-        private fun parsePredicate(tokens: List<String>, startIndex: Int): Pair<XPathPredicate, Int> {
-            require(startIndex < tokens.size) { "Unexpected end of predicate" }
-            val content = tokens[startIndex]
-            val endIndex = startIndex + 1
-            require(endIndex < tokens.size && tokens[endIndex] == "]") { "Expected ']' closing predicate" }
-
-            val predicate = when {
-                content.startsWith("@") && '=' in content -> {
-                    val attrExpr = content.substring(1)
-                    val eqIndex = attrExpr.indexOf('=')
-                    val attrName = attrExpr.substring(0, eqIndex)
-                    val attrValue = attrExpr.substring(eqIndex + 1).removeSurrounding("'").removeSurrounding("\"")
-                    XPathPredicate.AttributeEquals(attrName, attrValue)
-                }
-                content.toIntOrNull() != null -> {
-                    XPathPredicate.Position(content.toInt())
-                }
-                else -> {
-                    XPathPredicate.ChildExists(content)
-                }
-            }
-            return predicate to (endIndex + 1)
+        expression.startsWith("/", pos) -> {
+            pos++
+            true
         }
+        else -> false
+    }
+
+    private fun parseStep() {
+        when {
+            pos >= expression.length -> fail("expected a location step")
+            expression[pos] == '@' -> {
+                pos++
+                locations.add(XPathLocation(XPathStep.Attribute(parseQName())))
+                if (pos < expression.length) fail("an attribute step must be the last step")
+            }
+            expression[pos] == '*' -> {
+                pos++
+                locations.add(XPathLocation(XPathStep.Wildcard, parsePredicates()))
+            }
+            expression.startsWith(TEXT_TEST, pos) -> {
+                pos += TEXT_TEST.length
+                locations.add(XPathLocation(XPathStep.TextNodes))
+            }
+            expression.startsWith(NODE_TEST, pos) -> {
+                pos += NODE_TEST.length
+                locations.add(XPathLocation(XPathStep.AllNodes))
+            }
+            else -> {
+                val prefixOrName = parseName()
+                val step = if (peek() == ':') {
+                    pos++
+                    XPathStep.QualifiedChild(prefixOrName, parseName())
+                } else {
+                    XPathStep.Child(prefixOrName)
+                }
+                locations.add(XPathLocation(step, parsePredicates()))
+            }
+        }
+    }
+
+    private fun parsePredicates(): List<XPathPredicate> = buildList {
+        while (peek() == '[') {
+            pos++
+            skipWhitespace()
+            add(parsePredicate())
+            skipWhitespace()
+            if (peek() != ']') fail("expected ']' closing predicate")
+            pos++
+        }
+    }
+
+    private fun parsePredicate(): XPathPredicate {
+        val c = peek()
+        return when {
+            c == '@' -> {
+                pos++
+                val name = parseQName()
+                skipWhitespace()
+                if (peek() != '=') fail("expected '=' in attribute predicate (only [@attr='value'] is supported)")
+                pos++
+                skipWhitespace()
+                XPathPredicate.AttributeEquals(name, parseStringLiteral())
+            }
+            c != null && c in '0'..'9' -> {
+                val start = pos
+                while (peek()?.let { it in '0'..'9' } == true) pos++
+                val index = expression.substring(start, pos).toIntOrNull()
+                    ?: fail("position predicate out of range", start)
+                XPathPredicate.Position(index)
+            }
+            else -> XPathPredicate.ChildExists(parseQName())
+        }
+    }
+
+    private fun parseStringLiteral(): String {
+        val quote = peek()
+        if (quote != '\'' && quote != '"') fail("expected a quoted string")
+        val end = expression.indexOf(quote, pos + 1)
+        if (end < 0) fail("unterminated string literal")
+        val value = expression.substring(pos + 1, end)
+        pos = end + 1
+        return value
+    }
+
+    /** Parses `name` or `prefix:name`, returning it as written. */
+    private fun parseQName(): String {
+        val start = pos
+        parseName()
+        if (peek() == ':') {
+            pos++
+            parseName()
+        }
+        return expression.substring(start, pos)
+    }
+
+    private fun parseName(): String {
+        val start = pos
+        if (peek()?.let(::isNameStart) != true) fail("expected a name")
+        pos++
+        while (peek()?.let(::isNameChar) == true) pos++
+        return expression.substring(start, pos)
+    }
+
+    private fun skipWhitespace() {
+        while (peek()?.isWhitespace() == true) pos++
+    }
+
+    private fun peek(): Char? = expression.getOrNull(pos)
+
+    private fun fail(message: String, at: Int = pos): Nothing =
+        throw IllegalArgumentException("Malformed XPath expression '$expression' at position $at: $message")
+
+    private companion object {
+        const val TEXT_TEST = "text()"
+        const val NODE_TEST = "node()"
+
+        fun isNameStart(c: Char): Boolean = c.isLetter() || c == '_'
+
+        fun isNameChar(c: Char): Boolean =
+            c.isLetterOrDigit() || c == '-' || c == '.' || c == '_' || c == '\u00B7' ||
+                Character.getType(c).let {
+                    it == Character.NON_SPACING_MARK.toInt() || it == Character.COMBINING_SPACING_MARK.toInt()
+                }
     }
 }
 

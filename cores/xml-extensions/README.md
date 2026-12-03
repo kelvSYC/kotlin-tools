@@ -91,6 +91,11 @@ Extension functions for parsing XML into an `XmlElement` tree:
 The parser is **non-validating**, does not process DTDs, and disables external entity resolution.
 This matches `XmlSlurper`'s default behavior and prevents XML External Entity (XXE) attacks.
 
+The input must be a well-formed document with exactly one root element. Whitespace, comments and
+processing instructions may surround the root element; any other content after it, a second root
+element, or a missing root element throws `javax.xml.stream.XMLStreamException`, as does any other
+malformed input.
+
 Whitespace-only text nodes between elements are discarded; significant text content (including
 whitespace in mixed content) is preserved.
 
@@ -118,6 +123,12 @@ the complexity of a full XPath expression evaluator.
 | `[n]` | Positional predicate (1-based) | `dependency[1]` |
 | `[@attr='value']` | Attribute equality predicate | `item[@type='a']` |
 | `[child]` | Child existence predicate | `item[sub]` |
+
+`XPath.parse` (and the `query` extensions, which parse their argument) rejects any expression
+outside the supported syntax with `IllegalArgumentException`, whose message gives the position of
+the error. In particular, an `@attr` step must be the last step, predicates may follow only element
+name and `*` steps, attribute predicate values must be quoted (`'` or `"`), and whitespace is
+allowed only inside predicates. The expression `/` alone selects the root element.
 
 ### Deliberate omissions
 

@@ -6,6 +6,7 @@ import java.io.StringReader
 import javax.xml.namespace.QName
 import javax.xml.stream.XMLInputFactory
 import javax.xml.stream.XMLStreamConstants
+import javax.xml.stream.XMLStreamException
 import javax.xml.stream.XMLStreamReader
 
 /**
@@ -14,14 +15,21 @@ import javax.xml.stream.XMLStreamReader
  * The parser is non-validating, does not resolve external entities, and does not
  * process DTDs — matching XmlSlurper's default behavior and preventing XXE attacks.
  *
- * @throws javax.xml.stream.XMLStreamException if the XML is malformed.
+ * The input must be a well-formed document with exactly one root element; only whitespace,
+ * comments and processing instructions may follow it.
+ *
+ * @throws javax.xml.stream.XMLStreamException if the XML is malformed, has no root element, or has
+ * content after the root element.
  */
 fun String.parseXml(): XmlElement = StringReader(this).parseXml()
 
 /**
  * Parses XML from this [Reader] and returns the root [XmlElement].
  *
- * @throws javax.xml.stream.XMLStreamException if the XML is malformed.
+ * Accepts the same documents as [String.parseXml].
+ *
+ * @throws javax.xml.stream.XMLStreamException if the XML is malformed, has no root element, or has
+ * content after the root element.
  */
 fun Reader.parseXml(): XmlElement {
     val factory = createSecureFactory()
@@ -32,7 +40,10 @@ fun Reader.parseXml(): XmlElement {
 /**
  * Parses XML from this [InputStream] and returns the root [XmlElement].
  *
- * @throws javax.xml.stream.XMLStreamException if the XML is malformed.
+ * Accepts the same documents as [String.parseXml].
+ *
+ * @throws javax.xml.stream.XMLStreamException if the XML is malformed, has no root element, or has
+ * content after the root element.
  */
 fun InputStream.parseXml(): XmlElement {
     val factory = createSecureFactory()
@@ -48,11 +59,15 @@ private fun createSecureFactory(): XMLInputFactory = XMLInputFactory.newInstance
 
 private fun parseDocument(reader: XMLStreamReader): XmlElement {
     while (reader.hasNext()) {
-        when (reader.next()) {
-            XMLStreamConstants.START_ELEMENT -> return parseElement(reader)
+        if (reader.next() == XMLStreamConstants.START_ELEMENT) {
+            val root = parseElement(reader)
+            // Read to the end of the document so that the StAX parser reports any content after
+            // the root element; comments, processing instructions and whitespace are allowed there.
+            while (reader.hasNext()) reader.next()
+            return root
         }
     }
-    throw IllegalStateException("No root element found")
+    throw XMLStreamException("No root element found", reader.location)
 }
 
 private fun parseElement(reader: XMLStreamReader): XmlElement {
