@@ -112,6 +112,11 @@ Extension functions for quick parsing into `JsonValue`:
 - `BufferedSource.parseJson()` — parse from an Okio source
 - `InputStream.parseJson()` — parse from a Java input stream
 
+Each parses a whole document: the input must hold exactly one JSON value, and anything but
+whitespace after it is rejected, as with Moshi's `JsonAdapter.fromJson(String)`. Malformed JSON
+throws Moshi's `JsonEncodingException` (an `IOException`). To read one value from a longer
+stream, call `JsonValueAdapter().fromJson(reader)` on a `JsonReader`, which reads only that value.
+
 ### Moshi integration
 
 `Moshi.Builder.addJsonValueAdapter()` registers the `JsonValueAdapter` so that `JsonValue` can be
