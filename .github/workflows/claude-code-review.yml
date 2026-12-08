@@ -36,7 +36,7 @@ jobs:
         # A review takes a few minutes. A step timeout fails the step (a job timeout would cancel it, skipping the
         # failure comment below), and bounds hangs such as a stalled Claude Code download during the action's setup.
         timeout-minutes: 20
-        uses: anthropics/claude-code-action@b316733c35db57a22f891345e735bf74e2ed4ac8 # v1.0.291
+        uses: anthropics/claude-code-action@55f40d5a5f8e26ab89392273c9ba4aa91db07a19 # v1.0.295
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           claude_args: '--model claude-sonnet-5 --max-turns 50'
